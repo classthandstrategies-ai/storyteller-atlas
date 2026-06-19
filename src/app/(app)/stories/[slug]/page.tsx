@@ -7,10 +7,11 @@ import ReactMarkdown from "react-markdown";
 import Link from "next/link";
 import StoryCard from "@/components/stories/StoryCard";
 import StoryReactions from "./StoryReactions";
+import ProvenancePanel from "@/components/stories/ProvenancePanel";
 import { incrementViewCount } from "@/server/actions/stories";
 import {
   MapPin, User, Calendar, BadgeCheck, Eye, MessageCircle, ArrowLeft,
-  Landmark, ScrollText, Feather, Tag,
+  Landmark, ScrollText, Feather, Tag, BookMarked,
 } from "lucide-react";
 
 interface PageProps {
@@ -43,7 +44,7 @@ export default async function StoryDetailPage({ params }: PageProps) {
       towns ( id, name, state ),
       story_tags ( tag ),
       story_reactions ( id, reaction_type ),
-      story_verifications ( id )
+      story_verifications ( id, vote )
     `)
     .eq("slug", params.slug)
     .single();
@@ -72,6 +73,14 @@ export default async function StoryDetailPage({ params }: PageProps) {
   const tags: string[] = (story.story_tags as { tag: string }[])?.map((t) => t.tag) ?? [];
   const reactionCount = (story.story_reactions as unknown[])?.length ?? 0;
   const verificationCount = (story.story_verifications as unknown[])?.length ?? 0;
+
+  // Truth Ledger signals
+  const verifications = (story.story_verifications as { vote?: string }[]) ?? [];
+  const confirms = verifications.filter((v) => v.vote === "confirm").length;
+  const disputes = verifications.filter((v) => v.vote === "dispute").length;
+  const sources: { title?: string; url?: string; type?: string }[] = Array.isArray(story.sources)
+    ? story.sources
+    : [];
 
   // Reaction aggregation
   const reactionMap: Record<string, number> = {};
@@ -215,10 +224,60 @@ export default async function StoryDetailPage({ params }: PageProps) {
               ))}
             </div>
           )}
+
+          {/* Sources & citations — Truth Ledger */}
+          {sources.length > 0 && (
+            <div className="mt-6 rounded-2xl bg-card p-6 card-engraved">
+              <div className="flex items-center gap-2 border-b border-ink-200 pb-3">
+                <BookMarked className="h-4 w-4 text-teal-700" strokeWidth={1.75} />
+                <h2 className="font-serif text-lg text-ink-900">
+                  {isLegend ? "Attribution & retellings" : "Sources & citations"}
+                </h2>
+                <span className="ml-auto font-mono text-xs text-ink-400">{sources.length}</span>
+              </div>
+              <ol className="mt-4 space-y-3">
+                {sources.map((s, i) => (
+                  <li key={i} className="flex items-start gap-3 text-sm">
+                    <span className="mt-0.5 shrink-0 font-mono text-xs text-ink-300">{i + 1}</span>
+                    <div className="min-w-0">
+                      {s.url ? (
+                        <a
+                          href={s.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-medium text-teal-700 underline-offset-2 hover:underline break-words"
+                        >
+                          {s.title ?? s.url}
+                        </a>
+                      ) : (
+                        <span className="font-medium text-ink-800">{s.title}</span>
+                      )}
+                      {s.type && (
+                        <span className="ml-2 inline-block rounded-full border border-ink-200 px-2 py-0.5 align-middle text-[10px] uppercase tracking-wide text-ink-400">
+                          {s.type}
+                        </span>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
         </article>
 
         {/* Sidebar */}
         <aside className="flex-shrink-0 space-y-6 lg:w-72 xl:w-80">
+          {/* Provenance — Truth Ledger */}
+          <ProvenancePanel
+            input={{
+              storyType: story.story_type,
+              sourceCount: sources.length,
+              confirms,
+              disputes,
+              isFeatured: !!story.is_featured,
+            }}
+          />
+
           {/* Reactions */}
           <StoryReactions
             storyId={story.id}
@@ -287,7 +346,7 @@ export default async function StoryDetailPage({ params }: PageProps) {
               </div>
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-2"><BadgeCheck className="h-4 w-4" strokeWidth={1.75} /> Verified by</span>
-                <span className="font-medium text-ink-800">{verificationCount} elder{verificationCount !== 1 ? "s" : ""}</span>
+                <span className="font-medium text-ink-800">{verificationCount} member{verificationCount !== 1 ? "s" : ""}</span>
               </div>
             </div>
           </div>
