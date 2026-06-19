@@ -99,7 +99,7 @@ function AuthButtons({ session }: { session: Session | null }) {
           </div>
           <nav className="py-1.5">
             {[
-              { label: "My Profile",  href: "/profile"    },
+              { label: "My profile",  href: "/profile"    },
               { label: "Leaderboard", href: "/leaderboard" },
               { label: "Contribute",  href: "/contribute"  },
             ].map(({ label, href }) => (
@@ -112,7 +112,7 @@ function AuthButtons({ session }: { session: Session | null }) {
               onClick={handleSignOut}
               className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors"
             >
-              Sign Out
+              Sign out
             </button>
           </nav>
         </div>
@@ -126,7 +126,7 @@ function AuthButtons({ session }: { session: Session | null }) {
         href="/auth/login"
         className="px-3.5 py-1.5 text-[13px] font-medium text-white/65 hover:text-white transition-colors"
       >
-        Sign In
+        Sign in
       </Link>
       <Link
         href="/contribute"
@@ -184,13 +184,13 @@ function MobileMenu({
         <div className="border-t border-white/10 px-4 py-4">
           {session ? (
             <Link href="/profile" onClick={onClose} className="text-sm font-medium text-white/70 hover:text-white transition-colors">
-              My Profile →
+              My profile →
             </Link>
           ) : (
             <div className="flex flex-col gap-2">
               <Link href="/auth/login" onClick={onClose}
                 className="text-center px-4 py-2.5 text-sm font-medium rounded-xl border border-white/20 text-white/70 hover:text-white hover:border-white/40 transition-colors">
-                Sign In
+                Sign in
               </Link>
               <Link href="/contribute" onClick={onClose}
                 className="text-center px-4 py-2.5 text-sm font-bold rounded-xl bg-saffron-500 text-white hover:bg-saffron-600 transition-colors">

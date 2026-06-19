@@ -189,8 +189,8 @@ export default async function StoryDetailPage({ params }: PageProps) {
               )}
               <span className={`text-sm font-medium ${isLegend ? "text-maroon-600" : "text-teal-700"}`}>
                 {isLegend
-                  ? "A folk legend passed down through generations"
-                  : "A documented account with historical basis"}
+                  ? "This is a living legend — a story as the community remembers it, not a documented record."
+                  : "A documented account, backed by the sources cited below."}
               </span>
             </div>
             <div
@@ -299,7 +299,7 @@ export default async function StoryDetailPage({ params }: PageProps) {
         <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
           <div className="eyebrow rule-gold text-saffron-600">More to read</div>
           <h2 className="mt-3 font-serif text-3xl text-ink-900">
-            More stories from {town.name}
+            More from {town.name}
           </h2>
           <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {relatedStories.map((s) => (

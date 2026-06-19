@@ -144,8 +144,8 @@ function OralHistoryWizard() {
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-saffron-100 text-saffron-600">
             <Mic className="h-8 w-8" strokeWidth={1.5} />
           </div>
-          <h2 className="text-2xl font-bold text-ink-900">Oral history recorded!</h2>
-          <p className="text-stone-500 mt-2">Redirecting…</p>
+          <h2 className="text-2xl font-bold text-ink-900">Caught in their own voice. Thank you.</h2>
+          <p className="text-stone-500 mt-2">Taking you back…</p>
         </div>
       </div>
     );
@@ -155,8 +155,8 @@ function OralHistoryWizard() {
     <div className="min-h-screen bg-stone-50">
       <div className="max-w-2xl mx-auto px-4 py-10">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-ink-900">Record an Oral History</h1>
-          <p className="text-stone-500 mt-1">Document a conversation with an elder for future generations.</p>
+          <h1 className="text-3xl font-bold text-ink-900">Catch it in their own voice.</h1>
+          <p className="text-stone-500 mt-1">Transcribe a conversation, link the audio, and tie it to the places and stories it touches.</p>
         </div>
 
         <StepIndicator current={step} />
@@ -408,7 +408,7 @@ function OralHistoryWizard() {
                   disabled={submitting}
                   className="px-10 py-2.5 bg-saffron-500 text-white rounded-lg font-bold hover:bg-saffron-700 transition disabled:opacity-60"
                 >
-                  {submitting ? "Saving…" : "Submit Oral History"}
+                  {submitting ? "Saving…" : "Add to the map"}
                 </button>
               </div>
             </div>

@@ -139,13 +139,13 @@ function Step1({ state, dispatch, onNext }: { state: FormState; dispatch: React.
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-ink-900 mb-1">What type of story is this?</h2>
-        <p className="text-ink-500">Choose the category that best fits your contribution.</p>
+        <h2 className="text-2xl font-bold text-ink-900 mb-1">What kind of story is this?</h2>
+        <p className="text-ink-500">Choose the standard your story will be held to.</p>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {[
-          { value: "documented" as const, Icon: ScrollText, label: "Documented History", desc: "Based on historical records, archives, oral testimonies, or verified sources. Includes citations." },
-          { value: "legend" as const, Icon: Feather, label: "Living Legend", desc: "Folklore, myths, community stories, or cultural narratives passed down through generations." },
+          { value: "documented" as const, Icon: ScrollText, label: "Documented History", desc: "Verifiable, sourced history — backed by inscriptions, gazetteers, ASI records, or reputable published accounts. Requires at least one source." },
+          { value: "legend" as const, Icon: Feather, label: "Living Legend", desc: "Folklore, myth, and oral tradition — the stories passed mouth to mouth that shape how a place understands itself. Flag it honestly, and credit who you heard it from." },
         ].map((opt) => (
           <button
             key={opt.value}
@@ -208,8 +208,8 @@ function Step2({ state, dispatch, onNext, onBack, towns }: {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-ink-900 mb-1">Basic Information</h2>
-        <p className="text-ink-500">Give your story a title, summary, and context.</p>
+        <h2 className="text-2xl font-bold text-ink-900 mb-1">Set the scene.</h2>
+        <p className="text-ink-500">A title, a one-line summary, and where on the map it belongs.</p>
       </div>
 
       <div className="space-y-4">
@@ -229,7 +229,7 @@ function Step2({ state, dispatch, onNext, onBack, towns }: {
             {...register("summary")}
             rows={3}
             className={cn(inputCls, "resize-none")}
-            placeholder="A brief description of this story (shown in listings)…"
+            placeholder="One or two sentences a reader sees before opening the story…"
           />
           {errors.summary && <p className="text-red-500 text-xs mt-1">{errors.summary.message as string}</p>}
         </div>
@@ -280,7 +280,7 @@ function Step2({ state, dispatch, onNext, onBack, towns }: {
               ))}
             </select>
             <p className="text-xs text-ink-400 mt-1">
-              Can&apos;t find it? You can <a href="/contribute/town" className="text-teal-700 hover:underline">add the town</a> first.
+              Can&apos;t find it? <a href="/contribute/town" className="text-teal-700 hover:underline">Add the town first.</a>
             </p>
           </div>
         </div>
@@ -333,8 +333,8 @@ function Step3({ state, dispatch, onNext, onBack, towns }: {
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-bold text-ink-900 mb-1">Write Your Story</h2>
-          <p className="text-ink-500">Tell the story in your own words. Markdown is supported — the live preview shows exactly how readers will see it.</p>
+          <h2 className="text-2xl font-bold text-ink-900 mb-1">Tell it in your own words.</h2>
+          <p className="text-ink-500">Markdown is supported — the live preview shows exactly how readers will see it.</p>
         </div>
         {/* Mobile pane toggle */}
         <div className="lg:hidden inline-flex rounded-lg border border-ink-300 overflow-hidden text-sm font-medium">
@@ -364,12 +364,12 @@ function Step3({ state, dispatch, onNext, onBack, towns }: {
           {errors.content && <p className="text-red-500 text-xs">{errors.content.message as string}</p>}
 
           <div className="bg-teal-50 border border-teal-200 rounded-xl p-4">
-            <p className="font-semibold text-teal-800 mb-2 text-sm">Writing Tips</p>
+            <p className="font-semibold text-teal-800 mb-2 text-sm">Make it breathe</p>
             <ul className="text-xs text-teal-700 space-y-1.5">
-              <li>• Start with when and where the story takes place</li>
-              <li>• Include the names of real people or places when known</li>
-              <li>• Describe sights, sounds, and emotions vividly</li>
-              <li>• Use <span className="font-mono">**bold**</span>, <span className="font-mono">*italic*</span> and <span className="font-mono">## headings</span> for structure</li>
+              <li>• Start with when and where</li>
+              <li>• Name real people and places</li>
+              <li>• Bring in what the place looks, sounds, and smells like</li>
+              <li>• Mark what is known vs. believed</li>
             </ul>
           </div>
         </div>
@@ -418,8 +418,8 @@ function Step4({ state, dispatch, onNext, onBack }: { state: FormState; dispatch
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-ink-900 mb-1">Sources</h2>
-        <p className="text-ink-500">Add references, URLs, or documents that support this story.</p>
+        <h2 className="text-2xl font-bold text-ink-900 mb-1">Show your receipts.</h2>
+        <p className="text-ink-500">A documented story needs at least one source a reader could check.</p>
       </div>
 
       <form onSubmit={handleSubmit(addSource)} className="bg-ink-100 border border-ink-200 rounded-xl p-5 space-y-4">
@@ -499,8 +499,8 @@ function Step5({ state, towns, onBack, onSubmit, submitting }: { state: FormStat
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-ink-900 mb-1">Review Your Story</h2>
-        <p className="text-ink-500">This is exactly how your story will appear. Everything look good?</p>
+        <h2 className="text-2xl font-bold text-ink-900 mb-1">This is exactly how your story will appear.</h2>
+        <p className="text-ink-500">Looks right? Add it to the map.</p>
       </div>
 
       <StoryPreview
@@ -534,7 +534,7 @@ function Step5({ state, towns, onBack, onSubmit, submitting }: { state: FormStat
           disabled={submitting}
           className="px-10 py-2.5 bg-saffron-500 text-white rounded-lg font-semibold hover:bg-saffron-700 transition disabled:opacity-60"
         >
-          {submitting ? "Publishing…" : "Publish Story"}
+          {submitting ? "Publishing…" : "Publish story →"}
         </button>
       </div>
     </div>
@@ -618,7 +618,7 @@ export default function ContributePage() {
     <div className="min-h-screen bg-ink-100">
       <div className="max-w-5xl mx-auto px-4 py-10">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-ink-900">Contribute a Story</h1>
+          <h1 className="text-3xl font-bold text-ink-900">Contribute a story</h1>
           <p className="text-ink-500 mt-1">Help preserve history by sharing what you know.</p>
         </div>
 

@@ -59,7 +59,7 @@ export default function LoginPage() {
               <Feather className="h-6 w-6" strokeWidth={1.5} />
             </div>
             <h1 className="font-serif text-2xl text-ink-900">Welcome back</h1>
-            <p className="text-sm text-ink-500 mt-1.5">Continue your heritage journey</p>
+            <p className="text-sm text-ink-500 mt-1.5">The map missed you.</p>
           </div>
 
           {error && (
@@ -88,7 +88,7 @@ export default function LoginPage() {
                   Password
                 </label>
                 <Link href="/auth/forgot-password" className="text-xs text-teal-700 hover:text-teal-800 hover:underline">
-                  Forgot password?
+                  Forgotten your password?
                 </Link>
               </div>
               <input
@@ -104,14 +104,14 @@ export default function LoginPage() {
               type="submit" disabled={loading}
               className="w-full inline-flex items-center justify-center gap-2 rounded-full py-3 text-sm font-bold bg-teal-700 text-white hover:bg-teal-800 transition-colors disabled:opacity-60 disabled:cursor-not-allowed mt-2"
             >
-              {loading ? "Signing in…" : <>Sign In <ArrowRight className="h-4 w-4" /></>}
+              {loading ? "Signing you in…" : <>Sign in <ArrowRight className="h-4 w-4" /></>}
             </button>
           </form>
 
           <p className="text-center text-sm mt-6 text-ink-500">
             New here?{" "}
             <Link href="/auth/signup" className="font-semibold text-teal-700 hover:underline">
-              Create an account
+              Join the Atlas
             </Link>
           </p>
         </div>

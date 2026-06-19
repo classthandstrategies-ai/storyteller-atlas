@@ -65,7 +65,8 @@ export default async function DiscoverPage() {
     <main className="min-h-screen bg-ink-50 py-10 px-4 max-w-5xl mx-auto space-y-12">
       <div>
         <div className="eyebrow rule-gold text-saffron-600">Explore</div>
-        <h1 className="mt-3 font-serif text-3xl lg:text-4xl text-ink-900">Discovery Hub</h1>
+        <h1 className="mt-3 font-serif text-3xl lg:text-4xl text-ink-900">Let the archive surprise you.</h1>
+        <p className="mt-2 text-base text-ink-500">A story of the day, and a doorway to places you&apos;d never think to search.</p>
       </div>
 
       {/* On This Day */}

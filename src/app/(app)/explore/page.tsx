@@ -85,10 +85,10 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
         <div className="mb-8">
           <div className="eyebrow rule-gold text-saffron-600">Browse the Atlas</div>
           <h1 className="mt-3 font-serif text-4xl text-ink-900 lg:text-5xl">
-            Explore Stories
+            Find a thread, and pull.
           </h1>
           <p className="mt-2 text-base text-ink-500">
-            Discover {total > 0 ? `${total.toLocaleString()} heritage` : "heritage"} stories from across India
+            Browse the archive by theme, era, dynasty, or place.
           </p>
         </div>
 

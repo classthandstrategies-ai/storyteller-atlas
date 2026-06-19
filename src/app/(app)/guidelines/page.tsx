@@ -1,6 +1,10 @@
 import { ScrollText, PenLine, Users, Check, Ban, ChevronRight, X } from "lucide-react";
 
-export const metadata = { title: "Community Guidelines – Storyteller Atlas" };
+export const metadata = {
+  title: "Community Guidelines | Storyteller Atlas",
+  description:
+    "The pact — a short set of commitments every contributor holds to, on sourcing, respect, consent, and what doesn't belong here.",
+};
 
 export default function GuidelinesPage() {
   return (
@@ -11,14 +15,17 @@ export default function GuidelinesPage() {
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-gold-300">
             <ScrollText className="h-7 w-7" strokeWidth={1.5} />
           </div>
+          <p className="text-saffron-200 text-sm uppercase tracking-[0.2em] font-medium mb-3">
+            The pact
+          </p>
           <h1
             className="text-4xl font-bold text-white"
             style={{ fontFamily: "Georgia, serif" }}
           >
-            Community Guidelines
+            How we keep the Atlas honest
           </h1>
           <p className="text-saffron-200 mt-3 text-lg">
-            Our shared commitment to preserving India&apos;s heritage with honesty and respect
+            A short set of commitments every contributor holds to — on sourcing, respect, consent, and what doesn&apos;t belong here.
           </p>
         </div>
       </div>

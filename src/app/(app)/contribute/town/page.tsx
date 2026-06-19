@@ -76,9 +76,9 @@ export default function ContributeTownPage() {
           <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-teal-100 text-teal-700">
             <Building2 className="h-8 w-8" strokeWidth={1.5} />
           </div>
-          <h1 className="font-serif text-3xl text-ink-900 mb-3">Town Submitted!</h1>
+          <h1 className="font-serif text-3xl text-ink-900 mb-3">Town added.</h1>
           <p className="text-ink-500 mb-8 leading-relaxed">
-            Thank you for helping map India's heritage. Your town will be reviewed and added to the Atlas.
+            It's on the map now — pin your first story to it. Thank you for helping map India's heritage.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <button
@@ -88,13 +88,13 @@ export default function ContributeTownPage() {
               }}
               className="px-5 py-2.5 border border-ink-300 text-ink-700 rounded-full text-sm font-medium hover:border-teal-400 hover:text-teal-700 transition-colors"
             >
-              Add Another Town
+              Add another town
             </button>
             <button
               onClick={() => router.push("/towns")}
               className="px-5 py-2.5 bg-teal-700 text-white rounded-full text-sm font-bold hover:bg-teal-800 transition-colors"
             >
-              Browse Towns
+              Browse towns
             </button>
           </div>
         </div>
@@ -120,8 +120,8 @@ export default function ContributeTownPage() {
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-gold-300">
             <Building2 className="h-7 w-7" strokeWidth={1.5} />
           </div>
-          <h1 className="font-serif text-4xl text-white mb-2">Add a Town</h1>
-          <p className="text-white/50 font-light">Help us map India's heritage, one village at a time</p>
+          <h1 className="font-serif text-4xl text-white mb-2">Put a place on the map.</h1>
+          <p className="text-white/50 font-light">Add a town so others can pin their stories to it.</p>
         </div>
       </div>
 
@@ -276,9 +276,9 @@ export default function ContributeTownPage() {
               {isSubmitting ? (
                 <>
                   <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
-                  Submitting…
+                  Adding…
                 </>
-              ) : <>Submit Town <ArrowRight className="h-4 w-4" /></>}
+              ) : <>Add to the map <ArrowRight className="h-4 w-4" /></>}
             </button>
           </div>
         </form>

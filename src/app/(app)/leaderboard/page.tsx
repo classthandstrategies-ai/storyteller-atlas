@@ -76,8 +76,8 @@ export default async function LeaderboardPage() {
   return (
     <main className="min-h-screen bg-ink-50 py-10 px-4 max-w-4xl mx-auto">
       <div className="eyebrow rule-gold text-saffron-600">Recognition</div>
-      <h1 className="mt-3 font-serif text-3xl lg:text-4xl text-ink-900 mb-2">Heritage Keepers</h1>
-      <p className="text-ink-500 mb-8">The community's most dedicated storytellers and historians.</p>
+      <h1 className="mt-3 font-serif text-3xl lg:text-4xl text-ink-900 mb-2">Not a contest — a thank-you.</h1>
+      <p className="text-ink-500 mb-8">The contributors keeping India's heritage alive this season.</p>
 
       {/* Podium */}
       {top3.length >= 1 && (
@@ -250,7 +250,7 @@ export default async function LeaderboardPage() {
               </table>
             </div>
           ) : (
-            <p className="text-gray-400 text-sm">No published stories this month yet.</p>
+            <p className="text-gray-400 text-sm">No points scored yet this season. The first contribution is yours for the taking.</p>
           )}
         </div>
       </section>

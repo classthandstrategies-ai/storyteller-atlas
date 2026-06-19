@@ -73,8 +73,8 @@ export default function SignupPage() {
             <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-saffron-500/10 text-saffron-600">
               <Feather className="h-6 w-6" strokeWidth={1.5} />
             </div>
-            <h1 className="font-serif text-2xl text-ink-900">Create your account</h1>
-            <p className="text-sm text-ink-500 mt-1.5">Join thousands of heritage keepers</p>
+            <h1 className="font-serif text-2xl text-ink-900">Join the Atlas</h1>
+            <p className="text-sm text-ink-500 mt-1.5">Free, always. Start reading, reacting, and adding the heritage you know.</p>
           </div>
 
           {error && (
@@ -108,12 +108,17 @@ export default function SignupPage() {
               type="submit" disabled={loading}
               className="w-full inline-flex items-center justify-center gap-2 rounded-full py-3 text-sm font-bold bg-teal-700 text-white hover:bg-teal-800 transition-colors disabled:opacity-60 disabled:cursor-not-allowed mt-2"
             >
-              {loading ? "Creating account…" : <>Create Account <ArrowRight className="h-4 w-4" /></>}
+              {loading ? "Creating your account…" : <>Create my account <ArrowRight className="h-4 w-4" /></>}
             </button>
           </form>
 
+          <p className="text-center text-xs mt-4 text-ink-400 leading-relaxed">
+            By joining you agree to keep the Atlas honest — see our{" "}
+            <Link href="/guidelines" className="text-teal-700 hover:underline">Community Guidelines</Link>.
+          </p>
+
           <p className="text-center text-sm mt-6 text-ink-500">
-            Already have an account?{" "}
+            Already a member?{" "}
             <Link href="/auth/login" className="font-semibold text-teal-700 hover:underline">Sign in</Link>
           </p>
         </div>

@@ -173,8 +173,8 @@ export default function ContributeTourPage() {
       <div className="max-w-2xl mx-auto px-4 py-8">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-2xl font-bold text-ink-900">Create Walking Tour</h1>
-          <p className="text-teal-700 mt-1">Share a heritage walk through your community</p>
+          <h1 className="text-2xl font-bold text-ink-900">Turn the map into a journey.</h1>
+          <p className="text-teal-700 mt-1">String heritage stops into a route others can follow on foot, GPS in hand.</p>
         </div>
 
         {/* Step indicator */}

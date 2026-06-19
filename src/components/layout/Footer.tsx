@@ -15,19 +15,19 @@ const COLUMNS: FooterColumn[] = [
   {
     heading: "Explore",
     links: [
-      { label: "Browse Stories", href: "/explore" },
-      { label: "Heritage Map", href: "/map" },
-      { label: "Towns & Villages", href: "/towns" },
-      { label: "Walking Tours", href: "/tours" },
+      { label: "Browse stories", href: "/explore" },
+      { label: "Heritage map", href: "/map" },
+      { label: "Towns & villages", href: "/towns" },
+      { label: "Walking tours", href: "/tours" },
     ],
   },
   {
     heading: "Contribute",
     links: [
-      { label: "Contributor Guide", href: "/guide" },
-      { label: "Submit a Story", href: "/contribute" },
-      { label: "Document an Elder", href: "/contribute/elder" },
-      { label: "Create a Tour", href: "/contribute/tour" },
+      { label: "Contributor guide", href: "/guide" },
+      { label: "Submit a story", href: "/contribute" },
+      { label: "Document an elder", href: "/contribute/elder" },
+      { label: "Create a tour", href: "/contribute/tour" },
     ],
   },
   {
@@ -36,6 +36,14 @@ const COLUMNS: FooterColumn[] = [
       { label: "Challenges", href: "/challenges" },
       { label: "Leaderboard", href: "/leaderboard" },
       { label: "Discover", href: "/discover" },
+    ],
+  },
+  {
+    heading: "About",
+    links: [
+      { label: "Our mission", href: "/about" },
+      { label: "Community guidelines", href: "/guidelines" },
+      { label: "Privacy", href: "/privacy" },
     ],
   },
 ];
@@ -50,7 +58,7 @@ export function Footer() {
     <footer className="bg-teal-700 text-white/80">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Main content */}
-        <div className="py-12 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="py-12 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-5">
           {/* Brand column */}
           <div className="lg:col-span-1 space-y-4">
             <Link
@@ -114,7 +122,7 @@ export function Footer() {
             Open source&nbsp;&bull;&nbsp;Not for profit&nbsp;&bull;&nbsp;Made in India
           </p>
           <p>
-            &copy; {CURRENT_YEAR} Storyteller Atlas. All rights reserved.
+            &copy; {CURRENT_YEAR} Storyteller Atlas. The stories belong to the communities they come from.
           </p>
         </div>
       </div>

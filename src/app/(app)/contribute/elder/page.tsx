@@ -95,8 +95,8 @@ export default function ContributeElderPage() {
       <div className="min-h-screen bg-stone-50 flex items-center justify-center">
         <div className="text-center">
           <div className="text-5xl mb-4">&#10003;</div>
-          <h2 className="text-2xl font-bold text-ink-900">Elder documented!</h2>
-          <p className="text-stone-500 mt-2">Redirecting to Elders Directory…</p>
+          <h2 className="text-2xl font-bold text-ink-900">Their memory is kept. Thank you.</h2>
+          <p className="text-stone-500 mt-2">Taking you to the elders…</p>
         </div>
       </div>
     );
@@ -106,8 +106,8 @@ export default function ContributeElderPage() {
     <div className="min-h-screen bg-stone-50">
       <div className="max-w-2xl mx-auto px-4 py-10">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-ink-900">Document an Elder</h1>
-          <p className="text-stone-500 mt-1">Help preserve the legacy of a knowledge keeper in your community.</p>
+          <h1 className="text-3xl font-bold text-ink-900">Honour a keeper of memory.</h1>
+          <p className="text-stone-500 mt-1">Record someone who carries the living history of a place or craft — with their consent.</p>
         </div>
 
         {serverError && (
@@ -259,7 +259,7 @@ export default function ContributeElderPage() {
             disabled={submitting}
             className="w-full bg-saffron-500 text-white font-bold py-3 rounded-lg hover:bg-saffron-700 transition disabled:opacity-60 text-lg"
           >
-            {submitting ? "Saving…" : "Document This Elder"}
+            {submitting ? "Saving…" : "Document this elder"}
           </button>
         </form>
       </div>

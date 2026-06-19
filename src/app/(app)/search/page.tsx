@@ -70,7 +70,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-4xl font-bold mb-2" style={{ fontFamily: "Georgia, serif", color: "#1A0F00" }}>
-            Search Results
+            What are you looking for?
           </h1>
           {q ? (
             <p className="text-base" style={{ color: "#6B5744" }}>
@@ -78,7 +78,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
               {totalAll > 0 && ` — ${totalAll} found`}
             </p>
           ) : (
-            <p className="text-base" style={{ color: "#6B5744" }}>Enter a search term to find stories, towns, tours, and elders.</p>
+            <p className="text-base" style={{ color: "#6B5744" }}>Search every story, town, and elder in the Atlas.</p>
           )}
         </div>
 
@@ -106,10 +106,10 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
           <div className="text-center py-24 rounded-2xl" style={{ backgroundColor: "#FAF5EB", border: "1px solid #E8D5B0" }}>
             <Search className="mx-auto mb-4 h-12 w-12" style={{ color: "#D4B896" }} strokeWidth={1.25} />
             <h3 className="text-xl font-semibold mb-2" style={{ fontFamily: "Georgia, serif", color: "#1A0F00" }}>
-              What story are you looking for?
+              What are you looking for?
             </h3>
             <p className="text-sm" style={{ color: "#6B5744" }}>
-              Search across stories, towns, cultural tours, and community elders.
+              Search every story, town, and elder in the Atlas.
             </p>
           </div>
         ) : (
@@ -145,10 +145,10 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
               <div className="text-center py-24 rounded-2xl" style={{ backgroundColor: "#FAF5EB", border: "1px solid #E8D5B0" }}>
                 <Leaf className="mx-auto mb-4 h-12 w-12" style={{ color: "#D4B896" }} strokeWidth={1.25} />
                 <h3 className="text-xl font-semibold mb-2" style={{ fontFamily: "Georgia, serif", color: "#1A0F00" }}>
-                  No results found
+                  Nothing matches &ldquo;{q}&rdquo; — yet.
                 </h3>
                 <p className="text-sm mb-4" style={{ color: "#6B5744" }}>
-                  We couldn&apos;t find anything matching &ldquo;{q}&rdquo;. Try different keywords.
+                  Try a broader term, or add what&apos;s missing.
                 </p>
                 <Link href="/explore" className="px-6 py-2.5 rounded-full text-sm font-semibold" style={{ backgroundColor: "#F97316", color: "#FFFDF7" }}>
                   Browse all stories

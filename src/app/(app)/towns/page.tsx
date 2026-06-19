@@ -4,7 +4,7 @@ import TownSearch from "./TownSearch";
 import { Landmark, ChevronDown, ArrowUpRight } from "lucide-react";
 
 export const metadata = {
-  title: "Towns on the Atlas | Storyteller Atlas",
+  title: "Towns & Villages | Storyteller Atlas",
 };
 
 interface Town {
@@ -65,10 +65,10 @@ export default async function TownsPage({
         <div className="relative z-10 max-w-5xl mx-auto">
           <div className="eyebrow rule-gold text-gold-300">Heritage Map</div>
           <h1 className="mt-3 font-serif text-4xl lg:text-5xl text-white">
-            Towns on the Atlas
+            Begin with a place.
           </h1>
           <p className="mt-3 text-lg text-white/65">
-            {allTowns.length} towns across India, each with a story to tell
+            Every town and the stories, elders, tours, and timelines tied to it.
           </p>
         </div>
       </div>

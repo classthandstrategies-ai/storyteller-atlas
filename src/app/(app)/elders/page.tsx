@@ -3,7 +3,7 @@ import { createServerSupabase } from "@/lib/supabase/server";
 import Link from "next/link";
 import { AlertTriangle, Plus, Mic, ArrowRight, Users } from "lucide-react";
 
-export const metadata = { title: "Elders Directory – Storyteller Atlas" };
+export const metadata = { title: "Elders | Storyteller Atlas" };
 
 function getInitials(name: string) {
   return name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2);
@@ -57,8 +57,8 @@ export default async function EldersPage({
       <div className="max-w-6xl mx-auto px-4 py-10">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-ink-900">Elders Directory</h1>
-            <p className="text-stone-500 mt-1">Keepers of living memory and oral tradition</p>
+            <h1 className="text-3xl font-bold text-ink-900">The people who remember.</h1>
+            <p className="text-stone-500 mt-1">The keepers of living memory, and the histories they carry.</p>
           </div>
           <Link
             href="/contribute/elder"
@@ -158,12 +158,12 @@ export default async function EldersPage({
         ) : (
           <div className="text-center py-16 text-stone-400">
             <Users className="mx-auto h-10 w-10 mb-4 text-stone-300" strokeWidth={1.25} />
-            <p className="text-lg font-medium">No elders found.</p>
+            <p className="text-lg font-medium">No elders recorded for this place.</p>
             <p className="text-sm mt-1">
-              Be the first to{" "}
+              Know someone who remembers?{" "}
               <Link href="/contribute/elder" className="text-saffron-500 underline">
-                document an elder
-              </Link>.
+                Document them →
+              </Link>
             </p>
           </div>
         )}

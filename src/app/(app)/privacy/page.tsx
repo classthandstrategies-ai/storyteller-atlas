@@ -3,15 +3,22 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-export const metadata = { title: "Privacy Policy – Storyteller Atlas" };
+export const metadata = {
+  title: "Privacy | Storyteller Atlas",
+  description:
+    "Your data — we collect as little as possible, never sell it, and tell you plainly what's stored and why.",
+};
 
 export default function PrivacyPage() {
   return (
     <div className="min-h-screen bg-ink-50">
       <div className="bg-ink-900 py-14 px-6">
         <div className="max-w-3xl mx-auto">
+          <p className="text-teal-300 text-sm uppercase tracking-[0.2em] font-medium mb-3">
+            Your data
+          </p>
           <h1 className="text-4xl font-bold text-white" style={{ fontFamily: "Georgia, serif" }}>
-            Privacy Policy
+            What we keep, and what we don&apos;t
           </h1>
           <p className="text-teal-300 mt-2">Last updated: June 2025</p>
         </div>
@@ -19,8 +26,8 @@ export default function PrivacyPage() {
 
       <div className="max-w-3xl mx-auto px-6 py-12 space-y-10">
         <p className="text-ink-900 text-base leading-relaxed border-l-4 border-saffron-500 pl-4">
-          Storyteller Atlas is committed to protecting your privacy. This policy explains what data we
-          collect, how we use it, and your rights as a user. We believe in plain language.
+          We collect as little as possible, never sell it, and tell you plainly what&apos;s stored and why. This
+          policy explains what data we keep, how we use it, and the rights you hold over it.
         </p>
 
         <Section Icon={Database} title="1. Data We Collect">

@@ -188,24 +188,25 @@ export default async function HomePage() {
             <div className="animate-fade-in">
               <div className="eyebrow inline-flex items-center gap-2.5 text-gold-300">
                 <span className="h-px w-6 bg-gold-400/60" />
-                Open-source · Not for profit · For India
+                The community atlas of Indian heritage
               </div>
               <h1 className="mt-6 font-serif text-5xl leading-[1.02] text-white sm:text-6xl lg:text-7xl">
-                Stories rooted<br />in <span className="text-gold-400">real ground</span>
+                A story for<br />every <span className="text-gold-400">town</span>.
               </h1>
               <p className="mt-6 max-w-lg text-lg font-light leading-relaxed text-white/65">
-                A living atlas of hyperlocal heritage — documented history and
-                living legend from every town, mapped and kept alive by the people
-                who remember it.
+                India&apos;s history doesn&apos;t live only in textbooks and capitals. It
+                lives in the stepwell behind the bus stand, the festival only one
+                valley keeps, the grandmother who remembers what stood here before
+                the highway. Storyteller Atlas exists to catch it — before it fades.
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <Link href="/explore"
                   className="inline-flex items-center gap-2 rounded-full bg-saffron-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-saffron-900/20 transition-colors hover:bg-saffron-600">
-                  Explore stories <ArrowRight className="h-4 w-4" />
+                  Explore the map <ArrowRight className="h-4 w-4" />
                 </Link>
-                <Link href="/map"
+                <Link href="/contribute"
                   className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-medium text-white/80 transition-colors hover:border-white/50 hover:text-white">
-                  <Compass className="h-4 w-4" /> View the map
+                  <Feather className="h-4 w-4" /> Share a story
                 </Link>
               </div>
 
@@ -271,6 +272,34 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* ══ HOW IT WORKS ════════════════════════════════════ */}
+      <section className="border-b border-ink-200 bg-card py-16 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-10">
+            <div className="eyebrow rule-gold text-saffron-600">Start anywhere</div>
+            <h2 className="mt-3 font-serif text-3xl text-ink-900 lg:text-4xl">How the Atlas works</h2>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-3">
+            {[
+              { n: "01", Icon: MapPin,   title: "Find a place",      desc: "Search the map for a town you know — or one you've never heard of." },
+              { n: "02", Icon: BookOpen, title: "Read its stories",  desc: "Documented accounts with sources; legends as the community remembers them." },
+              { n: "03", Icon: Feather,  title: "Add what you carry", desc: "A history, a folk tale, an elder's memory, a walking route. It all belongs here." },
+            ].map(({ n, Icon, title, desc }) => (
+              <div key={n} className="rounded-2xl border border-ink-200 bg-ink-50 p-6">
+                <div className="flex items-center justify-between">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-700/10 text-teal-700">
+                    <Icon className="h-5 w-5" strokeWidth={1.75} />
+                  </span>
+                  <span className="font-mono text-xs text-ink-300">{n}</span>
+                </div>
+                <h3 className="mt-4 font-serif text-lg text-ink-900">{title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-500">{desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ══ RECENT STORIES ══════════════════════════════════ */}
       <section className="py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -297,8 +326,8 @@ export default async function HomePage() {
       {towns.length > 0 && (
         <section className="border-y border-ink-200 bg-ink-100/60 py-16 lg:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <SectionHead eyebrow="Heritage Map" title="Towns on the Atlas"
-              sub="Every town is a chapter waiting to be read." href="/towns" cta="All towns" />
+            <SectionHead eyebrow="Begin with a place" title="Towns on the Atlas"
+              sub="Every story belongs to a real town, with real coordinates. The archive grows into a map you can walk." href="/towns" cta="All towns" />
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {towns.map((t) => <TownCard key={t.id} town={t} />)}
             </div>
@@ -313,8 +342,8 @@ export default async function HomePage() {
             <div className="eyebrow text-saffron-600">Two kinds of truth</div>
             <h2 className="mt-3 font-serif text-3xl text-ink-900 lg:text-4xl">History and legend, side by side</h2>
             <p className="mx-auto mt-3 max-w-xl text-ink-500">
-              Every entry is either evidence-backed history or a living legend carried
-              down through generations. Both are kept, and both are marked for what they are.
+              Documented history and living legend, each held to its own honest
+              standard. Both are kept, and both are marked for exactly what they are.
             </p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
@@ -322,8 +351,9 @@ export default async function HomePage() {
               <ScrollText className="h-8 w-8 text-teal-700" strokeWidth={1.5} />
               <h3 className="mt-5 font-serif text-xl text-teal-900">Documented history</h3>
               <p className="mt-3 text-sm leading-relaxed text-teal-800/80">
-                Backed by inscriptions, records and archaeology — credibility weighed
-                openly by the community.
+                Verifiable, sourced history — backed by inscriptions, gazetteers,
+                ASI records, or reputable published accounts. If a reader could
+                check it, it belongs here.
               </p>
               <Link href="/explore?type=documented"
                 className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-teal-700 hover:text-teal-800">
@@ -334,8 +364,9 @@ export default async function HomePage() {
               <Feather className="h-8 w-8 text-maroon-500" strokeWidth={1.5} />
               <h3 className="mt-5 font-serif text-xl text-maroon-700">Living legend</h3>
               <p className="mt-3 text-sm leading-relaxed text-maroon-600/80">
-                Oral tradition, myth and folklore passed down by word of mouth — the
-                soul of a place, recorded before it fades.
+                Folklore, myth, and oral tradition — the stories passed mouth to
+                mouth that may never reach a formal record, yet shape how a place
+                understands itself.
               </p>
               <Link href="/explore?type=legend"
                 className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-maroon-600 hover:text-maroon-700">
@@ -380,16 +411,16 @@ export default async function HomePage() {
         <div className="mx-auto max-w-2xl px-4">
           <div className="eyebrow rule-gold text-saffron-600 inline-block">Join us</div>
           <h2 className="mt-4 font-serif text-4xl leading-tight text-ink-900 lg:text-5xl">
-            Every town has a story.<br />Help us keep it.
+            Your town has a story.<br />Tell it.
           </h2>
           <p className="mx-auto mt-5 max-w-lg leading-relaxed text-ink-500">
-            Join a community preserving India&apos;s hyperlocal heritage — one story,
-            one elder, one tour at a time.
+            Somewhere, someone is searching for exactly the history you carry. Put
+            it on the map.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Link href="/auth/signup"
+            <Link href="/contribute"
               className="inline-flex items-center gap-2 rounded-full bg-saffron-500 px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-saffron-900/10 transition-colors hover:bg-saffron-600">
-              Join the Atlas <ArrowRight className="h-4 w-4" />
+              Contribute your first story <ArrowRight className="h-4 w-4" />
             </Link>
             <Link href="/about"
               className="inline-flex items-center gap-2 rounded-full border border-ink-300 px-8 py-3.5 text-sm font-medium text-ink-700 transition-colors hover:border-teal-500 hover:text-teal-700">

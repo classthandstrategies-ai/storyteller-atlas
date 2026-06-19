@@ -56,8 +56,8 @@ export default async function ChallengesPage() {
 
   return (
     <main className="min-h-screen bg-ink-50 py-10 px-4 max-w-4xl mx-auto">
-      <h1 className="text-3xl font-bold text-ink-900 mb-2">Challenges</h1>
-      <p className="text-gray-500 mb-8">Earn badges by contributing to the atlas.</p>
+      <h1 className="text-3xl font-bold text-ink-900 mb-2">Preserve, together.</h1>
+      <p className="text-gray-500 mb-8">Community goals that grow the Atlas — pick one and add to it.</p>
 
       {/* Active challenges */}
       <section className="mb-12">

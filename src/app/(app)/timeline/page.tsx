@@ -77,9 +77,9 @@ export default async function TimelinePage({
             <ScrollText className="h-7 w-7 text-gold-400" strokeWidth={1.25} />
           </div>
           <div className="eyebrow text-gold-300">Through the ages</div>
-          <h1 className="mt-3 font-serif text-4xl lg:text-5xl text-white">Heritage Timeline</h1>
+          <h1 className="mt-3 font-serif text-4xl lg:text-5xl text-white">Walk through the ages.</h1>
           <p className="mt-3 text-lg text-white/65 max-w-xl mx-auto">
-            Journey through India&apos;s history — from ancient civilizations to modern times
+            From the ancient world to the present, era by era.
           </p>
           <div className="mt-4 text-sm text-gold-300/80">
             {totalStories} stories across {eraOrder.length} eras
@@ -240,8 +240,8 @@ export default async function TimelinePage({
         ) && (
           <div className="text-center py-16 text-teal-700/50">
             <Inbox className="mx-auto h-10 w-10 mb-4 text-teal-300" strokeWidth={1.25} />
-            <p className="text-lg font-medium">No stories in this era yet</p>
-            <p className="text-sm mt-2">Be the first to document this period!</p>
+            <p className="text-lg font-medium">No stories in this era yet.</p>
+            <p className="text-sm mt-2">Be the first to document this period.</p>
             <Link
               href="/contribute"
               className="inline-block mt-4 px-6 py-2.5 bg-teal-600 text-white rounded-full text-sm font-medium hover:bg-teal-700 transition-colors"

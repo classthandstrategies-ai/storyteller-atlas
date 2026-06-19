@@ -19,26 +19,26 @@ export const metadata = {
 };
 
 /* ── Contribution template (copy-paste) ─────────────────────────── */
-const CONTRIBUTION_TEMPLATE = `Title:        <A clear, evocative name for the story>
-Town:         <Town name>, <State>
-Era:          <Ancient | Classical | Medieval | Mughal | Colonial | Post-Independence | Timeless>
-Category:     <Temple & Monument | Battle & War | Folk Tale | Freedom Struggle | ...>
-Story Type:   <documented | legend>
+const CONTRIBUTION_TEMPLATE = `Title:        A clear, evocative name for the story
+Town:         Town name, State
+Era:          Ancient | Classical | Medieval | Mughal | Colonial | Post-Independence | Timeless
+Category:     Temple & Monument | Battle & War | Folk Tale | Freedom Struggle | …
+Story Type:   documented | legend
 
 Summary:
-  <One or two sentences a reader sees before opening the story.>
+  One or two sentences a reader sees before opening the story.
 
 Body:
-  <The full story. Write in clear prose. Set the scene — what does the
-   place look, sound, and feel like? Name people, dates, and landmarks
-   where you know them. Mark what is known vs. believed.>
+  The full story. Set the scene — what does the place look, sound,
+  and feel like? Name people, dates, and landmarks where you know
+  them. Mark what is known versus what is believed.
 
 Sources / Citations:
-  - <Documented stories REQUIRE at least one verifiable source:
-     a book + page, gazetteer, ASI record, academic paper, or
-     reputable site URL.>
-  - <For a Living Legend, note the oral tradition instead:
-     "As told by elders of <village>" or "Recorded from <name>, 2024".>`;
+  - Documented stories need at least one verifiable source:
+    a book + page, a gazetteer, an ASI record, an academic paper,
+    or a reputable site URL.
+  - For a Living Legend, note the oral tradition instead:
+    "As told by the elders of <village>" or "Recorded from <name>, 2024."`;
 
 const eraOrder: Era[] = [
   "ancient", "classical", "medieval", "mughal", "colonial", "post_independence", "timeless",
@@ -53,10 +53,10 @@ type RoleInfo = {
   blurb: string; unlock: string;
 };
 const roles: RoleInfo[] = [
-  { role: "explorer",    label: "Explorer",    icon: "🧭", blurb: "Everyone begins here — reading, reacting, and bookmarking the stories of India's towns.",            unlock: "Join the Atlas" },
-  { role: "storyteller", label: "Storyteller", icon: "✍️", blurb: "Publish your first stories and document the elders who carry living memory.",                          unlock: "Contribute stories" },
-  { role: "curator",     label: "Curator",     icon: "🪶", blurb: "Trusted to review, verify, and refine contributions — strengthening sources and tagging eras.",        unlock: "Earn community trust" },
-  { role: "guardian",    label: "Guardian",    icon: "🛡️", blurb: "Stewards of a region's heritage who mentor contributors and safeguard the integrity of the archive.", unlock: "Sustained stewardship" },
+  { role: "explorer",    label: "Explorer",    icon: "🧭", blurb: "Everyone begins here: reading, reacting, bookmarking.",                                  unlock: "Join the Atlas" },
+  { role: "storyteller", label: "Storyteller", icon: "✍️", blurb: "You're publishing stories and documenting elders.",                                      unlock: "Contribute stories" },
+  { role: "curator",     label: "Curator",     icon: "🪶", blurb: "Trusted to review, verify, and strengthen the archive.",                                  unlock: "Earn community trust" },
+  { role: "guardian",    label: "Guardian",    icon: "🛡️", blurb: "A steward of a region's heritage, mentoring others and protecting the record.",          unlock: "Sustained stewardship" },
 ];
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
@@ -94,8 +94,8 @@ export default function GuidePage({
           </h1>
           <p className="mt-6 max-w-2xl text-lg md:text-xl text-white/80 leading-relaxed">
             Storyteller Atlas is a community archive where every story is pinned to a real
-            Indian town. This guide explains what we&apos;re building together — and exactly
-            how to add your first story.
+            Indian town. This guide is everything you need to add your first — what we&apos;re
+            building, how to write it, and the standards that keep it trustworthy.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
@@ -124,7 +124,7 @@ export default function GuidePage({
           <div className="mt-5 space-y-4 text-ink-800 text-lg leading-relaxed">
             <p>
               India&apos;s history doesn&apos;t live only in textbooks and capitals. It lives in the
-              stepwell behind the bus stand, the festival only one valley celebrates, the
+              stepwell behind the bus stand, the festival only one valley keeps, the
               grandmother who remembers what stood here before the highway. That hyperlocal
               heritage is disappearing faster than anyone is writing it down.
             </p>
@@ -219,12 +219,12 @@ export default function GuidePage({
               <div className="p-6 space-y-3 text-ink-700 leading-relaxed">
                 <p>
                   Verifiable, sourced history — backed by inscriptions, gazetteers, ASI records,
-                  academic work, or reputable published accounts.
+                  or reputable published accounts. If a reader could check it, it belongs here.
                 </p>
                 <p className="text-sm">
                   <strong className="text-emerald-700">Use it when:</strong> you can cite where the
-                  facts come from, and a reader could check them. A documented story{" "}
-                  <strong className="text-ink-900">requires at least one source.</strong>
+                  facts come from, and a reader could check them.{" "}
+                  <strong className="text-ink-900">Requires at least one source.</strong>
                 </p>
               </div>
             </div>
@@ -239,12 +239,13 @@ export default function GuidePage({
               </div>
               <div className="p-6 space-y-3 text-ink-700 leading-relaxed">
                 <p>
-                  Oral tradition, folklore, and myth — the stories passed down by word of mouth that
-                  may never appear in a formal record, yet shape how a place understands itself.
+                  Folklore, myth, and oral tradition — the stories passed mouth to mouth that
+                  may never reach a formal record, yet shape how a place understands itself.
                 </p>
                 <p className="text-sm">
                   <strong className="text-purple-700">Use it when:</strong> the story lives in memory
-                  rather than documents. Flag it clearly as oral tradition and credit who you heard it from.
+                  rather than documents. <strong className="text-ink-900">Flag it as oral tradition</strong>{" "}
+                  and credit who you heard it from.
                 </p>
               </div>
             </div>
@@ -321,10 +322,10 @@ export default function GuidePage({
 
           <div className="mt-8 space-y-4">
             {([
-              { Icon: PenLine, title: "Be specific and vivid", desc: "Use real names, dates, and places when you know them. Bring in what the place looks, sounds, and smells like — sensory detail makes history breathe." },
+              { Icon: PenLine, title: "Be specific and vivid", desc: "Real names, dates, and places where you know them. Bring in what the place looks, sounds, and smells like — sensory detail makes history breathe." },
               { Icon: ShieldCheck, title: "Stay neutral and fair", desc: "Document heritage; don't take sides. Where communities remember an event differently, present the perspectives rather than ruling between them." },
-              { Icon: ScrollText, title: "Cite sources for documented history", desc: "A Documented History story must carry at least one verifiable source — a book and page, a gazetteer, an ASI record, an academic paper, or a reputable site." },
-              { Icon: Quote, title: "Flag oral tradition honestly", desc: "Writing a Living Legend? Say so plainly — 'as told by elders of…', 'recorded from…'. Distinguish what is known from what is believed, with phrases like 'local tradition holds that…'." },
+              { Icon: ScrollText, title: "Cite sources for documented history", desc: "At least one verifiable source — a book and page, a gazetteer, an ASI record, an academic paper, or a reputable site." },
+              { Icon: Quote, title: "Flag oral tradition honestly", desc: "Writing a legend? Say so plainly. Distinguish what is known from what is believed — 'local tradition holds that…'." },
             ] as { Icon: LucideIcon; title: string; desc: string }[]).map((p) => (
               <div key={p.title} className="flex items-start gap-4 bg-card card-engraved rounded-2xl p-5">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-700/10 text-teal-700">
@@ -478,8 +479,7 @@ export default function GuidePage({
             Your town has a story. Tell it.
           </h2>
           <p className="mt-4 max-w-xl mx-auto text-white/80 text-lg leading-relaxed">
-            Pick a place you know, fill in the template, and add it to the map. Somewhere, someone is
-            searching for exactly the history you carry.
+            Somewhere, someone is searching for exactly the history you carry. Put it on the map.
           </p>
           <div className="mt-8">
             <Button asChild size="lg" variant="gold">

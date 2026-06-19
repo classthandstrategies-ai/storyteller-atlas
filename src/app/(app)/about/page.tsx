@@ -4,7 +4,11 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-export const metadata = { title: "About – Storyteller Atlas" };
+export const metadata = {
+  title: "About | Storyteller Atlas",
+  description:
+    "We're racing forgetting. An open, not-for-profit atlas of India's hyperlocal heritage — documented history and living legend, pinned to the places they belong.",
+};
 
 export default function AboutPage() {
   return (
@@ -14,14 +18,17 @@ export default function AboutPage() {
         <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-white/15 text-white">
           <Feather className="h-8 w-8" strokeWidth={1.5} />
         </div>
+        <p className="text-saffron-100 text-sm uppercase tracking-[0.2em] font-medium mb-4">
+          Our mission
+        </p>
         <h1
           className="text-5xl font-bold text-white mb-4"
           style={{ fontFamily: "Georgia, serif" }}
         >
-          About Storyteller Atlas
+          We&apos;re racing forgetting.
         </h1>
         <p className="text-saffron-100 text-xl max-w-2xl mx-auto leading-relaxed">
-          A living archive of India&apos;s towns, their histories, legends, and the people who remember them.
+          Across India, the people who remember are growing older, and the stories that never made it into a book are slipping away with each generation.
         </p>
       </div>
 
@@ -32,21 +39,22 @@ export default function AboutPage() {
             className="text-3xl font-bold text-maroon-500 mb-5"
             style={{ fontFamily: "Georgia, serif" }}
           >
-            Our Mission
+            Why we built this
           </h2>
           <div className="prose prose-stone max-w-none">
             <p className="text-ink-900 text-lg leading-relaxed">
-              We believe every town in India has stories worth preserving — stories of kings and commoners, of temples
-              and festivals, of rivers and forests, of ancestors whose wisdom shaped communities still living today.
+              Across India, the people who remember are growing older, the structures are weathering, and the stories that
+              never made it into a book are slipping away with each generation. Most of this heritage is hyperlocal — too
+              small for the textbooks, too precious to lose.
             </p>
             <p className="text-ink-900 text-lg leading-relaxed mt-4">
-              Storyteller Atlas is a community-driven platform where travelers, scholars, historians, and locals
-              collaborate to document these stories before they are forgotten. From ancient inscriptions to a
-              grandmother&apos;s recipe, every piece of knowledge has a home here.
+              Storyteller Atlas is a place to keep it. Every story is pinned to the map of India, so the knowledge stays
+              where it belongs — with the communities it came from, and free for anyone to find. We hold documented history
+              to the standard of evidence, and we honour living legend as exactly what it is: the way a place remembers itself.
             </p>
             <p className="text-ink-900 text-lg leading-relaxed mt-4">
-              Our goal is to make India&apos;s layered, diverse, and extraordinary local history accessible to every
-              curious mind — in India and across the world.
+              It is open-source and not-for-profit by design. No ads. No paywalls. No owner. What we build here belongs to
+              everyone, forever.
             </p>
           </div>
         </section>
@@ -57,29 +65,29 @@ export default function AboutPage() {
             className="text-3xl font-bold text-maroon-500 mb-8"
             style={{ fontFamily: "Georgia, serif" }}
           >
-            How It Works
+            What we hold to
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {([
               {
                 step: "1",
                 Icon: Search,
-                title: "Discover",
-                desc: "Browse towns, dynasties, and stories across India. Use the map to explore by geography, or filter by era and category.",
+                title: "Evidence where it's claimed",
+                desc: "Documented stories carry sources a reader can follow — inscriptions, gazetteers, ASI records, or reputable published accounts.",
                 color: "#EA580C",
               },
               {
                 step: "2",
                 Icon: PenLine,
-                title: "Contribute",
-                desc: "Write stories, document elders, add photographs, create walking tours. Every contribution enriches the collective memory.",
+                title: "Respect where it's owed",
+                desc: "Elders, communities, and oral traditions are credited, never extracted. The stories belong to the places they come from.",
                 color: "#880E4F",
               },
               {
                 step: "3",
                 Icon: Check,
-                title: "Verify",
-                desc: "Community members and expert historians review contributions. Verified stories are marked and given a heritage score.",
+                title: "Open by default",
+                desc: "The code is open-source; the knowledge is openly licensed. Free for all to read, and free for all to build.",
                 color: "#DAA520",
               },
             ] as { step: string; Icon: LucideIcon; title: string; desc: string; color: string }[]).map((item) => (
@@ -119,7 +127,7 @@ export default function AboutPage() {
             className="text-3xl font-bold text-maroon-500 mb-6"
             style={{ fontFamily: "Georgia, serif" }}
           >
-            Two Types of Heritage
+            Two kinds of truth
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-gradient-to-br from-teal-50 to-saffron-50 rounded-2xl p-6 border border-teal-200">
@@ -131,8 +139,8 @@ export default function AboutPage() {
                 Documented History
               </h3>
               <p className="text-teal-800 text-sm leading-relaxed">
-                Stories backed by inscriptions, records, archaeological evidence, or scholarly sources.
-                These are verified by historians and marked with a heritage seal.
+                Verifiable, sourced history — backed by inscriptions, gazetteers, ASI records, or reputable
+                published accounts. If a reader could check it, it belongs here.
               </p>
               <div className="mt-4 flex items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-teal-200 text-teal-800 rounded-full text-xs font-medium">
@@ -149,8 +157,8 @@ export default function AboutPage() {
                 Living Legend
               </h3>
               <p className="text-purple-800 text-sm leading-relaxed">
-                Oral traditions, folk tales, local myths, and stories passed down through generations.
-                Valuable cultural knowledge that may not appear in formal records.
+                Folklore, myth, and oral tradition — the stories passed mouth to mouth that may never reach a
+                formal record, yet shape how a place understands itself. Flagged honestly, credited to who told them.
               </p>
               <div className="mt-4 flex items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs font-medium">
@@ -168,11 +176,11 @@ export default function AboutPage() {
             className="text-2xl font-bold text-white mb-3"
             style={{ fontFamily: "Georgia, serif" }}
           >
-            Open Source & Community Built
+            Open source &amp; community built
           </h2>
           <p className="text-teal-200 mb-6 max-w-xl mx-auto">
-            Storyteller Atlas is open source. Every line of code, every story, every correction is a
-            community contribution. Built with care for India.
+            Every line of code, every story, every correction is a community contribution. No ads, no paywalls,
+            no owner — only the archive we keep together. Built with care for India.
           </p>
           <a
             href="https://github.com/storyteller-atlas"
@@ -193,12 +201,12 @@ export default function AboutPage() {
             className="text-3xl font-bold text-maroon-500 mb-6"
             style={{ fontFamily: "Georgia, serif" }}
           >
-            The Team
+            Who builds it
           </h2>
           <p className="text-teal-700 text-base leading-relaxed mb-6">
-            Storyteller Atlas is built and maintained by a passionate group of developers, historians,
-            travel writers, and heritage enthusiasts from across India. We are always looking for
-            collaborators — historians, translators, photographers, and storytellers.
+            The Atlas is built and kept by travellers, scholars, translators, photographers, and locals from
+            across India, writing the record together. There is no editorial board above the community — only
+            people who care, and the standards we hold to. We are always looking for more hands.
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {["Contributor", "Contributor", "Contributor", "Contributor"].map((_, i) => (
@@ -215,11 +223,11 @@ export default function AboutPage() {
             ))}
           </div>
           <p className="text-sm text-teal-500 mt-4 text-center">
-            Want to join?{" "}
+            This only works if we build it together.{" "}
             <Link href="/contribute" className="text-saffron-500 underline">
-              Start contributing
-            </Link>{" "}
-            and become part of the team.
+              Add your first story
+            </Link>
+            .
           </p>
         </section>
       </div>

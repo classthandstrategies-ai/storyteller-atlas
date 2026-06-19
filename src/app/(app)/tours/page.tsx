@@ -138,8 +138,8 @@ export default async function ToursPage({
         <div className="atlas-contours absolute inset-0" />
         <div className="relative z-10 max-w-5xl mx-auto">
           <div className="eyebrow rule-gold text-gold-300">Walk the past</div>
-          <h1 className="mt-3 font-serif text-4xl lg:text-5xl text-white">Walking Tours</h1>
-          <p className="mt-3 text-white/65">Guided heritage walks through history</p>
+          <h1 className="mt-3 font-serif text-4xl lg:text-5xl text-white">Heritage on foot.</h1>
+          <p className="mt-3 text-white/65">GPS-guided walks that connect the stories of a place into a journey.</p>
         </div>
       </div>
 
