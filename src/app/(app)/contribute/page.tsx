@@ -12,6 +12,7 @@ import { createStory } from "@/server/actions/stories";
 import { createClient } from "@/lib/supabase/client";
 import StoryPreview from "@/components/stories/StoryPreview";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { Check, ScrollText, Feather, ArrowLeft, ArrowRight, Plus, X } from "lucide-react";
 
 // ---- Schemas ----
@@ -589,6 +590,7 @@ export default function ContributePage() {
         lng: state.lng ? parseFloat(state.lng) : undefined,
       });
       if (result?.slug) {
+        toast.success("Your story is on the map. Thank you for keeping it alive. 🪔");
         router.push(`/stories/${result.slug}`);
       }
     } catch (e: any) {
