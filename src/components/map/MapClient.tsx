@@ -9,6 +9,7 @@ import { eraMeta } from "@/lib/theme"
 import MapFilterPanel from "./MapFilterPanel"
 import MapStoryDrawer from "./MapStoryDrawer"
 import MapLegend from "./MapLegend"
+import ChronoTimeline from "./ChronoTimeline"
 import { LocateFixed } from "lucide-react"
 
 // Dynamically import the actual Leaflet map to avoid SSR issues
@@ -54,6 +55,9 @@ const DEFAULT_FILTERS: StoryFilters = {
   showTours: false,
 }
 
+// Eras in chronological order — drives the Chronoscape timeline sweep.
+const ERA_ORDER = Object.keys(eraMeta)
+
 export default function MapClient() {
   const [filters, setFilters] = useState<StoryFilters>(DEFAULT_FILTERS)
   const [selectedStory, setSelectedStory] = useState<Story | null>(null)
@@ -64,6 +68,7 @@ export default function MapClient() {
   const [nearbyStories, setNearbyStories] = useState<Story[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [nearMeLoading, setNearMeLoading] = useState(false)
+  const [playStep, setPlayStep] = useState<number | null>(null) // Chronoscape sweep index; null = idle
 
   // Fetch all published stories on mount
   useEffect(() => {
@@ -134,14 +139,41 @@ export default function MapClient() {
     )
   }, [isNearMeActive])
 
-  // Apply client-side filters
+  // Chronoscape: when playing, step the era filter forward through time,
+  // then finish on "all ages" lit together.
+  useEffect(() => {
+    if (playStep === null) return
+    if (playStep >= ERA_ORDER.length) {
+      setFilters((f) => ({ ...f, era: null }))
+      setPlayStep(null)
+      return
+    }
+    setFilters((f) => ({ ...f, era: ERA_ORDER[playStep] }))
+    const t = setTimeout(() => setPlayStep((s) => (s === null ? null : s + 1)), 1700)
+    return () => clearTimeout(t)
+  }, [playStep])
+
+  const handleSelectEra = useCallback((era: string | null) => {
+    setPlayStep(null) // a manual pick stops the sweep
+    setFilters((f) => ({ ...f, era }))
+  }, [])
+
+  const handleTogglePlay = useCallback(() => {
+    setPlayStep((p) => (p === null ? 0 : null))
+  }, [])
+
+  // Apply client-side filters. `base` respects every filter EXCEPT era, so the
+  // Chronoscape timeline can show a per-era story count while one era is active.
   const sourceStories = isNearMeActive ? nearbyStories : allStories
-  const filteredStories = sourceStories.filter((s) => {
-    if (filters.era && s.era !== filters.era) return false
+  const base = sourceStories.filter((s) => {
     if (filters.category && s.category !== filters.category) return false
     if (filters.story_type !== "all" && s.story_type !== filters.story_type) return false
     return true
   })
+  const filteredStories = filters.era ? base.filter((s) => s.era === filters.era) : base
+
+  const eraCounts: Record<string, number> = {}
+  for (const s of base) eraCounts[s.era] = (eraCounts[s.era] ?? 0) + 1
 
   return (
     <div className="flex h-[calc(100vh-64px)] overflow-hidden">
@@ -165,6 +197,21 @@ export default function MapClient() {
           isNearMeActive={isNearMeActive}
           onStorySelect={setSelectedStory}
           selectedStoryId={selectedStory?.id ?? null}
+        />
+
+        {/* Chronoscape — floating timeline scrubber, bottom-center */}
+        <ChronoTimeline
+          eras={ERA_ORDER.map((k) => ({
+            key: k,
+            label: eraMeta[k].label,
+            period: eraMeta[k].period,
+            color: eraMeta[k].color,
+          }))}
+          activeEra={filters.era}
+          counts={eraCounts}
+          playing={playStep !== null}
+          onSelectEra={handleSelectEra}
+          onTogglePlay={handleTogglePlay}
         />
 
         {/* Near Me button — floating bottom-right */}

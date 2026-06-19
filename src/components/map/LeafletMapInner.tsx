@@ -33,6 +33,7 @@ function createEraIcon(era: string, isSelected: boolean): L.DivIcon {
       color:white;font-weight:700;font-size:${isSelected ? 14 : 11}px;
       box-shadow:${isSelected ? "0 0 0 3px " + color + "66, 0 2px 8px rgba(0,0,0,0.35)" : "0 2px 6px rgba(0,0,0,0.25)"};
       transition:all 0.15s;
+      animation:chrono-pop 0.45s ease-out;
     ">${initial}</div>`,
     className: "",
     iconSize: [size, size],

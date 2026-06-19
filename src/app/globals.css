@@ -355,6 +355,13 @@
   to   { opacity: 1; transform: translateY(0); }
 }
 
+/* Chronoscape — map pins "light up" as the timeline sweeps each era */
+@keyframes chrono-pop {
+  0%   { transform: scale(0.2); opacity: 0; }
+  60%  { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1);    opacity: 1; }
+}
+
 .animate-fade-in   { animation: fade-in 0.4s ease-out; }
 .animate-slide-up  { animation: slide-up 0.5s ease-out; }
 .animate-flicker   { animation: flicker 3s ease-in-out infinite; }
