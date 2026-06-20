@@ -104,10 +104,13 @@ export default async function StoryDetailPage({ params }: PageProps) {
   return (
     <div className="min-h-screen bg-background">
       {/* ══ HERO ════════════════════════════════════════════ */}
-      <div className={`relative overflow-hidden border-b border-ink-200 ${isLegend ? "legend-bg" : ""}`}>
-        {!isLegend && (
-          <div className="absolute inset-0" style={{ background: `linear-gradient(135deg, ${eraBg} 0%, transparent 70%)` }} />
-        )}
+      <div className="relative overflow-hidden border-b border-ink-200">
+        {/* Soft era/legend tint that fades to transparent over the themed page
+            background — stays readable in dark themes (unlike a fixed-light wash). */}
+        <div
+          className="absolute inset-0 opacity-70"
+          style={{ background: `linear-gradient(135deg, ${isLegend ? "#EDE9FE" : eraBg} 0%, transparent 70%)` }}
+        />
         <div className="relative z-10 mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:py-20">
           <Link
             href="/explore"

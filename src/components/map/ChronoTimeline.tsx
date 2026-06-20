@@ -35,7 +35,10 @@ export default function ChronoTimeline({
 
   return (
     <div className="pointer-events-none absolute inset-x-0 bottom-6 z-[1000] flex justify-center px-4">
-      <div className="pointer-events-auto flex w-full max-w-3xl items-center gap-3 rounded-2xl border border-white/10 bg-ink-900/85 px-3 py-2.5 shadow-2xl backdrop-blur-md">
+      <div
+        className="pointer-events-auto flex w-full max-w-3xl items-center gap-3 rounded-2xl border border-white/10 px-3 py-2.5 shadow-2xl backdrop-blur-md"
+        style={{ backgroundColor: "rgba(13, 27, 42, 0.92)" }}
+      >
         {/* Play / pause — sweep through the ages */}
         <button
           type="button"
