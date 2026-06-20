@@ -8,7 +8,9 @@ import Link from "next/link";
 import StoryCard from "@/components/stories/StoryCard";
 import StoryReactions from "./StoryReactions";
 import ProvenancePanel from "@/components/stories/ProvenancePanel";
+import ConnectionCard from "@/components/stories/ConnectionCard";
 import { incrementViewCount } from "@/server/actions/stories";
+import { getConnectedStories } from "@/server/actions/connections";
 import {
   MapPin, User, Calendar, BadgeCheck, Eye, MessageCircle, ArrowLeft,
   Landmark, ScrollText, Feather, Tag, BookMarked,
@@ -100,6 +102,14 @@ export default async function StoryDetailPage({ params }: PageProps) {
       .limit(4);
     relatedStories = rel ?? [];
   }
+
+  // Connected across the Atlas — cross-town threads (dynasty / tag / theme)
+  const connections = await getConnectedStories(story.id, {
+    townId: story.town_id,
+    era: story.era,
+    category: story.category,
+    limit: 6,
+  });
 
   return (
     <div className="min-h-screen bg-background">
@@ -367,6 +377,25 @@ export default async function StoryDetailPage({ params }: PageProps) {
             {relatedStories.map((s) => (
               <StoryCard key={s.id} {...s} town_name={town.name} />
             ))}
+          </div>
+        </div>
+      )}
+
+      {/* Connected across the Atlas — cross-town threads */}
+      {connections.length > 0 && (
+        <div className="border-t border-ink-200 bg-ink-100/50">
+          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+            <div className="eyebrow rule-gold text-saffron-600">Threads across the map</div>
+            <h2 className="mt-3 font-serif text-3xl text-ink-900">Connected across the Atlas</h2>
+            <p className="mt-2 max-w-2xl text-ink-500">
+              Stories from other towns that share this one&apos;s history — a dynasty, a theme, an age.
+              Follow a thread and watch the map connect.
+            </p>
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {connections.map((c) => (
+                <ConnectionCard key={c.id} c={c} />
+              ))}
+            </div>
           </div>
         </div>
       )}
