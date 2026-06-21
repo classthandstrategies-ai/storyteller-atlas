@@ -11,6 +11,7 @@ import ProvenancePanel from "@/components/stories/ProvenancePanel";
 import ConnectionCard from "@/components/stories/ConnectionCard";
 import { incrementViewCount } from "@/server/actions/stories";
 import { getConnectedStories } from "@/server/actions/connections";
+import { getCorroborations } from "@/server/actions/corroboration";
 import {
   MapPin, User, Calendar, BadgeCheck, Eye, MessageCircle, ArrowLeft,
   Landmark, ScrollText, Feather, Tag, BookMarked,
@@ -104,12 +105,21 @@ export default async function StoryDetailPage({ params }: PageProps) {
   }
 
   // Connected across the Atlas — cross-town threads (dynasty / tag / theme)
-  const connections = await getConnectedStories(story.id, {
-    townId: story.town_id,
-    era: story.era,
-    category: story.category,
-    limit: 6,
-  });
+  // + auto-corroboration — independent documented+sourced accounts (feeds confidence)
+  const [connections, corroborations] = await Promise.all([
+    getConnectedStories(story.id, {
+      townId: story.town_id,
+      era: story.era,
+      category: story.category,
+      limit: 6,
+    }),
+    getCorroborations(story.id, {
+      townId: story.town_id,
+      era: story.era,
+      category: story.category,
+      limit: 4,
+    }),
+  ]);
 
   return (
     <div className="min-h-screen bg-background">
@@ -288,7 +298,9 @@ export default async function StoryDetailPage({ params }: PageProps) {
               confirms,
               disputes,
               isFeatured: !!story.is_featured,
+              corroborations: corroborations.length,
             }}
+            corroborations={corroborations}
           />
 
           {/* Reactions */}

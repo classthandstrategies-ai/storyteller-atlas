@@ -12,6 +12,7 @@ export type ProvenanceInput = {
   confirms: number;
   disputes: number;
   isFeatured: boolean;
+  corroborations?: number; // independent documented+sourced accounts supporting the same context
 };
 
 export type Provenance = {
@@ -27,6 +28,7 @@ export function computeProvenance({
   confirms,
   disputes,
   isFeatured,
+  corroborations = 0,
 }: ProvenanceInput): Provenance {
   if (storyType === "legend") {
     return {
@@ -37,19 +39,21 @@ export function computeProvenance({
     };
   }
 
-  // Weighted: sources (45%) + verification balance (30%) + curator feature (10%),
-  // on a 15% baseline for being a published, documented account.
-  const sourcePart = (Math.min(sourceCount, 3) / 3) * 0.45;
+  // Weighted evidence model, summing to 1.0 on a 10% baseline for being a
+  // published documented account:
+  //   sources (40%) + independent corroboration (15%) + verification (25%) + curator feature (10%).
+  const sourcePart = (Math.min(sourceCount, 3) / 3) * 0.4;
+  const corroborationPart = (Math.min(corroborations, 3) / 3) * 0.15;
   const votes = confirms + disputes;
-  const votePart = (votes > 0 ? confirms / votes : 0.5) * 0.3; // neutral 0.5 when no votes
+  const votePart = (votes > 0 ? confirms / votes : 0.5) * 0.25; // neutral 0.5 when no votes
   const featuredPart = isFeatured ? 0.1 : 0;
-  const score = Math.max(0, Math.min(1, 0.15 + sourcePart + votePart + featuredPart));
+  const score = Math.max(0, Math.min(1, 0.1 + sourcePart + corroborationPart + votePart + featuredPart));
 
   if (score >= 0.75)
-    return { tier: "high", score, label: "Well-corroborated", blurb: "Backed by multiple sources and community verification." };
+    return { tier: "high", score, label: "Well-corroborated", blurb: "Backed by sources and independently corroborated by other accounts." };
   if (score >= 0.45)
-    return { tier: "medium", score, label: "Corroborated", blurb: "Supported by sources — more verification is welcome." };
-  return { tier: "low", score, label: "Needs corroboration", blurb: "Thinly sourced — add a citation or verify it to strengthen the record." };
+    return { tier: "medium", score, label: "Corroborated", blurb: "Supported by sources — independent corroboration strengthens it further." };
+  return { tier: "low", score, label: "Needs corroboration", blurb: "Thinly sourced — add a citation or find a corroborating account to strengthen it." };
 }
 
 export const TIER_COLOR: Record<ProvenanceTier, string> = {

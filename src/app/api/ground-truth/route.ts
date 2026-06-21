@@ -14,6 +14,7 @@ import { NextResponse } from "next/server";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { computeProvenance } from "@/lib/provenance";
 import { getConnectedStories } from "@/server/actions/connections";
+import { getCorroborations } from "@/server/actions/corroboration";
 
 export const dynamic = "force-dynamic";
 
@@ -35,7 +36,7 @@ export async function OPTIONS() {
 }
 
 // Turn a story row into a cited, grounding-ready record.
-function buildRecord(story: any, connections?: unknown[]) {
+function buildRecord(story: any, connections?: unknown[], corroborations?: any[]) {
   const sources = Array.isArray(story.sources) ? story.sources : [];
   const votes = story.story_verifications ?? [];
   const confirms = votes.filter((v: any) => v.vote === "confirm").length;
@@ -48,6 +49,7 @@ function buildRecord(story: any, connections?: unknown[]) {
     confirms,
     disputes,
     isFeatured: !!story.is_featured,
+    corroborations: corroborations?.length ?? 0,
   });
 
   const grounding_note = isLegend
@@ -92,6 +94,23 @@ function buildRecord(story: any, connections?: unknown[]) {
             reason: c.reason, // the human-readable thread, e.g. "Through the Namgyal dynasty"
             kind: c.kind, // dynasty | tag | theme
           })),
+        }
+      : {}),
+    // Independent supporting evidence — documented, sourced accounts that
+    // corroborate this claim from OTHER towns. Feeds the confidence above.
+    ...(corroborations && corroborations.length && !isLegend
+      ? {
+          corroboration: {
+            count: corroborations.length,
+            by: corroborations.map((c: any) => ({
+              title: c.title,
+              slug: c.slug,
+              url: `/stories/${c.slug}`,
+              town: c.town_name ?? null,
+              basis: c.basis, // e.g. "the Namgyal dynasty"
+              sources: c.sourceCount,
+            })),
+          },
         }
       : {}),
   };
@@ -144,19 +163,27 @@ export async function GET(req: Request) {
         );
       }
 
-      const connections = await getConnectedStories(story.id, {
-        townId: story.town_id,
-        era: story.era,
-        category: story.category,
-        limit: 6,
-      });
+      const [connections, corroborations] = await Promise.all([
+        getConnectedStories(story.id, {
+          townId: story.town_id,
+          era: story.era,
+          category: story.category,
+          limit: 6,
+        }),
+        getCorroborations(story.id, {
+          townId: story.town_id,
+          era: story.era,
+          category: story.category,
+          limit: 4,
+        }),
+      ]);
 
       return json({
         service: SERVICE.service,
         license: SERVICE.license,
         as_of: asOf,
         query: { story: storySlug },
-        record: buildRecord(story, connections),
+        record: buildRecord(story, connections, corroborations),
       });
     }
 
