@@ -3,23 +3,19 @@
 
 import { createServerSupabase } from "@/lib/supabase/server"
 import { eraMeta } from "@/lib/theme"
+import { rankCorroborations, type Corroboration, type CorroborationGroup } from "@/lib/corroboration-rank"
 
 // ── Auto-corroboration ───────────────────────────────────────────
 // Detect independent supporting evidence already in the archive: OTHER
 // documented, *sourced* stories from OTHER towns that share a strong
-// historical signal (a dynasty, a tag, an era). Legends never corroborate
-// facts, and same-town stories aren't "independent" — so both are excluded.
-// The COUNT feeds the provenance score (see src/lib/provenance.ts); the list
-// is surfaced on the story page and over the Ground-Truth API.
+// historical signal (a dynasty, a tag, an era). This file does the IO —
+// fetching candidate rows and grouping them by basis in priority order —
+// then delegates the *decision* (filter/dedup/order) to the pure, unit-tested
+// rankCorroborations() in src/lib/corroboration-rank.ts.
+// The COUNT feeds the provenance score (src/lib/provenance.ts); the list is
+// surfaced on the story page and over the Ground-Truth API.
 
-export type Corroboration = {
-  id: string
-  title: string
-  slug: string
-  town_name: string | null
-  basis: string // why it corroborates, e.g. "the Namgyal dynasty"
-  sourceCount: number
-}
+export type { Corroboration } // re-exported for existing imports
 
 const SEL = "id, title, slug, era, category, story_type, town_id, sources, towns(name)"
 
@@ -30,28 +26,8 @@ export async function getCorroborations(
   const limit = opts?.limit ?? 4
   try {
     const supabase = await createServerSupabase()
-    const found = new Map<string, Corroboration>()
-    const order: string[] = [] // discovery order: dynasty > tag > era
-
-    const consider = (rows: any[], basis: string) => {
-      for (const s of rows ?? []) {
-        if (!s || s.id === storyId) continue
-        if (s.story_type !== "documented") continue // facts corroborate facts
-        if (opts?.townId && s.town_id === opts.townId) continue // independent = cross-town
-        const sources = Array.isArray(s.sources) ? s.sources : []
-        if (sources.length === 0) continue // must itself be sourced
-        if (found.has(s.id)) continue
-        found.set(s.id, {
-          id: s.id,
-          title: s.title,
-          slug: s.slug,
-          town_name: s.towns?.name ?? null,
-          basis,
-          sourceCount: sources.length,
-        })
-        order.push(s.id)
-      }
-    }
+    const ctx = { storyId, townId: opts?.townId }
+    const groups: CorroborationGroup[] = []
 
     // 1 ── shared dynasty (strongest): this town's dynasties → sibling towns → their stories
     if (opts?.townId) {
@@ -74,7 +50,7 @@ export async function getCorroborations(
           .eq("status", "published")
           .neq("id", storyId)
           .limit(8)
-        consider(rows, dynastyName ? `the ${dynastyName} dynasty` : "a shared dynasty")
+        groups.push({ rows: rows ?? [], basis: dynastyName ? `the ${dynastyName} dynasty` : "a shared dynasty" })
       }
     }
 
@@ -90,11 +66,13 @@ export async function getCorroborations(
       const ids = (tagRows ?? []).map((r: any) => r.story_id)
       if (ids.length === 0) continue
       const { data: rows } = await supabase.from("stories").select(SEL).in("id", ids).eq("status", "published").limit(8)
-      consider(rows, `the theme “${tag}”`)
+      groups.push({ rows: rows ?? [], basis: `the theme “${tag}”` })
     }
 
-    // 3 ── same era + category (ambient backfill, only if thin)
-    if (found.size < limit && opts?.era && opts?.category) {
+    let result = rankCorroborations(groups, ctx, limit)
+
+    // 3 ── same era + category (ambient backfill, only fetched if still thin)
+    if (result.length < limit && opts?.era && opts?.category) {
       const { data: rows } = await supabase
         .from("stories")
         .select(SEL)
@@ -104,10 +82,11 @@ export async function getCorroborations(
         .neq("id", storyId)
         .limit(8)
       const eraLabel = (eraMeta as any)[opts.era]?.label ?? opts.era
-      consider(rows, `the ${eraLabel} period`)
+      groups.push({ rows: rows ?? [], basis: `the ${eraLabel} period` })
+      result = rankCorroborations(groups, ctx, limit)
     }
 
-    return order.slice(0, limit).map((id) => found.get(id)!)
+    return result
   } catch {
     return []
   }
