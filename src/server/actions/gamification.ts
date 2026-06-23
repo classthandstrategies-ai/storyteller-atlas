@@ -2,6 +2,11 @@
 "use server"
 
 import { createServerSupabase } from "@/lib/supabase/server"
+import {
+  computeHeritageScore,
+  type ContributionCounts,
+  CONTRIBUTION_POINTS,
+} from "@/lib/heritage-score"
 
 export async function getHeritageScore(userId: string) {
   const supabase = await createServerSupabase()
@@ -26,17 +31,20 @@ export async function getHeritageScore(userId: string) {
     supabase.from("oral_histories").select("*", { count: "exact", head: true }).eq("interviewer_id", userId),
   ])
 
-  const score =
-    (stories ?? 0) * 10 +
-    (featuredStories ?? 0) * 20 +
-    (tours ?? 0) * 8 +
-    (verifications ?? 0) * 1 +
-    (corrections ?? 0) * 5 +
-    (comments ?? 0) * 2 +
-    (elders ?? 0) * 5 +
-    (oralHistories ?? 0) * 5
+  const counts: ContributionCounts = {
+    stories: stories ?? 0,
+    featuredStories: featuredStories ?? 0,
+    tours: tours ?? 0,
+    verifications: verifications ?? 0,
+    corrections: corrections ?? 0,
+    comments: comments ?? 0,
+    elders: elders ?? 0,
+    oralHistories: oralHistories ?? 0,
+  }
 
-  return { score, breakdown: { stories, featuredStories, tours, verifications, corrections, comments, elders, oralHistories } }
+  const score = computeHeritageScore(counts)
+
+  return { score, breakdown: counts }
 }
 
 export async function checkAndAwardBadges(userId: string) {
