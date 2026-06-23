@@ -2,6 +2,7 @@
 "use server"
 
 import { createServerSupabase } from "@/lib/supabase/server"
+import { rankConnections, type Connection, type ConnectionGroup } from "@/lib/connections-rank"
 
 // ── Connected Stories ────────────────────────────────────────────
 // Turn isolated articles into a web of meaning by computing cross-town
@@ -10,23 +11,15 @@ import { createServerSupabase } from "@/lib/supabase/server"
 //   2. Shared tag      (story_tags)
 //   3. Shared era + category                                       [ambient]
 // Every connection carries the REASON it connects, which is the whole point.
+//
+// This file does the IO — fetching candidate rows and grouping them by the
+// reason/kind on which they connect — then delegates the *decision*
+// (dedup-to-strongest, weight ordering) to the pure, unit-tested
+// rankConnections() in src/lib/connections-rank.ts.
 
-export type Connection = {
-  id: string
-  title: string
-  slug: string
-  summary: string | null
-  era: string | null
-  category: string | null
-  story_type: string | null
-  header_image_url: string | null
-  town_name: string | null
-  reason: string        // human-readable "why" — e.g. "Through the Chola dynasty"
-  kind: "dynasty" | "tag" | "theme"
-  weight: number        // ranking strength
-}
+export type { Connection } // re-exported for existing imports (e.g. ConnectionCard)
 
-const KIND_WEIGHT = { dynasty: 100, tag: 50, theme: 20 } as const
+const SEL = "id, title, slug, summary, era, category, story_type, header_image_url, town_id, towns(name)"
 
 export async function getConnectedStories(
   storyId: string,
@@ -35,28 +28,8 @@ export async function getConnectedStories(
   const limit = opts?.limit ?? 6
   try {
     const supabase = await createServerSupabase()
-    const found = new Map<string, Connection>() // dedupe by story id, keep strongest
-
-    const consider = (rows: any[], kind: Connection["kind"], reason: string) => {
-      for (const s of rows ?? []) {
-        if (!s || s.id === storyId) continue
-        // "Connected across the Atlas" is strictly cross-town — same-town
-        // stories belong to the "More from this town" section instead.
-        if (opts?.townId && s.town_id === opts.townId) continue
-        const town_name = s.towns?.name ?? null
-        const weight = KIND_WEIGHT[kind]
-        const prev = found.get(s.id)
-        if (prev && prev.weight >= weight) continue
-        found.set(s.id, {
-          id: s.id, title: s.title, slug: s.slug, summary: s.summary ?? null,
-          era: s.era ?? null, category: s.category ?? null, story_type: s.story_type ?? null,
-          header_image_url: s.header_image_url ?? null, town_name,
-          reason, kind, weight,
-        })
-      }
-    }
-
-    const SEL = "id, title, slug, summary, era, category, story_type, header_image_url, town_id, towns(name)"
+    const ctx = { storyId, townId: opts?.townId }
+    const groups: ConnectionGroup[] = []
 
     // 1 ── Shared dynasty (via this story's town → dynasties → other towns → their stories)
     if (opts?.townId) {
@@ -81,7 +54,11 @@ export async function getConnectedStories(
           .eq("status", "published")
           .neq("id", storyId)
           .limit(8)
-        consider(rows, "dynasty", dynastyName ? `Through the ${dynastyName} dynasty` : "Through a shared dynasty")
+        groups.push({
+          rows: rows ?? [],
+          kind: "dynasty",
+          reason: dynastyName ? `Through the ${dynastyName} dynasty` : "Through a shared dynasty",
+        })
       }
     }
 
@@ -99,11 +76,13 @@ export async function getConnectedStories(
       if (ids.length === 0) continue
       const { data: rows } = await supabase
         .from("stories").select(SEL).in("id", ids).eq("status", "published").limit(8)
-      consider(rows, "tag", `Shares the theme “${tag}”`)
+      groups.push({ rows: rows ?? [], kind: "tag", reason: `Shares the theme “${tag}”` })
     }
 
-    // 3 ── Same era + category (ambient backfill, only if we're thin)
-    if (found.size < limit && opts?.era && opts?.category) {
+    let result = rankConnections(groups, ctx, limit)
+
+    // 3 ── Same era + category (ambient backfill, only fetched if we're still thin)
+    if (result.length < limit && opts?.era && opts?.category) {
       const { data: rows } = await supabase
         .from("stories")
         .select(SEL)
@@ -112,12 +91,11 @@ export async function getConnectedStories(
         .eq("status", "published")
         .neq("id", storyId)
         .limit(8)
-      consider(rows, "theme", "Same era and theme")
+      groups.push({ rows: rows ?? [], kind: "theme", reason: "Same era and theme" })
+      result = rankConnections(groups, ctx, limit)
     }
 
-    return Array.from(found.values())
-      .sort((a, b) => b.weight - a.weight)
-      .slice(0, limit)
+    return result
   } catch {
     return []
   }
