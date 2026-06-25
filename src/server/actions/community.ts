@@ -3,6 +3,11 @@
 
 import { createServerSupabase } from "@/lib/supabase/server"
 import { revalidatePath } from "next/cache"
+import {
+  computeVerificationCounts,
+  groupReactions,
+  threadComments,
+} from "@/lib/community-logic"
 
 export async function submitVerification(
   storyId: string,
@@ -66,12 +71,11 @@ export async function getVerifications(storyId: string) {
 
   if (error) return { verifications: null, counts: null, error }
 
-  const confirms = (data || []).filter((v) => v.vote === "confirm").length
-  const disputes = (data || []).filter((v) => v.vote === "dispute").length
+  const counts = computeVerificationCounts(data || [])
 
   return {
     verifications: data,
-    counts: { confirms, disputes, total: data?.length ?? 0 },
+    counts,
     error: null,
   }
 }
