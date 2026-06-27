@@ -17,15 +17,10 @@ tradition passed down through generations.
 
 ## 📸 Screenshot
 
-<!--
-  TODO: Add a screenshot or short GIF of the app here.
-  Recommended: capture the home page or the story map, save it to
-  `docs/screenshot.png` (or a .gif), and reference it below:
+![Storyteller Atlas — home page](docs/screenshot.png)
 
-  ![Storyteller Atlas — story map](docs/screenshot.png)
--->
-
-_Add a screenshot or GIF here — see the comment in this section for where to drop the file._
+> _Replace `docs/screenshot.png` with a fresh capture (or a short GIF) any time
+> the UI changes — the README references it from there._
 
 ---
 
