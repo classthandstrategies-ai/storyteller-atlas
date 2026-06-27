@@ -43,7 +43,7 @@ export const KIND_WEIGHT = { dynasty: 100, tag: 50, theme: 20 } as const;
 export function rankConnections(
   groups: ConnectionGroup[],
   ctx: ConnectionContext,
-  limit = 6,
+  limit = 6
 ): Connection[] {
   const found = new Map<string, Connection>(); // dedupe by story id, keep strongest
 

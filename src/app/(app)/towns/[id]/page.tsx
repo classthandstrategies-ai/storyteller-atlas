@@ -16,15 +16,21 @@ export async function generateMetadata({ params }: { params: { id: string } }) {
   return { title: `${data.name}, ${data.state} | Storyteller Atlas` };
 }
 
-export default async function TownDetailPage({ params }: { params: { id: string } }) {
+export default async function TownDetailPage({
+  params,
+}: {
+  params: { id: string };
+}) {
   const supabase = await createServerSupabase();
 
   const { data: town } = await supabase
     .from("towns")
-    .select(`
+    .select(
+      `
       *,
       districts (id, name)
-    `)
+    `
+    )
     .eq("id", params.id)
     .single();
 
@@ -32,10 +38,22 @@ export default async function TownDetailPage({ params }: { params: { id: string 
 
   // Counts
   const [storiesRes, toursRes, oralsRes, discussionsRes] = await Promise.all([
-    supabase.from("stories").select("id", { count: "exact", head: true }).eq("town_id", params.id),
-    supabase.from("tours").select("id", { count: "exact", head: true }).eq("town_id", params.id),
-    supabase.from("oral_histories").select("id", { count: "exact", head: true }).eq("town_id", params.id),
-    supabase.from("town_discussions").select("id", { count: "exact", head: true }).eq("town_id", params.id),
+    supabase
+      .from("stories")
+      .select("id", { count: "exact", head: true })
+      .eq("town_id", params.id),
+    supabase
+      .from("tours")
+      .select("id", { count: "exact", head: true })
+      .eq("town_id", params.id),
+    supabase
+      .from("oral_histories")
+      .select("id", { count: "exact", head: true })
+      .eq("town_id", params.id),
+    supabase
+      .from("town_discussions")
+      .select("id", { count: "exact", head: true })
+      .eq("town_id", params.id),
   ]);
 
   const stats = {
@@ -50,32 +68,34 @@ export default async function TownDetailPage({ params }: { params: { id: string 
   return (
     <div className="min-h-screen bg-ink-100">
       {/* Hero */}
-      <div className="relative h-64 md:h-80 overflow-hidden">
+      <div className="relative h-64 overflow-hidden md:h-80">
         {hasHeroImage ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={town.cover_image_url ?? town.image_url}
             alt={town.name}
-            className="w-full h-full object-cover"
+            className="h-full w-full object-cover"
           />
         ) : (
-          <div className="w-full h-full bg-gradient-to-br from-ink-900 via-maroon-600 to-saffron-500" />
+          <div className="h-full w-full bg-gradient-to-br from-ink-900 via-maroon-600 to-saffron-500" />
         )}
         <div className="absolute inset-0 bg-black/40" />
-        <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10 max-w-5xl mx-auto">
-          <h1 className="text-4xl md:text-5xl font-serif font-bold text-white drop-shadow-lg">
+        <div className="absolute bottom-0 left-0 right-0 mx-auto max-w-5xl p-6 md:p-10">
+          <h1 className="font-serif text-4xl font-bold text-white drop-shadow-lg md:text-5xl">
             {town.name}
           </h1>
           {town.historical_name && (
-            <p className="italic text-teal-200 text-lg mt-1">{town.historical_name}</p>
+            <p className="mt-1 text-lg italic text-teal-200">
+              {town.historical_name}
+            </p>
           )}
-          <p className="text-white/70 mt-1">{town.state}</p>
+          <p className="mt-1 text-white/70">{town.state}</p>
         </div>
       </div>
 
       {/* Stats bar */}
       <div className="bg-ink-900 text-white">
-        <div className="max-w-5xl mx-auto px-4 py-4 flex flex-wrap gap-6 items-center justify-between">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-6 px-4 py-4">
           <div className="flex flex-wrap gap-6">
             <StatPill label="Stories" value={stats.stories} />
             <StatPill label="Tours" value={stats.tours} />
@@ -88,17 +108,13 @@ export default async function TownDetailPage({ params }: { params: { id: string 
 
       {/* Map */}
       {town.latitude && town.longitude && (
-        <div className="max-w-5xl mx-auto px-4 pt-6">
-          <TownMap
-            lat={town.latitude}
-            lng={town.longitude}
-            name={town.name}
-          />
+        <div className="mx-auto max-w-5xl px-4 pt-6">
+          <TownMap lat={town.latitude} lng={town.longitude} name={town.name} />
         </div>
       )}
 
       {/* Tabs */}
-      <div className="max-w-5xl mx-auto px-4 py-6">
+      <div className="mx-auto max-w-5xl px-4 py-6">
         <TownTabs townId={params.id} />
       </div>
     </div>
@@ -109,7 +125,7 @@ function StatPill({ label, value }: { label: string; value: number }) {
   return (
     <div className="text-center">
       <p className="text-2xl font-bold text-gold-500">{value}</p>
-      <p className="text-xs text-white/60 uppercase tracking-wide">{label}</p>
+      <p className="text-xs uppercase tracking-wide text-white/60">{label}</p>
     </div>
   );
 }

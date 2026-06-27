@@ -17,16 +17,19 @@
 /build
 
 # misc
-.DS_Store
 *.pem
 
 # debug
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+*.log
 
-# local env files
-.env*.local
+# environment variables — never commit real secrets.
+# The committed template is .env.example (re-included below).
+.env
+.env.*
+!.env.example
 
 # vercel
 .vercel
@@ -34,3 +37,18 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# OS files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# editor / IDE
+.idea/
+*.swp
+*.swo
+
+# local agent / tooling config
+.claude/
+.codex/

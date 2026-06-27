@@ -21,12 +21,17 @@ interface PageProps {
 
 export default async function DynastiesPage({ searchParams }: PageProps) {
   const supabase = await createServerSupabase();
-  let query = supabase.from("dynasties").select("*").order("start_year", { ascending: true });
+  const query = supabase
+    .from("dynasties")
+    .select("*")
+    .order("start_year", { ascending: true });
 
   const dynasties: Dynasty[] = (await query).data ?? [];
 
   // Client-side filtering will handle search; derive unique regions for filter pills
-  const regions = Array.from(new Set(dynasties.map((d) => d.region).filter(Boolean))) as string[];
+  const regions = Array.from(
+    new Set(dynasties.map((d) => d.region).filter(Boolean))
+  ) as string[];
 
   const activeRegion = searchParams.region ?? "";
   const activeEra = searchParams.era ?? "";
@@ -34,7 +39,8 @@ export default async function DynastiesPage({ searchParams }: PageProps) {
 
   const filtered = dynasties.filter((d) => {
     if (activeRegion && d.region !== activeRegion) return false;
-    if (searchQ && !d.name.toLowerCase().includes(searchQ.toLowerCase())) return false;
+    if (searchQ && !d.name.toLowerCase().includes(searchQ.toLowerCase()))
+      return false;
     if (activeEra) {
       const era = parseInt(activeEra);
       const start = d.start_year ?? -Infinity;
@@ -50,9 +56,12 @@ export default async function DynastiesPage({ searchParams }: PageProps) {
       <div className="atlas-hero relative overflow-hidden px-6 py-14">
         <div className="atlas-contours absolute inset-0" />
         <div className="relative z-10 mx-auto max-w-6xl">
-          <div className="eyebrow rule-gold text-gold-300">Rulers across the ages</div>
+          <div className="eyebrow rule-gold text-gold-300">
+            Rulers across the ages
+          </div>
           <h1 className="mt-3 flex items-center gap-3 font-serif text-4xl text-white lg:text-5xl">
-            <Crown className="h-9 w-9 text-gold-400" strokeWidth={1.5} /> Dynasties of India
+            <Crown className="h-9 w-9 text-gold-400" strokeWidth={1.5} />{" "}
+            Dynasties of India
           </h1>
           <p className="mt-3 max-w-xl text-lg font-light text-white/65">
             Explore the ruling dynasties that shaped Indian history
@@ -60,12 +69,15 @@ export default async function DynastiesPage({ searchParams }: PageProps) {
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-6 py-8">
+      <div className="mx-auto max-w-6xl px-6 py-8">
         {/* Filters */}
-        <div className="flex flex-col md:flex-row gap-4 mb-8">
+        <div className="mb-8 flex flex-col gap-4 md:flex-row">
           {/* Search */}
           <form className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" strokeWidth={1.75} />
+            <Search
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400"
+              strokeWidth={1.75}
+            />
             <input
               type="search"
               name="q"
@@ -113,19 +125,25 @@ export default async function DynastiesPage({ searchParams }: PageProps) {
         {/* Grid */}
         {filtered.length === 0 ? (
           <div className="py-20 text-center">
-            <Landmark className="mx-auto mb-4 h-10 w-10 text-ink-300" strokeWidth={1.25} />
+            <Landmark
+              className="mx-auto mb-4 h-10 w-10 text-ink-300"
+              strokeWidth={1.25}
+            />
             <p className="text-xl text-ink-600">No dynasties found</p>
-            <Link href="/explore/dynasties" className="mt-2 inline-block text-sm font-medium text-teal-700 hover:text-teal-800">
+            <Link
+              href="/explore/dynasties"
+              className="mt-2 inline-block text-sm font-medium text-teal-700 hover:text-teal-800"
+            >
               Clear filters
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {filtered.map((dynasty) => (
               <Link
                 key={dynasty.id}
                 href={`/explore/dynasties/${dynasty.id}`}
-                className="group block overflow-hidden rounded-xl bg-card card-engraved transition-all hover:-translate-y-0.5 hover:shadow-lg"
+                className="card-engraved group block overflow-hidden rounded-xl bg-card transition-all hover:-translate-y-0.5 hover:shadow-lg"
               >
                 {/* Color band */}
                 <div
@@ -138,7 +156,8 @@ export default async function DynastiesPage({ searchParams }: PageProps) {
                   </h2>
                   {(dynasty.start_year || dynasty.end_year) && (
                     <p className="mt-1 font-mono text-xs tracking-wide text-ink-400">
-                      {dynasty.start_year ?? "?"} – {dynasty.end_year ?? "present"}
+                      {dynasty.start_year ?? "?"} –{" "}
+                      {dynasty.end_year ?? "present"}
                     </p>
                   )}
                   {dynasty.region && (
@@ -147,7 +166,7 @@ export default async function DynastiesPage({ searchParams }: PageProps) {
                     </span>
                   )}
                   {dynasty.description && (
-                    <p className="mt-2 text-xs leading-relaxed text-ink-500 line-clamp-2">
+                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-ink-500">
                       {dynasty.description}
                     </p>
                   )}

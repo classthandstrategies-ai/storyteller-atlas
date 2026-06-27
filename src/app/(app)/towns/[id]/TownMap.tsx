@@ -14,7 +14,7 @@ export default function TownMap({
   name: string;
 }) {
   return (
-    <div className="h-48 rounded-xl overflow-hidden border border-teal-200 shadow-sm">
+    <div className="h-48 overflow-hidden rounded-xl border border-teal-200 shadow-sm">
       <MapInner lat={lat} lng={lng} name={name} />
     </div>
   );

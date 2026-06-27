@@ -48,7 +48,7 @@ export interface VerificationCounts {
  * Mirrors the logic originally inline in `getVerifications`.
  */
 export function computeVerificationCounts(
-  rows: readonly VerificationRow[],
+  rows: readonly VerificationRow[]
 ): VerificationCounts {
   const confirms = rows.filter((r) => r.vote === "confirm").length;
   const disputes = rows.filter((r) => r.vote === "dispute").length;
@@ -67,7 +67,7 @@ export interface ReactionRow {
  * Mirrors the logic originally inline in `getReactions`.
  */
 export function groupReactions(
-  rows: readonly ReactionRow[],
+  rows: readonly ReactionRow[]
 ): Record<string, number> {
   const grouped: Record<string, number> = {};
   for (const r of rows) {
@@ -96,7 +96,7 @@ export interface ThreadedComment<T extends CommentRow> extends CommentRow {
  * Mirrors the logic originally inline in `getComments`.
  */
 export function threadComments<T extends CommentRow>(
-  rows: readonly T[],
+  rows: readonly T[]
 ): ThreadedComment<T>[] {
   const byId: Record<string, ThreadedComment<T>> = {};
   for (const c of rows) {

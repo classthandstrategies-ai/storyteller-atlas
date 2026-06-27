@@ -1,5 +1,11 @@
 import { describe, it, expect } from "vitest";
-import { eraMeta, categoryMeta, storyTypeMeta, reactions, colors } from "./theme";
+import {
+  eraMeta,
+  categoryMeta,
+  storyTypeMeta,
+  reactions,
+  colors,
+} from "./theme";
 
 // TS type unions are erased at runtime, so we hardcode the EXPECTED key lists
 // (mirrored from src/lib/theme.ts). If an enum value is added without
@@ -128,9 +134,7 @@ describe("storyTypeMeta visual distinctiveness", () => {
   it("documented and legend use different colors", () => {
     // A UI that renders both StoryTypes as the same colour cannot visually
     // distinguish Documented History from Living Legend — a silent UX bug.
-    expect(storyTypeMeta.documented.color).not.toBe(
-      storyTypeMeta.legend.color
-    );
+    expect(storyTypeMeta.documented.color).not.toBe(storyTypeMeta.legend.color);
   });
 });
 

@@ -9,8 +9,14 @@ export const metadata = {
 
 const difficultyConfig = {
   easy: { label: "Easy", color: "bg-teal-100 text-teal-700 border-teal-200" },
-  moderate: { label: "Moderate", color: "bg-saffron-100 text-saffron-700 border-saffron-200" },
-  challenging: { label: "Challenging", color: "bg-maroon-100 text-maroon-700 border-maroon-200" },
+  moderate: {
+    label: "Moderate",
+    color: "bg-saffron-100 text-saffron-700 border-saffron-200",
+  },
+  challenging: {
+    label: "Challenging",
+    color: "bg-maroon-100 text-maroon-700 border-maroon-200",
+  },
 };
 
 function StarRating({ rating }: { rating: number }) {
@@ -19,7 +25,7 @@ function StarRating({ rating }: { rating: number }) {
       {[1, 2, 3, 4, 5].map((i) => (
         <Star
           key={i}
-          className={`h-3.5 w-3.5 ${i <= Math.round(rating) ? "text-gold-500 fill-gold-500" : "text-ink-200"}`}
+          className={`h-3.5 w-3.5 ${i <= Math.round(rating) ? "fill-gold-500 text-gold-500" : "text-ink-200"}`}
           strokeWidth={1.5}
         />
       ))}
@@ -34,41 +40,55 @@ function TourCard({ tour }: { tour: any }) {
   return (
     <Link
       href={`/tours/${tour.id}`}
-      className="rounded-xl overflow-hidden bg-card card-engraved transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg group flex flex-col"
+      className="card-engraved group flex flex-col overflow-hidden rounded-xl bg-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
     >
-      <div className="h-44 bg-teal-50 overflow-hidden relative">
+      <div className="relative h-44 overflow-hidden bg-teal-50">
         {tour.cover_image_url ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={tour.cover_image_url}
             alt={tour.title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center">
+          <div className="flex h-full w-full items-center justify-center">
             <Route className="h-12 w-12 text-teal-600/40" strokeWidth={1.25} />
           </div>
         )}
         <span
-          className={`absolute top-2 right-2 text-xs px-2 py-1 rounded-full border font-medium ${diff.color}`}
+          className={`absolute right-2 top-2 rounded-full border px-2 py-1 text-xs font-medium ${diff.color}`}
         >
           {diff.label}
         </span>
       </div>
-      <div className="p-4 flex flex-col flex-1">
-        <p className="text-xs text-saffron-600 font-medium mb-1">{tour.towns?.name}</p>
-        <h3 className="font-serif font-semibold text-ink-900 group-hover:text-teal-700 transition-colors line-clamp-2 flex-1">
+      <div className="flex flex-1 flex-col p-4">
+        <p className="mb-1 text-xs font-medium text-saffron-600">
+          {tour.towns?.name}
+        </p>
+        <h3 className="line-clamp-2 flex-1 font-serif font-semibold text-ink-900 transition-colors group-hover:text-teal-700">
           {tour.title}
         </h3>
-        <div className="flex items-center gap-3 mt-3 text-xs text-ink-500">
-          <span className="flex items-center gap-1"><MapPin className="h-3 w-3" /> {tour.stop_count ?? 0} stops</span>
-          {tour.distance_km && <span className="flex items-center gap-1"><Footprints className="h-3 w-3" /> {tour.distance_km} km</span>}
-          {tour.duration_minutes && <span className="flex items-center gap-1"><Clock className="h-3 w-3" /> {tour.duration_minutes} min</span>}
+        <div className="mt-3 flex items-center gap-3 text-xs text-ink-500">
+          <span className="flex items-center gap-1">
+            <MapPin className="h-3 w-3" /> {tour.stop_count ?? 0} stops
+          </span>
+          {tour.distance_km && (
+            <span className="flex items-center gap-1">
+              <Footprints className="h-3 w-3" /> {tour.distance_km} km
+            </span>
+          )}
+          {tour.duration_minutes && (
+            <span className="flex items-center gap-1">
+              <Clock className="h-3 w-3" /> {tour.duration_minutes} min
+            </span>
+          )}
         </div>
         {tour.avg_rating && (
-          <div className="flex items-center gap-1.5 mt-2">
+          <div className="mt-2 flex items-center gap-1.5">
             <StarRating rating={tour.avg_rating} />
-            <span className="text-xs text-ink-500">{tour.avg_rating.toFixed(1)}</span>
+            <span className="text-xs text-ink-500">
+              {tour.avg_rating.toFixed(1)}
+            </span>
           </div>
         )}
       </div>
@@ -96,7 +116,10 @@ export default async function ToursPage({
 
   const [stopCountRes, ratingRes] = await Promise.all([
     supabase.from("tour_stops").select("tour_id").in("tour_id", tourIds),
-    supabase.from("tour_reviews").select("tour_id, rating").in("tour_id", tourIds),
+    supabase
+      .from("tour_reviews")
+      .select("tour_id, rating")
+      .in("tour_id", tourIds),
   ]);
 
   const stopCounts: Record<string, number> = {};
@@ -120,7 +143,9 @@ export default async function ToursPage({
   }));
 
   if (searchParams.difficulty)
-    allTours = allTours.filter((t: any) => t.difficulty === searchParams.difficulty);
+    allTours = allTours.filter(
+      (t: any) => t.difficulty === searchParams.difficulty
+    );
   if (searchParams.town)
     allTours = allTours.filter((t: any) => t.town_id === searchParams.town);
 
@@ -134,27 +159,37 @@ export default async function ToursPage({
 
   return (
     <div className="min-h-screen bg-ink-100">
-      <div className="atlas-hero relative overflow-hidden py-16 px-4">
+      <div className="atlas-hero relative overflow-hidden px-4 py-16">
         <div className="atlas-contours absolute inset-0" />
-        <div className="relative z-10 max-w-5xl mx-auto">
+        <div className="relative z-10 mx-auto max-w-5xl">
           <div className="eyebrow rule-gold text-gold-300">Walk the past</div>
-          <h1 className="mt-3 font-serif text-4xl lg:text-5xl text-white">Heritage on foot.</h1>
-          <p className="mt-3 text-white/65">GPS-guided walks that connect the stories of a place into a journey.</p>
+          <h1 className="mt-3 font-serif text-4xl text-white lg:text-5xl">
+            Heritage on foot.
+          </h1>
+          <p className="mt-3 text-white/65">
+            GPS-guided walks that connect the stories of a place into a journey.
+          </p>
         </div>
       </div>
 
-      <div className="max-w-5xl mx-auto px-4 py-8">
+      <div className="mx-auto max-w-5xl px-4 py-8">
         {/* Filters */}
-        <div className="flex flex-wrap gap-3 mb-8">
-          <span className="text-sm font-medium text-ink-900/60 self-center">Filter:</span>
+        <div className="mb-8 flex flex-wrap gap-3">
+          <span className="self-center text-sm font-medium text-ink-900/60">
+            Filter:
+          </span>
           {["easy", "moderate", "challenging"].map((d) => (
             <Link
               key={d}
-              href={searchParams.difficulty === d ? "/tours" : `/tours?difficulty=${d}`}
-              className={`px-3 py-1.5 rounded-full text-sm border transition-colors capitalize ${
+              href={
                 searchParams.difficulty === d
-                  ? "bg-saffron-500 text-white border-saffron-500"
-                  : "border-teal-200 text-ink-900/70 hover:border-saffron-500 bg-white"
+                  ? "/tours"
+                  : `/tours?difficulty=${d}`
+              }
+              className={`rounded-full border px-3 py-1.5 text-sm capitalize transition-colors ${
+                searchParams.difficulty === d
+                  ? "border-saffron-500 bg-saffron-500 text-white"
+                  : "border-teal-200 bg-white text-ink-900/70 hover:border-saffron-500"
               }`}
             >
               {d}
@@ -163,11 +198,13 @@ export default async function ToursPage({
           {(townList ?? []).slice(0, 8).map((t: any) => (
             <Link
               key={t.id}
-              href={searchParams.town === t.id ? "/tours" : `/tours?town=${t.id}`}
-              className={`px-3 py-1.5 rounded-full text-sm border transition-colors ${
+              href={
+                searchParams.town === t.id ? "/tours" : `/tours?town=${t.id}`
+              }
+              className={`rounded-full border px-3 py-1.5 text-sm transition-colors ${
                 searchParams.town === t.id
-                  ? "bg-maroon-600 text-white border-maroon-600"
-                  : "border-teal-200 text-ink-900/70 hover:border-maroon-600 bg-white"
+                  ? "border-maroon-600 bg-maroon-600 text-white"
+                  : "border-teal-200 bg-white text-ink-900/70 hover:border-maroon-600"
               }`}
             >
               {t.name}
@@ -176,36 +213,48 @@ export default async function ToursPage({
         </div>
 
         {/* Featured */}
-        {featured.length > 0 && !searchParams.difficulty && !searchParams.town && (
-          <section className="mb-10">
-            <h2 className="flex items-center gap-2 text-xl font-serif font-semibold text-ink-900 mb-4">
-              <Star className="h-5 w-5 text-gold-500 fill-gold-500" strokeWidth={1.5} /> Featured Tours
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
-              {featured.map((t: any) => (
-                <TourCard key={t.id} tour={t} />
-              ))}
-            </div>
-          </section>
-        )}
+        {featured.length > 0 &&
+          !searchParams.difficulty &&
+          !searchParams.town && (
+            <section className="mb-10">
+              <h2 className="mb-4 flex items-center gap-2 font-serif text-xl font-semibold text-ink-900">
+                <Star
+                  className="h-5 w-5 fill-gold-500 text-gold-500"
+                  strokeWidth={1.5}
+                />{" "}
+                Featured Tours
+              </h2>
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3">
+                {featured.map((t: any) => (
+                  <TourCard key={t.id} tour={t} />
+                ))}
+              </div>
+            </section>
+          )}
 
         {/* All / filtered */}
         <section>
-          <h2 className="text-xl font-serif font-semibold text-ink-900 mb-4">
+          <h2 className="mb-4 font-serif text-xl font-semibold text-ink-900">
             {searchParams.difficulty || searchParams.town
               ? `${allTours.length} tour${allTours.length !== 1 ? "s" : ""} found`
               : "All Tours"}
           </h2>
           {allTours.length === 0 ? (
-            <div className="text-center py-16 text-ink-900/50">
+            <div className="py-16 text-center text-ink-900/50">
               <p>No tours match the current filters.</p>
-              <Link href="/tours" className="text-saffron-500 underline mt-2 inline-block">
+              <Link
+                href="/tours"
+                className="mt-2 inline-block text-saffron-500 underline"
+              >
                 Clear filters
               </Link>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
-              {(searchParams.difficulty || searchParams.town ? allTours : regular).map((t: any) => (
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3">
+              {(searchParams.difficulty || searchParams.town
+                ? allTours
+                : regular
+              ).map((t: any) => (
                 <TourCard key={t.id} tour={t} />
               ))}
             </div>

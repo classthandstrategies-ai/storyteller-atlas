@@ -9,8 +9,12 @@
 import ReactMarkdown from "react-markdown";
 import { MapPin, ScrollText, Feather } from "lucide-react";
 import {
-  eraMeta, categoryMeta, storyTypeMeta,
-  type Era, type Category, type StoryType,
+  eraMeta,
+  categoryMeta,
+  storyTypeMeta,
+  type Era,
+  type Category,
+  type StoryType,
 } from "@/lib/theme";
 import { categoryIcon, storyTypeIcon } from "@/lib/icons";
 
@@ -25,7 +29,13 @@ export interface StoryPreviewProps {
 }
 
 export default function StoryPreview({
-  title, summary, content, storyType, category, era, townName,
+  title,
+  summary,
+  content,
+  storyType,
+  category,
+  era,
+  townName,
 }: StoryPreviewProps) {
   const isLegend = storyType === "legend";
 
@@ -33,13 +43,19 @@ export default function StoryPreview({
   const catMd = category ? categoryMeta[category as Category] : null;
   const typeMd = storyType ? storyTypeMeta[storyType as StoryType] : null;
 
-  const CatIcon = category ? categoryIcon[category as Category] ?? ScrollText : ScrollText;
-  const TypeIcon = storyType ? storyTypeIcon[storyType as StoryType] ?? ScrollText : ScrollText;
+  const CatIcon = category
+    ? (categoryIcon[category as Category] ?? ScrollText)
+    : ScrollText;
+  const TypeIcon = storyType
+    ? (storyTypeIcon[storyType as StoryType] ?? ScrollText)
+    : ScrollText;
 
   return (
-    <div className="rounded-2xl border border-ink-200 bg-card overflow-hidden">
+    <div className="overflow-hidden rounded-2xl border border-ink-200 bg-card">
       {/* Header — mirrors the article hero */}
-      <div className={`px-5 pt-5 pb-4 border-b border-ink-200 ${isLegend ? "legend-bg" : "parchment"}`}>
+      <div
+        className={`border-b border-ink-200 px-5 pb-4 pt-5 ${isLegend ? "legend-bg" : "parchment"}`}
+      >
         <div className="flex flex-wrap items-center gap-2">
           {eraMd && (
             <span
@@ -62,7 +78,8 @@ export default function StoryPreview({
                   : "border-teal-200 bg-teal-50/70 text-teal-700"
               }`}
             >
-              <TypeIcon className="h-3.5 w-3.5" strokeWidth={2} /> {typeMd.label}
+              <TypeIcon className="h-3.5 w-3.5" strokeWidth={2} />{" "}
+              {typeMd.label}
             </span>
           )}
         </div>
@@ -72,7 +89,9 @@ export default function StoryPreview({
         </h1>
 
         {summary && (
-          <p className="mt-3 text-base leading-relaxed text-ink-600">{summary}</p>
+          <p className="mt-3 text-base leading-relaxed text-ink-600">
+            {summary}
+          </p>
         )}
 
         {townName && (
@@ -84,13 +103,15 @@ export default function StoryPreview({
 
       {/* Body — identical render path to the published article */}
       <div className={`p-5 md:p-6 ${isLegend ? "legend-bg" : "parchment"}`}>
-        <div className="mb-4 flex items-center gap-2.5 border-b pb-3 border-ink-300/60">
+        <div className="mb-4 flex items-center gap-2.5 border-b border-ink-300/60 pb-3">
           {isLegend ? (
             <Feather className="h-5 w-5 text-maroon-500" strokeWidth={1.75} />
           ) : (
             <ScrollText className="h-5 w-5 text-teal-700" strokeWidth={1.75} />
           )}
-          <span className={`text-sm font-medium ${isLegend ? "text-maroon-600" : "text-teal-700"}`}>
+          <span
+            className={`text-sm font-medium ${isLegend ? "text-maroon-600" : "text-teal-700"}`}
+          >
             {isLegend
               ? "A folk legend passed down through generations"
               : "A documented account with historical basis"}
@@ -101,8 +122,9 @@ export default function StoryPreview({
             <ReactMarkdown>{content}</ReactMarkdown>
           </div>
         ) : (
-          <p className="text-ink-400 italic font-serif">
-            Start writing and your story will appear here, exactly as readers will see it.
+          <p className="font-serif italic text-ink-400">
+            Start writing and your story will appear here, exactly as readers
+            will see it.
           </p>
         )}
       </div>

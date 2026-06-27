@@ -7,10 +7,15 @@ import { Toaster } from "sonner";
 
 export const metadata: Metadata = {
   title: { default: "Storyteller Atlas", template: "%s | Storyteller Atlas" },
-  description: "Preserving India's hyperlocal heritage — documented history meets living legend",
+  description:
+    "Preserving India's hyperlocal heritage — documented history meets living legend",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="antialiased">
@@ -19,19 +24,27 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           defaultTheme="classic"
           enableSystem={false}
           themes={[
-            "classic", "vasanta", "grishma", "varsha", "sharad", "hemanta", "shishira",
-            "royal", "sepia", "midnight",
+            "classic",
+            "vasanta",
+            "grishma",
+            "varsha",
+            "sharad",
+            "hemanta",
+            "shishira",
+            "royal",
+            "sepia",
+            "midnight",
           ]}
           value={{
-            classic:  "theme-classic",
-            vasanta:  "theme-vasanta",
-            grishma:  "theme-grishma",
-            varsha:   "theme-varsha",
-            sharad:   "theme-sharad",
-            hemanta:  "theme-hemanta",
+            classic: "theme-classic",
+            vasanta: "theme-vasanta",
+            grishma: "theme-grishma",
+            varsha: "theme-varsha",
+            sharad: "theme-sharad",
+            hemanta: "theme-hemanta",
             shishira: "theme-shishira",
-            royal:    "theme-royal",
-            sepia:    "theme-sepia",
+            royal: "theme-royal",
+            sepia: "theme-sepia",
             midnight: "theme-midnight",
           }}
         >
@@ -41,7 +54,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Toaster
               position="bottom-right"
               toastOptions={{
-                style: { background: "#FFFDF7", border: "1px solid #E8DCC8", color: "#1A0F00" },
+                style: {
+                  background: "#FFFDF7",
+                  border: "1px solid #E8DCC8",
+                  color: "#1A0F00",
+                },
               }}
             />
           </QueryProvider>

@@ -9,10 +9,7 @@ function Skeleton({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn(
-        "animate-pulse rounded-md bg-saffron-400/10",
-        className
-      )}
+      className={cn("animate-pulse rounded-md bg-saffron-400/10", className)}
       style={{
         backgroundImage:
           "linear-gradient(90deg, #F97316/10 25%, #DAA520/15 50%, #F97316/10 75%)",

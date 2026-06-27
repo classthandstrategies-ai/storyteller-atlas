@@ -74,86 +74,115 @@ export default function ProfileSettingsPage() {
   if (isLoading) return null;
 
   return (
-    <main className="min-h-screen bg-ink-50 py-10 px-4 max-w-2xl mx-auto">
-      <h1 className="text-2xl font-bold text-ink-900 mb-8">Profile Settings</h1>
+    <main className="mx-auto min-h-screen max-w-2xl bg-ink-50 px-4 py-10">
+      <h1 className="mb-8 text-2xl font-bold text-ink-900">Profile Settings</h1>
 
       <form onSubmit={handleSave} className="space-y-6">
-        <section className="bg-white border border-gray-200 rounded-2xl p-6 space-y-5">
-          <h2 className="text-base font-semibold text-ink-900">Personal Info</h2>
+        <section className="space-y-5 rounded-2xl border border-gray-200 bg-white p-6">
+          <h2 className="text-base font-semibold text-ink-900">
+            Personal Info
+          </h2>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Display Name</label>
+            <label className="mb-1 block text-sm font-medium text-gray-700">
+              Display Name
+            </label>
             <input
               type="text"
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500"
+              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500"
               placeholder="Your public name"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Username</label>
+            <label className="mb-1 block text-sm font-medium text-gray-700">
+              Username
+            </label>
             <input
               type="text"
               value={username}
-              onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""))}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500"
+              onChange={(e) =>
+                setUsername(
+                  e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, "")
+                )
+              }
+              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500"
               placeholder="lowercase_only"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Bio</label>
+            <label className="mb-1 block text-sm font-medium text-gray-700">
+              Bio
+            </label>
             <textarea
               value={bio}
               onChange={(e) => setBio(e.target.value)}
               rows={3}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500 resize-none"
+              className="w-full resize-none rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500"
               placeholder="Tell the community about yourself..."
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Avatar URL</label>
+            <label className="mb-1 block text-sm font-medium text-gray-700">
+              Avatar URL
+            </label>
             <input
               type="url"
               value={avatarUrl}
               onChange={(e) => setAvatarUrl(e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500"
+              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500"
               placeholder="https://..."
             />
-            <p className="text-xs text-gray-400 mt-1">
-              Paste a public image URL. For best results use a square image (at least 200x200px).
+            <p className="mt-1 text-xs text-gray-400">
+              Paste a public image URL. For best results use a square image (at
+              least 200x200px).
             </p>
             {avatarUrl && (
               <img
                 src={avatarUrl}
                 alt="Avatar preview"
-                className="mt-2 w-16 h-16 rounded-full object-cover border-2 border-saffron-500"
-                onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = "none")}
+                className="mt-2 h-16 w-16 rounded-full border-2 border-saffron-500 object-cover"
+                onError={(e) =>
+                  ((e.currentTarget as HTMLImageElement).style.display = "none")
+                }
               />
             )}
           </div>
         </section>
 
-        <section className="bg-white border border-gray-200 rounded-2xl p-6 space-y-4">
-          <h2 className="text-base font-semibold text-ink-900">Notification Preferences</h2>
-          {(
-            [
-              { key: "email_story_approved" as const, label: "Story approved", desc: "When a moderator approves one of your stories" },
-              { key: "email_role_upgrade" as const, label: "Role upgrade", desc: "When you advance to a new heritage role" },
-              { key: "email_challenges" as const, label: "Challenges", desc: "New challenges and reminders before they end" },
-            ]
-          ).map(({ key, label, desc }) => (
-            <label key={key} className="flex items-start gap-3 cursor-pointer">
+        <section className="space-y-4 rounded-2xl border border-gray-200 bg-white p-6">
+          <h2 className="text-base font-semibold text-ink-900">
+            Notification Preferences
+          </h2>
+          {[
+            {
+              key: "email_story_approved" as const,
+              label: "Story approved",
+              desc: "When a moderator approves one of your stories",
+            },
+            {
+              key: "email_role_upgrade" as const,
+              label: "Role upgrade",
+              desc: "When you advance to a new heritage role",
+            },
+            {
+              key: "email_challenges" as const,
+              label: "Challenges",
+              desc: "New challenges and reminders before they end",
+            },
+          ].map(({ key, label, desc }) => (
+            <label key={key} className="flex cursor-pointer items-start gap-3">
               <button
                 type="button"
                 role="switch"
                 aria-checked={notifs[key]}
                 onClick={() => toggleNotif(key)}
                 className={cn(
-                  "mt-0.5 relative inline-flex h-5 w-9 flex-shrink-0 rounded-full border-2 border-transparent transition-colors focus:outline-none focus:ring-2 focus:ring-saffron-500",
+                  "relative mt-0.5 inline-flex h-5 w-9 flex-shrink-0 rounded-full border-2 border-transparent transition-colors focus:outline-none focus:ring-2 focus:ring-saffron-500",
                   notifs[key] ? "bg-saffron-500" : "bg-gray-200"
                 )}
               >
@@ -173,7 +202,14 @@ export default function ProfileSettingsPage() {
         </section>
 
         {saveMessage && (
-          <p className={cn("text-sm px-4 py-2 rounded-lg", saveMessage.startsWith("Error") ? "bg-red-50 text-red-700" : "bg-green-50 text-green-700")}>
+          <p
+            className={cn(
+              "rounded-lg px-4 py-2 text-sm",
+              saveMessage.startsWith("Error")
+                ? "bg-red-50 text-red-700"
+                : "bg-green-50 text-green-700"
+            )}
+          >
             {saveMessage}
           </p>
         )}
@@ -181,7 +217,7 @@ export default function ProfileSettingsPage() {
         <button
           type="submit"
           disabled={saving}
-          className="w-full py-3 bg-saffron-500 text-white rounded-xl font-semibold hover:bg-saffron-700 transition-colors disabled:opacity-50"
+          className="w-full rounded-xl bg-saffron-500 py-3 font-semibold text-white transition-colors hover:bg-saffron-700 disabled:opacity-50"
         >
           {saving ? "Saving..." : "Save Changes"}
         </button>

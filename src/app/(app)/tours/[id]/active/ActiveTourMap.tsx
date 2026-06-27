@@ -1,6 +1,12 @@
 "use client";
 
-import { MapContainer, TileLayer, Marker, Circle, Polyline } from "react-leaflet";
+import {
+  MapContainer,
+  TileLayer,
+  Marker,
+  Circle,
+  Polyline,
+} from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 
@@ -46,10 +52,10 @@ export default function ActiveTourMap({
 
   const center: [number, number] = currentStop
     ? [currentStop.latitude, currentStop.longitude]
-    : userLocation ??
+    : (userLocation ??
       (validStops.length
         ? [validStops[0].latitude, validStops[0].longitude]
-        : [20.5937, 78.9629]);
+        : [20.5937, 78.9629]));
 
   const polylineCoords = validStops.map(
     (s) => [s.latitude, s.longitude] as [number, number]
@@ -70,7 +76,13 @@ export default function ActiveTourMap({
 
       {/* Route polyline */}
       {polylineCoords.length > 1 && (
-        <Polyline positions={polylineCoords} color="#EA580C" weight={2} opacity={0.4} dashArray="6 4" />
+        <Polyline
+          positions={polylineCoords}
+          color="#EA580C"
+          weight={2}
+          opacity={0.4}
+          dashArray="6 4"
+        />
       )}
 
       {/* Stop markers */}
@@ -80,8 +92,8 @@ export default function ActiveTourMap({
         const icon = isCurrent
           ? saffronPulse
           : isCompleted
-          ? makeIcon("#9CA3AF", 12)
-          : makeIcon("#1A0F00", 12);
+            ? makeIcon("#9CA3AF", 12)
+            : makeIcon("#1A0F00", 12);
 
         return (
           <Marker
@@ -98,12 +110,14 @@ export default function ActiveTourMap({
           <Circle
             center={userLocation}
             radius={20}
-            pathOptions={{ fillColor: "#3b82f6", fillOpacity: 0.3, color: "#3b82f6", weight: 2 }}
+            pathOptions={{
+              fillColor: "#3b82f6",
+              fillOpacity: 0.3,
+              color: "#3b82f6",
+              weight: 2,
+            }}
           />
-          <Marker
-            position={userLocation}
-            icon={makeIcon("#3b82f6", 14)}
-          />
+          <Marker position={userLocation} icon={makeIcon("#3b82f6", 14)} />
         </>
       )}
     </MapContainer>

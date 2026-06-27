@@ -3,16 +3,38 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cn } from "@/lib/utils";
 import {
-  Landmark, Sparkles, Flame, Crown, Building2, Palette, Leaf,
-  Users, Soup, Flag, MapPin, ArrowLeft, type LucideIcon,
+  Landmark,
+  Sparkles,
+  Flame,
+  Crown,
+  Building2,
+  Palette,
+  Leaf,
+  Users,
+  Soup,
+  Flag,
+  MapPin,
+  ArrowLeft,
+  type LucideIcon,
 } from "lucide-react";
 
-export async function generateMetadata({ params }: { params: { slug: string } }) {
+export async function generateMetadata({
+  params,
+}: {
+  params: { slug: string };
+}) {
   const meta = categoryMeta[params.slug];
-  return { title: meta ? `${meta.label} – Storyteller Atlas` : "Category – Storyteller Atlas" };
+  return {
+    title: meta
+      ? `${meta.label} – Storyteller Atlas`
+      : "Category – Storyteller Atlas",
+  };
 }
 
-const categoryMeta: Record<string, { label: string; Icon: LucideIcon; color: string; desc: string }> = {
+const categoryMeta: Record<
+  string,
+  { label: string; Icon: LucideIcon; color: string; desc: string }
+> = {
   temples: {
     label: "Temples & Shrines",
     Icon: Landmark,
@@ -89,14 +111,17 @@ interface PageProps {
   searchParams: { era?: string };
 }
 
-export default async function CategoryPage({ params, searchParams }: PageProps) {
+export default async function CategoryPage({
+  params,
+  searchParams,
+}: PageProps) {
   const meta = categoryMeta[params.slug];
   if (!meta) notFound();
   const MetaIcon = meta.Icon;
 
   const supabase = await createServerSupabase();
 
-  let query = supabase
+  const query = supabase
     .from("stories")
     .select("id, title, era, created_at, category, towns(name)")
     .eq("status", "approved")
@@ -107,7 +132,9 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
   const allStories: Story[] = (stories ?? []) as any;
 
   // Get unique eras for filtering
-  const eras = Array.from(new Set(allStories.map((s) => s.era).filter(Boolean))) as string[];
+  const eras = Array.from(
+    new Set(allStories.map((s) => s.era).filter(Boolean))
+  ) as string[];
 
   const activeEra = searchParams.era ?? "";
   const filtered = activeEra
@@ -118,32 +145,39 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
     <div className="min-h-screen bg-ink-50">
       {/* Category Header */}
       <div
-        className="py-14 px-6"
-        style={{ background: `linear-gradient(135deg, ${meta.color}22 0%, #FFFDF7 80%)` }}
+        className="px-6 py-14"
+        style={{
+          background: `linear-gradient(135deg, ${meta.color}22 0%, #FFFDF7 80%)`,
+        }}
       >
-        <div className="max-w-5xl mx-auto">
-          <Link href="/explore" className="group mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-ink-500 transition-colors hover:text-teal-700">
-            <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" /> Explore
+        <div className="mx-auto max-w-5xl">
+          <Link
+            href="/explore"
+            className="group mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-ink-500 transition-colors hover:text-teal-700"
+          >
+            <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />{" "}
+            Explore
           </Link>
           <div className="flex items-center gap-4">
             <span
               className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl"
               style={{ backgroundColor: meta.color + "1A" }}
             >
-              <MetaIcon className="h-8 w-8" style={{ color: meta.color }} strokeWidth={1.5} />
+              <MetaIcon
+                className="h-8 w-8"
+                style={{ color: meta.color }}
+                strokeWidth={1.5}
+              />
             </span>
             <div>
-              <h1
-                className="font-serif text-4xl"
-                style={{ color: meta.color }}
-              >
+              <h1 className="font-serif text-4xl" style={{ color: meta.color }}>
                 {meta.label}
               </h1>
               <p className="mt-1 text-ink-500">{meta.desc}</p>
             </div>
           </div>
           <div
-            className="inline-block mt-4 px-4 py-1.5 rounded-full text-white text-sm font-medium"
+            className="mt-4 inline-block rounded-full px-4 py-1.5 text-sm font-medium text-white"
             style={{ backgroundColor: meta.color }}
           >
             {filtered.length} {filtered.length === 1 ? "story" : "stories"}
@@ -151,16 +185,16 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
         </div>
       </div>
 
-      <div className="max-w-5xl mx-auto px-6 py-8">
+      <div className="mx-auto max-w-5xl px-6 py-8">
         {/* Era filters */}
         {eras.length > 0 && (
-          <div className="flex flex-wrap gap-2 mb-6">
+          <div className="mb-6 flex flex-wrap gap-2">
             <Link
               href={`/explore/category/${params.slug}`}
               className={cn(
-                "px-3 py-1.5 rounded-full text-sm border transition-colors",
+                "rounded-full border px-3 py-1.5 text-sm transition-colors",
                 !activeEra
-                  ? "text-white border-transparent"
+                  ? "border-transparent text-white"
                   : "border-teal-300 text-ink-900 hover:bg-teal-50"
               )}
               style={!activeEra ? { backgroundColor: meta.color } : {}}
@@ -172,9 +206,9 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
                 key={era}
                 href={`/explore/category/${params.slug}?era=${encodeURIComponent(era)}`}
                 className={cn(
-                  "px-3 py-1.5 rounded-full text-sm border transition-colors",
+                  "rounded-full border px-3 py-1.5 text-sm transition-colors",
                   activeEra === era
-                    ? "text-white border-transparent"
+                    ? "border-transparent text-white"
                     : "border-teal-300 text-ink-900 hover:bg-teal-50"
                 )}
                 style={activeEra === era ? { backgroundColor: meta.color } : {}}
@@ -187,14 +221,20 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
 
         {/* Stories Grid */}
         {filtered.length === 0 ? (
-          <div className="text-center py-20">
+          <div className="py-20 text-center">
             <span
               className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl"
               style={{ backgroundColor: meta.color + "1A" }}
             >
-              <MetaIcon className="h-7 w-7" style={{ color: meta.color }} strokeWidth={1.5} />
+              <MetaIcon
+                className="h-7 w-7"
+                style={{ color: meta.color }}
+                strokeWidth={1.5}
+              />
             </span>
-            <p className="text-xl text-ink-600">No stories in this category yet</p>
+            <p className="text-xl text-ink-600">
+              No stories in this category yet
+            </p>
             <Link
               href="/contribute"
               className="mt-4 inline-block rounded-full px-5 py-2 text-sm font-medium text-white"
@@ -204,12 +244,12 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((story) => (
               <Link
                 key={story.id}
                 href={`/stories/${story.id}`}
-                className="group block rounded-xl bg-card p-5 card-engraved transition-all hover:-translate-y-0.5 hover:shadow-lg"
+                className="card-engraved group block rounded-xl bg-card p-5 transition-all hover:-translate-y-0.5 hover:shadow-lg"
               >
                 <div
                   className="mb-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium text-white"
@@ -217,14 +257,18 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
                 >
                   <MetaIcon className="h-3 w-3" strokeWidth={2} /> {meta.label}
                 </div>
-                <h3 className="font-serif text-lg leading-snug text-ink-900 line-clamp-2 transition-colors group-hover:text-teal-700">
+                <h3 className="line-clamp-2 font-serif text-lg leading-snug text-ink-900 transition-colors group-hover:text-teal-700">
                   {story.title}
                 </h3>
                 <div className="mt-3 flex items-center gap-2 text-xs text-ink-400">
                   {story.towns?.name && (
-                    <span className="flex items-center gap-1"><MapPin className="h-3 w-3" /> {story.towns.name}</span>
+                    <span className="flex items-center gap-1">
+                      <MapPin className="h-3 w-3" /> {story.towns.name}
+                    </span>
                   )}
-                  {story.era && <span className="text-ink-300">· {story.era}</span>}
+                  {story.era && (
+                    <span className="text-ink-300">· {story.era}</span>
+                  )}
                 </div>
               </Link>
             ))}

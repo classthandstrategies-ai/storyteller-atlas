@@ -1,18 +1,18 @@
-"use client"
+"use client";
 
-import Link from "next/link"
-import { eraMeta } from "@/lib/theme"
-import { cn } from "@/lib/utils"
-import { Feather, ScrollText, MapPin } from "lucide-react"
-import type { Story } from "./MapClient"
+import Link from "next/link";
+import { eraMeta } from "@/lib/theme";
+import { cn } from "@/lib/utils";
+import { Feather, ScrollText, MapPin } from "lucide-react";
+import type { Story } from "./MapClient";
 
 type Props = {
-  story: Story | null
-  onClose: () => void
-}
+  story: Story | null;
+  onClose: () => void;
+};
 
 export default function MapStoryDrawer({ story, onClose }: Props) {
-  const isOpen = story !== null
+  const isOpen = story !== null;
 
   return (
     <>
@@ -27,8 +27,10 @@ export default function MapStoryDrawer({ story, onClose }: Props) {
       {/* Drawer */}
       <aside
         className={cn(
-          "flex h-full w-[300px] shrink-0 flex-col border-l border-teal-100 bg-white shadow-xl transition-all duration-300 ease-in-out overflow-hidden",
-          isOpen ? "translate-x-0 opacity-100" : "translate-x-full opacity-0 w-0 border-l-0"
+          "flex h-full w-[300px] shrink-0 flex-col overflow-hidden border-l border-teal-100 bg-white shadow-xl transition-all duration-300 ease-in-out",
+          isOpen
+            ? "translate-x-0 opacity-100"
+            : "w-0 translate-x-full border-l-0 opacity-0"
         )}
         style={{ color: "#1A0F00" }}
         aria-hidden={!isOpen}
@@ -36,14 +38,22 @@ export default function MapStoryDrawer({ story, onClose }: Props) {
         {story && <DrawerContent story={story} onClose={onClose} />}
       </aside>
     </>
-  )
+  );
 }
 
-function DrawerContent({ story, onClose }: { story: Story; onClose: () => void }) {
-  const meta = (eraMeta as Record<string, { color: string; label: string }>)[story.era] ?? {
+function DrawerContent({
+  story,
+  onClose,
+}: {
+  story: Story;
+  onClose: () => void;
+}) {
+  const meta = (eraMeta as Record<string, { color: string; label: string }>)[
+    story.era
+  ] ?? {
     color: "#EA580C",
     label: story.era,
-  }
+  };
 
   return (
     <div className="flex h-full flex-col">
@@ -58,13 +68,18 @@ function DrawerContent({ story, onClose }: { story: Story; onClose: () => void }
           />
         ) : (
           <div
-            className="h-full w-full flex items-center justify-center"
-            style={{ background: `linear-gradient(135deg, ${meta.color}cc, ${meta.color}44)` }}
+            className="flex h-full w-full items-center justify-center"
+            style={{
+              background: `linear-gradient(135deg, ${meta.color}cc, ${meta.color}44)`,
+            }}
           >
             {story.story_type === "legend" ? (
               <Feather className="h-12 w-12 text-white/70" strokeWidth={1.25} />
             ) : (
-              <ScrollText className="h-12 w-12 text-white/70" strokeWidth={1.25} />
+              <ScrollText
+                className="h-12 w-12 text-white/70"
+                strokeWidth={1.25}
+              />
             )}
           </div>
         )}
@@ -72,7 +87,7 @@ function DrawerContent({ story, onClose }: { story: Story; onClose: () => void }
         {/* Close button */}
         <button
           onClick={onClose}
-          className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full bg-black/40 text-white hover:bg-black/60 transition-colors"
+          className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full bg-black/40 text-white transition-colors hover:bg-black/60"
           aria-label="Close"
         >
           <svg
@@ -119,7 +134,7 @@ function DrawerContent({ story, onClose }: { story: Story; onClose: () => void }
             )}
           </span>
           {story.category && (
-            <span className="rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-xs text-teal-700 capitalize">
+            <span className="rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 text-xs capitalize text-teal-700">
               {story.category}
             </span>
           )}
@@ -154,7 +169,7 @@ function DrawerContent({ story, onClose }: { story: Story; onClose: () => void }
 
         {/* Distance badge (near me) */}
         {story.distance_km != null && (
-          <p className="flex items-center gap-1 text-xs text-blue-600 font-medium">
+          <p className="flex items-center gap-1 text-xs font-medium text-blue-600">
             <MapPin className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
             {story.distance_km.toFixed(1)} km away
           </p>
@@ -162,14 +177,16 @@ function DrawerContent({ story, onClose }: { story: Story; onClose: () => void }
 
         {/* Summary */}
         {story.summary ? (
-          <p className="text-sm leading-relaxed text-teal-900/80">{story.summary}</p>
+          <p className="text-sm leading-relaxed text-teal-900/80">
+            {story.summary}
+          </p>
         ) : (
           <p className="text-sm italic text-teal-400">No summary available.</p>
         )}
       </div>
 
       {/* Footer actions */}
-      <div className="shrink-0 border-t border-teal-100 px-4 py-3 flex flex-col gap-2">
+      <div className="flex shrink-0 flex-col gap-2 border-t border-teal-100 px-4 py-3">
         <Link
           href={`/stories/${story.slug}`}
           className="flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:opacity-90"
@@ -193,12 +210,12 @@ function DrawerContent({ story, onClose }: { story: Story; onClose: () => void }
         {story.town_id && (
           <Link
             href={`/towns/${story.town_id}`}
-            className="text-center text-xs text-saffron-600 hover:underline font-medium py-1"
+            className="py-1 text-center text-xs font-medium text-saffron-600 hover:underline"
           >
             More from this town →
           </Link>
         )}
       </div>
     </div>
-  )
+  );
 }

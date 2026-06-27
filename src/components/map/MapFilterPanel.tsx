@@ -1,14 +1,27 @@
-"use client"
+"use client";
 
-import { eraMeta } from "@/lib/theme"
-import { cn } from "@/lib/utils"
+import { eraMeta } from "@/lib/theme";
+import { cn } from "@/lib/utils";
 import {
-  Landmark, Castle, Waves, Trees, Store, HandHeart, Swords, Sparkles,
-  ScrollText, Feather, Map, MapPin, type LucideIcon,
-} from "lucide-react"
-import type { StoryFilters } from "./MapClient"
+  Landmark,
+  Castle,
+  Waves,
+  Trees,
+  Store,
+  HandHeart,
+  Swords,
+  Sparkles,
+  ScrollText,
+  Feather,
+  Map,
+  MapPin,
+  type LucideIcon,
+} from "lucide-react";
+import type { StoryFilters } from "./MapClient";
 
-const ERA_KEYS = Object.keys(eraMeta as Record<string, { color: string; label: string }>)
+const ERA_KEYS = Object.keys(
+  eraMeta as Record<string, { color: string; label: string }>
+);
 
 const CATEGORIES: { key: string; label: string; icon: LucideIcon }[] = [
   { key: "temple", label: "Temple", icon: Landmark },
@@ -19,19 +32,19 @@ const CATEGORIES: { key: string; label: string; icon: LucideIcon }[] = [
   { key: "pilgrimage", label: "Pilgrimage", icon: HandHeart },
   { key: "battle", label: "Battle", icon: Swords },
   { key: "myth", label: "Myth", icon: Sparkles },
-]
+];
 
 type Props = {
-  filters: StoryFilters
-  setFilters: React.Dispatch<React.SetStateAction<StoryFilters>>
-  storyCount: number
-  radiusKm: number
-  setRadiusKm: (km: number) => void
-  isNearMeActive: boolean
-  isLoading: boolean
-}
+  filters: StoryFilters;
+  setFilters: React.Dispatch<React.SetStateAction<StoryFilters>>;
+  storyCount: number;
+  radiusKm: number;
+  setRadiusKm: (km: number) => void;
+  isNearMeActive: boolean;
+  isLoading: boolean;
+};
 
-const RADIUS_OPTIONS = [5, 10, 25, 50]
+const RADIUS_OPTIONS = [5, 10, 25, 50];
 
 export default function MapFilterPanel({
   filters,
@@ -42,34 +55,42 @@ export default function MapFilterPanel({
   isNearMeActive,
   isLoading,
 }: Props) {
-  const setFilter = <K extends keyof StoryFilters>(key: K, value: StoryFilters[K]) => {
-    setFilters((prev) => ({ ...prev, [key]: value }))
-  }
+  const setFilter = <K extends keyof StoryFilters>(
+    key: K,
+    value: StoryFilters[K]
+  ) => {
+    setFilters((prev) => ({ ...prev, [key]: value }));
+  };
 
   const resetFilters = () =>
-    setFilters({ era: null, category: null, story_type: "all", showTours: false })
+    setFilters({
+      era: null,
+      category: null,
+      story_type: "all",
+      showTours: false,
+    });
 
   const isDirty =
     filters.era !== null ||
     filters.category !== null ||
     filters.story_type !== "all" ||
-    filters.showTours
+    filters.showTours;
 
   return (
     <aside
-      className="flex h-full w-[280px] shrink-0 flex-col border-r border-teal-100 bg-teal-50/80 overflow-y-auto"
+      className="flex h-full w-[280px] shrink-0 flex-col overflow-y-auto border-r border-teal-100 bg-teal-50/80"
       style={{ color: "#1A0F00" }}
     >
       {/* Header */}
-      <div className="sticky top-0 z-10 bg-teal-50/95 backdrop-blur px-4 pt-4 pb-3 border-b border-teal-100">
+      <div className="sticky top-0 z-10 border-b border-teal-100 bg-teal-50/95 px-4 pb-3 pt-4 backdrop-blur">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold tracking-wide uppercase text-teal-900">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-teal-900">
             Filters
           </h2>
           {isDirty && (
             <button
               onClick={resetFilters}
-              className="text-xs text-saffron-600 hover:underline font-medium"
+              className="text-xs font-medium text-saffron-600 hover:underline"
             >
               Reset all
             </button>
@@ -81,7 +102,9 @@ export default function MapFilterPanel({
           ) : (
             <>
               Showing{" "}
-              <span className="font-semibold text-saffron-600">{storyCount}</span>{" "}
+              <span className="font-semibold text-saffron-600">
+                {storyCount}
+              </span>{" "}
               {storyCount === 1 ? "story" : "stories"}
             </>
           )}
@@ -100,19 +123,25 @@ export default function MapFilterPanel({
                 { value: "all", label: "All", icon: null },
                 { value: "documented", label: "Documented", icon: ScrollText },
                 { value: "legend", label: "Legend", icon: Feather },
-              ] as { value: StoryFilters["story_type"]; label: string; icon: LucideIcon | null }[]
+              ] as {
+                value: StoryFilters["story_type"];
+                label: string;
+                icon: LucideIcon | null;
+              }[]
             ).map(({ value, label, icon: Icon }) => (
               <button
                 key={value}
                 onClick={() => setFilter("story_type", value)}
                 className={cn(
-                  "flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium border transition-colors",
+                  "flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors",
                   filters.story_type === value
-                    ? "bg-saffron-600 text-white border-saffron-600"
-                    : "bg-white text-teal-800 border-teal-200 hover:border-saffron-400"
+                    ? "border-saffron-600 bg-saffron-600 text-white"
+                    : "border-teal-200 bg-white text-teal-800 hover:border-saffron-400"
                 )}
               >
-                {Icon && <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />}
+                {Icon && (
+                  <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
+                )}
                 {label}
               </button>
             ))}
@@ -126,27 +155,33 @@ export default function MapFilterPanel({
           </h3>
           <div className="flex flex-wrap gap-1.5">
             {ERA_KEYS.map((era) => {
-              const meta = (eraMeta as Record<string, { color: string; label: string }>)[era]
-              const active = filters.era === era
+              const meta = (
+                eraMeta as Record<string, { color: string; label: string }>
+              )[era];
+              const active = filters.era === era;
               return (
                 <button
                   key={era}
                   onClick={() => setFilter("era", active ? null : era)}
                   className={cn(
-                    "flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium border transition-all",
+                    "flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-all",
                     active
-                      ? "text-white border-transparent shadow-sm"
-                      : "bg-white text-teal-800 border-teal-200 hover:border-teal-400"
+                      ? "border-transparent text-white shadow-sm"
+                      : "border-teal-200 bg-white text-teal-800 hover:border-teal-400"
                   )}
-                  style={active ? { backgroundColor: meta.color, borderColor: meta.color } : {}}
+                  style={
+                    active
+                      ? { backgroundColor: meta.color, borderColor: meta.color }
+                      : {}
+                  }
                 >
                   <span
-                    className="inline-block h-2 w-2 rounded-full shrink-0"
+                    className="inline-block h-2 w-2 shrink-0 rounded-full"
                     style={{ backgroundColor: meta.color }}
                   />
                   {meta.label}
                 </button>
-              )
+              );
             })}
           </div>
         </section>
@@ -158,32 +193,37 @@ export default function MapFilterPanel({
           </h3>
           <div className="grid grid-cols-2 gap-1.5">
             {CATEGORIES.map(({ key, label, icon: Icon }) => {
-              const active = filters.category === key
+              const active = filters.category === key;
               return (
                 <button
                   key={key}
                   onClick={() => setFilter("category", active ? null : key)}
                   className={cn(
-                    "flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium border transition-colors",
+                    "flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors",
                     active
-                      ? "bg-saffron-600 text-white border-saffron-600"
-                      : "bg-white text-teal-800 border-teal-200 hover:border-saffron-400"
+                      ? "border-saffron-600 bg-saffron-600 text-white"
+                      : "border-teal-200 bg-white text-teal-800 hover:border-saffron-400"
                   )}
                 >
                   <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
                   {label}
                 </button>
-              )
+              );
             })}
           </div>
         </section>
 
         {/* Tour routes toggle */}
         <section>
-          <label className="flex cursor-pointer items-center justify-between rounded-xl border border-teal-200 bg-white px-3 py-2.5 hover:border-saffron-400 transition-colors">
+          <label className="flex cursor-pointer items-center justify-between rounded-xl border border-teal-200 bg-white px-3 py-2.5 transition-colors hover:border-saffron-400">
             <div className="flex items-center gap-2">
-              <Map className="h-4 w-4 text-teal-700 shrink-0" strokeWidth={1.75} />
-              <span className="text-xs font-medium text-teal-900">Show Tour Routes</span>
+              <Map
+                className="h-4 w-4 shrink-0 text-teal-700"
+                strokeWidth={1.75}
+              />
+              <span className="text-xs font-medium text-teal-900">
+                Show Tour Routes
+              </span>
             </div>
             <div
               onClick={() => setFilter("showTours", !filters.showTours)}
@@ -209,16 +249,16 @@ export default function MapFilterPanel({
               <MapPin className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
               Search Radius
             </h3>
-            <div className="flex gap-2 flex-wrap">
+            <div className="flex flex-wrap gap-2">
               {RADIUS_OPTIONS.map((km) => (
                 <button
                   key={km}
                   onClick={() => setRadiusKm(km)}
                   className={cn(
-                    "rounded-full px-3 py-1 text-xs font-semibold border transition-colors",
+                    "rounded-full border px-3 py-1 text-xs font-semibold transition-colors",
                     radiusKm === km
-                      ? "bg-blue-600 text-white border-blue-600"
-                      : "bg-white text-blue-700 border-blue-200 hover:border-blue-400"
+                      ? "border-blue-600 bg-blue-600 text-white"
+                      : "border-blue-200 bg-white text-blue-700 hover:border-blue-400"
                   )}
                 >
                   {km} km
@@ -229,5 +269,5 @@ export default function MapFilterPanel({
         )}
       </div>
     </aside>
-  )
+  );
 }

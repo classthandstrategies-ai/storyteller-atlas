@@ -3,11 +3,27 @@ import { createServerSupabase } from "@/lib/supabase/server";
 import Link from "next/link";
 import { eraMeta } from "@/lib/theme";
 import {
-  ScrollText, Feather, MapPin, ArrowRight, Landmark, Castle, Swords,
-  Sunrise, Building2, Inbox,
+  ScrollText,
+  Feather,
+  MapPin,
+  ArrowRight,
+  Landmark,
+  Castle,
+  Swords,
+  Sunrise,
+  Building2,
+  Inbox,
 } from "lucide-react";
 
-const eraIcons = [Landmark, Castle, Swords, Building2, Landmark, Sunrise, Building2];
+const eraIcons = [
+  Landmark,
+  Castle,
+  Swords,
+  Building2,
+  Landmark,
+  Sunrise,
+  Building2,
+];
 
 // Real era enum in chronological order — driven by eraMeta from src/lib/theme.ts
 const eraOrder = [
@@ -49,7 +65,8 @@ async function getTimelineData(supabase: any) {
 
   (stories ?? []).forEach((s: any) => {
     const era = s.era?.toLowerCase().replace(/\s+/g, "_") ?? "timeless";
-    const key = eraOrder.find((e) => era.includes(e) || e.includes(era)) ?? "timeless";
+    const key =
+      eraOrder.find((e) => era.includes(e) || e.includes(era)) ?? "timeless";
     if (grouped[key]) grouped[key].push(s);
   });
 
@@ -65,20 +82,25 @@ export default async function TimelinePage({
   const grouped = await getTimelineData(supabase);
   const activeEra = searchParams.era ?? "all";
 
-  const totalStories = Object.values(grouped).reduce((sum, arr) => sum + arr.length, 0);
+  const totalStories = Object.values(grouped).reduce(
+    (sum, arr) => sum + arr.length,
+    0
+  );
 
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
       <div className="atlas-hero relative overflow-hidden">
         <div className="atlas-contours absolute inset-0" />
-        <div className="relative z-10 max-w-5xl mx-auto px-6 py-16 text-center">
+        <div className="relative z-10 mx-auto max-w-5xl px-6 py-16 text-center">
           <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-white/10">
             <ScrollText className="h-7 w-7 text-gold-400" strokeWidth={1.25} />
           </div>
           <div className="eyebrow text-gold-300">Through the ages</div>
-          <h1 className="mt-3 font-serif text-4xl lg:text-5xl text-white">Walk through the ages.</h1>
-          <p className="mt-3 text-lg text-white/65 max-w-xl mx-auto">
+          <h1 className="mt-3 font-serif text-4xl text-white lg:text-5xl">
+            Walk through the ages.
+          </h1>
+          <p className="mx-auto mt-3 max-w-xl text-lg text-white/65">
             From the ancient world to the present, era by era.
           </p>
           <div className="mt-4 text-sm text-gold-300/80">
@@ -88,11 +110,11 @@ export default async function TimelinePage({
       </div>
 
       {/* Era Filter */}
-      <div className="sticky top-0 z-10 bg-white/95 backdrop-blur-sm border-b border-teal-100 shadow-sm">
-        <div className="max-w-5xl mx-auto px-6 py-3 flex gap-2 overflow-x-auto">
+      <div className="sticky top-0 z-10 border-b border-teal-100 bg-white/95 shadow-sm backdrop-blur-sm">
+        <div className="mx-auto flex max-w-5xl gap-2 overflow-x-auto px-6 py-3">
           <a
             href="/timeline"
-            className={`flex-shrink-0 px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
+            className={`flex-shrink-0 rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
               activeEra === "all"
                 ? "bg-teal-900 text-white"
                 : "bg-teal-50 text-teal-700 hover:bg-teal-100"
@@ -108,8 +130,10 @@ export default async function TimelinePage({
               <a
                 key={era}
                 href={`/timeline?era=${era}`}
-                className={`flex-shrink-0 px-4 py-1.5 rounded-full text-sm font-medium transition-all flex items-center gap-1.5 ${
-                  activeEra === era ? "text-white shadow-sm" : "bg-teal-50 text-teal-700 hover:bg-teal-100"
+                className={`flex flex-shrink-0 items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition-all ${
+                  activeEra === era
+                    ? "text-white shadow-sm"
+                    : "bg-teal-50 text-teal-700 hover:bg-teal-100"
                 }`}
                 style={
                   activeEra === era
@@ -119,8 +143,10 @@ export default async function TimelinePage({
               >
                 {eraDisplayNames[era]}
                 <span
-                  className={`text-xs px-1.5 py-0.5 rounded-full ${
-                    activeEra === era ? "bg-white/20" : "bg-teal-200 text-teal-700"
+                  className={`rounded-full px-1.5 py-0.5 text-xs ${
+                    activeEra === era
+                      ? "bg-white/20"
+                      : "bg-teal-200 text-teal-700"
                   }`}
                 >
                   {count}
@@ -132,23 +158,26 @@ export default async function TimelinePage({
       </div>
 
       {/* Timeline Content */}
-      <div className="max-w-5xl mx-auto px-6 py-12">
+      <div className="mx-auto max-w-5xl px-6 py-12">
         {eraOrder
           .filter((era) => {
             if (activeEra !== "all" && activeEra !== era) return false;
             return grouped[era].length > 0;
           })
           .map((era, eraIdx) => {
-            const meta = (eraMeta as any)[era] ?? { color: "#EA580C", bg: "#FFF7ED" };
+            const meta = (eraMeta as any)[era] ?? {
+              color: "#EA580C",
+              bg: "#FFF7ED",
+            };
             const stories = grouped[era];
             const EraIcon = eraIcons[eraIdx] ?? ScrollText;
 
             return (
               <div key={era} className="mb-16">
                 {/* Era Header */}
-                <div className="flex items-center gap-4 mb-8">
+                <div className="mb-8 flex items-center gap-4">
                   <div
-                    className="w-12 h-12 rounded-full flex items-center justify-center text-white shadow-sm flex-shrink-0"
+                    className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full text-white shadow-sm"
                     style={{ backgroundColor: meta.color ?? "#EA580C" }}
                   >
                     <EraIcon className="h-6 w-6" strokeWidth={1.5} />
@@ -159,70 +188,90 @@ export default async function TimelinePage({
                     </h2>
                     <p className="text-sm text-teal-700/60">{eraYears[era]}</p>
                   </div>
-                  <div className="flex-1 h-px bg-teal-200 ml-4" />
-                  <span className="text-sm text-teal-600 font-medium">{stories.length} stories</span>
+                  <div className="ml-4 h-px flex-1 bg-teal-200" />
+                  <span className="text-sm font-medium text-teal-600">
+                    {stories.length} stories
+                  </span>
                 </div>
 
                 {/* Stories in this era */}
                 <div className="relative pl-8">
                   {/* Vertical line */}
                   <div
-                    className="absolute left-3 top-0 bottom-0 w-0.5"
-                    style={{ backgroundColor: meta.color + "40" ?? "#EA580C40" }}
+                    className="absolute bottom-0 left-3 top-0 w-0.5"
+                    style={{
+                      backgroundColor: meta.color + "40" ?? "#EA580C40",
+                    }}
                   />
 
                   <div className="space-y-5">
-                    {stories.map((story: any, i: number) => (
-                      <div key={story.id} className="relative group">
+                    {stories.map((story: any, _i: number) => (
+                      <div key={story.id} className="group relative">
                         {/* Timeline dot */}
                         <div
-                          className="absolute -left-5 top-4 w-3 h-3 rounded-full border-2 border-white shadow-sm group-hover:scale-125 transition-transform"
+                          className="absolute -left-5 top-4 h-3 w-3 rounded-full border-2 border-white shadow-sm transition-transform group-hover:scale-125"
                           style={{ backgroundColor: meta.color ?? "#EA580C" }}
                         />
 
                         <Link
                           href={`/stories/${story.slug}`}
-                          className="block bg-white rounded-xl border border-teal-100 p-5 shadow-sm hover:shadow-md hover:border-teal-200 transition-all"
+                          className="block rounded-xl border border-teal-100 bg-white p-5 shadow-sm transition-all hover:border-teal-200 hover:shadow-md"
                         >
                           <div className="flex items-start justify-between gap-4">
-                            <div className="flex-1 min-w-0">
+                            <div className="min-w-0 flex-1">
                               <div
-                                className="text-xs font-mono font-semibold mb-1.5 px-2 py-0.5 rounded w-fit"
+                                className="mb-1.5 w-fit rounded px-2 py-0.5 font-mono text-xs font-semibold"
                                 style={{
-                                  backgroundColor: (meta.color ?? "#EA580C") + "20",
+                                  backgroundColor:
+                                    (meta.color ?? "#EA580C") + "20",
                                   color: meta.color ?? "#EA580C",
                                 }}
                               >
                                 {eraYears[era]}
                               </div>
-                              <h3 className="font-semibold text-teal-900 group-hover:text-teal-700 transition-colors">
+                              <h3 className="font-semibold text-teal-900 transition-colors group-hover:text-teal-700">
                                 {story.title}
                               </h3>
-                              <p className="text-sm text-teal-700/60 mt-1 line-clamp-2">
+                              <p className="mt-1 line-clamp-2 text-sm text-teal-700/60">
                                 {story.summary}
                               </p>
-                              <div className="flex items-center gap-3 mt-2 text-xs text-teal-600/70">
+                              <div className="mt-2 flex items-center gap-3 text-xs text-teal-600/70">
                                 {story.towns && (
-                                  <span className="flex items-center gap-1"><MapPin className="h-3 w-3" /> {story.towns.name}, {story.towns.state}</span>
+                                  <span className="flex items-center gap-1">
+                                    <MapPin className="h-3 w-3" />{" "}
+                                    {story.towns.name}, {story.towns.state}
+                                  </span>
                                 )}
                                 {story.story_type && (
                                   <span
-                                    className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full ${
+                                    className={`inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 ${
                                       story.story_type === "documented"
                                         ? "bg-teal-100 text-teal-700"
                                         : "bg-maroon-100 text-maroon-600"
                                     }`}
                                   >
                                     {story.story_type === "documented" ? (
-                                      <><ScrollText className="h-3 w-3" strokeWidth={2} /> Documented</>
+                                      <>
+                                        <ScrollText
+                                          className="h-3 w-3"
+                                          strokeWidth={2}
+                                        />{" "}
+                                        Documented
+                                      </>
                                     ) : (
-                                      <><Feather className="h-3 w-3" strokeWidth={2} /> Legend</>
+                                      <>
+                                        <Feather
+                                          className="h-3 w-3"
+                                          strokeWidth={2}
+                                        />{" "}
+                                        Legend
+                                      </>
                                     )}
                                   </span>
                                 )}
                               </div>
                             </div>
-                            <ArrowRight className="h-4 w-4 text-teal-400 group-hover:translate-x-1 transition-transform mt-1 flex-shrink-0" />
+                            <ArrowRight className="mt-1 h-4 w-4 flex-shrink-0 text-teal-400 transition-transform group-hover:translate-x-1" />
                           </div>
                         </Link>
                       </div>
@@ -236,15 +285,21 @@ export default async function TimelinePage({
         {/* Empty state */}
         {eraOrder.every(
           (era) =>
-            (activeEra !== "all" && activeEra !== era) || grouped[era].length === 0
+            (activeEra !== "all" && activeEra !== era) ||
+            grouped[era].length === 0
         ) && (
-          <div className="text-center py-16 text-teal-700/50">
-            <Inbox className="mx-auto h-10 w-10 mb-4 text-teal-300" strokeWidth={1.25} />
+          <div className="py-16 text-center text-teal-700/50">
+            <Inbox
+              className="mx-auto mb-4 h-10 w-10 text-teal-300"
+              strokeWidth={1.25}
+            />
             <p className="text-lg font-medium">No stories in this era yet.</p>
-            <p className="text-sm mt-2">Be the first to document this period.</p>
+            <p className="mt-2 text-sm">
+              Be the first to document this period.
+            </p>
             <Link
               href="/contribute"
-              className="inline-block mt-4 px-6 py-2.5 bg-teal-600 text-white rounded-full text-sm font-medium hover:bg-teal-700 transition-colors"
+              className="mt-4 inline-block rounded-full bg-teal-600 px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-teal-700"
             >
               Contribute a Story
             </Link>

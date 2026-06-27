@@ -4,7 +4,9 @@ import { createServerSupabase } from "@/lib/supabase/server";
 async function getUsers(supabase: any, search?: string) {
   let query = (supabase as any)
     .from("profiles")
-    .select("id, display_name, avatar_url, bio, role, is_admin, heritage_score, created_at")
+    .select(
+      "id, display_name, avatar_url, bio, role, is_admin, heritage_score, created_at"
+    )
     .order("created_at", { ascending: false })
     .limit(100);
 
@@ -36,7 +38,7 @@ export default async function AdminUsersPage({
       <div className="flex items-start justify-between">
         <div>
           <h1 className="text-2xl font-bold text-teal-900">User Directory</h1>
-          <p className="text-sm text-teal-700/70 mt-1">{users.length} users</p>
+          <p className="mt-1 text-sm text-teal-700/70">{users.length} users</p>
         </div>
       </div>
 
@@ -46,63 +48,76 @@ export default async function AdminUsersPage({
           name="search"
           defaultValue={searchParams.search}
           placeholder="Search by name..."
-          className="flex-1 max-w-xs px-3 py-2 text-sm border border-teal-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-saffron-500 bg-white"
+          className="max-w-xs flex-1 rounded-lg border border-teal-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500"
           style={{ "--tw-ring-color": "#EA580C" } as any}
         />
         <button
           type="submit"
-          className="px-4 py-2 text-sm bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition-colors"
+          className="rounded-lg bg-teal-600 px-4 py-2 text-sm text-white transition-colors hover:bg-teal-700"
         >
           Search
         </button>
       </form>
 
       {/* Users Table */}
-      <div className="bg-white rounded-xl border border-teal-100 shadow-sm overflow-hidden">
+      <div className="overflow-hidden rounded-xl border border-teal-100 bg-white shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="bg-teal-50">
               <tr>
-                <th className="text-left px-4 py-3 text-xs font-semibold text-teal-700/70 uppercase tracking-wide">
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-teal-700/70">
                   User
                 </th>
-                <th className="text-left px-4 py-3 text-xs font-semibold text-teal-700/70 uppercase tracking-wide">
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-teal-700/70">
                   Role
                 </th>
-                <th className="text-left px-4 py-3 text-xs font-semibold text-teal-700/70 uppercase tracking-wide">
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-teal-700/70">
                   Heritage Score
                 </th>
-                <th className="text-left px-4 py-3 text-xs font-semibold text-teal-700/70 uppercase tracking-wide">
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-teal-700/70">
                   Admin
                 </th>
-                <th className="text-left px-4 py-3 text-xs font-semibold text-teal-700/70 uppercase tracking-wide">
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-teal-700/70">
                   Joined
                 </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-teal-50">
               {users.map((user: any) => {
-                const rm = roleMeta[user.role] ?? { label: user.role, color: "bg-gray-100 text-gray-700" };
+                const rm = roleMeta[user.role] ?? {
+                  label: user.role,
+                  color: "bg-gray-100 text-gray-700",
+                };
                 return (
-                  <tr key={user.id} className="hover:bg-teal-50/40 transition-colors">
+                  <tr
+                    key={user.id}
+                    className="transition-colors hover:bg-teal-50/40"
+                  >
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-saffron-400 to-maroon-500 flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
-                          style={{ background: "linear-gradient(135deg, #EA580C, #9F1239)" }}>
+                        <div
+                          className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-saffron-400 to-maroon-500 text-xs font-bold text-white"
+                          style={{
+                            background:
+                              "linear-gradient(135deg, #EA580C, #9F1239)",
+                          }}
+                        >
                           {(user.display_name ?? "U")[0].toUpperCase()}
                         </div>
                         <div>
                           <div className="font-medium text-teal-900">
                             {user.display_name ?? "Anonymous"}
                           </div>
-                          <div className="text-xs text-teal-700/50 truncate max-w-[180px]">
+                          <div className="max-w-[180px] truncate text-xs text-teal-700/50">
                             {user.bio ?? "—"}
                           </div>
                         </div>
                       </div>
                     </td>
                     <td className="px-4 py-3">
-                      <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${rm.color}`}>
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-xs font-medium ${rm.color}`}
+                      >
                         {rm.label}
                       </span>
                     </td>
@@ -110,11 +125,11 @@ export default async function AdminUsersPage({
                       <span className="font-semibold text-teal-800">
                         {user.heritage_score ?? 0}
                       </span>
-                      <span className="text-xs text-teal-600 ml-1">pts</span>
+                      <span className="ml-1 text-xs text-teal-600">pts</span>
                     </td>
                     <td className="px-4 py-3">
                       {user.is_admin ? (
-                        <span className="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full font-medium">
+                        <span className="rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700">
                           Admin
                         </span>
                       ) : (

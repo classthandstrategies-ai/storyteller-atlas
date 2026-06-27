@@ -58,17 +58,20 @@ export function Footer() {
     <footer className="bg-teal-700 text-white/80">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Main content */}
-        <div className="py-12 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 lg:grid-cols-5">
           {/* Brand column */}
-          <div className="lg:col-span-1 space-y-4">
+          <div className="space-y-4 lg:col-span-1">
             <Link
               href="/"
-              className="group inline-flex items-center gap-2.5 font-serif text-xl text-gold-400 hover:text-gold-300 transition-colors"
+              className="group inline-flex items-center gap-2.5 font-serif text-xl text-gold-400 transition-colors hover:text-gold-300"
             >
-              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-saffron-500 transition-transform group-hover:scale-125" />
+              <span
+                aria-hidden="true"
+                className="h-2 w-2 rounded-full bg-saffron-500 transition-transform group-hover:scale-125"
+              />
               <span>Storyteller Atlas</span>
             </Link>
-            <p className="text-sm leading-relaxed text-white/45 max-w-xs">
+            <p className="max-w-xs text-sm leading-relaxed text-white/45">
               Preserving India&apos;s living heritage, one story at a time.
             </p>
             {/* Social / optional icons placeholder */}
@@ -78,7 +81,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="text-white/30 hover:text-white/80 transition-colors"
+                className="text-white/30 transition-colors hover:text-white/80"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -105,7 +108,7 @@ export function Footer() {
                   <li key={href}>
                     <Link
                       href={href}
-                      className="text-sm text-white/55 hover:text-white transition-colors"
+                      className="text-sm text-white/55 transition-colors hover:text-white"
                     >
                       {label}
                     </Link>
@@ -117,12 +120,14 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="border-t border-white/10 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/30">
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 text-xs text-white/30 sm:flex-row">
           <p>
-            Open source&nbsp;&bull;&nbsp;Not for profit&nbsp;&bull;&nbsp;Made in India
+            Open source&nbsp;&bull;&nbsp;Not for profit&nbsp;&bull;&nbsp;Made in
+            India
           </p>
           <p>
-            &copy; {CURRENT_YEAR} Storyteller Atlas. The stories belong to the communities they come from.
+            &copy; {CURRENT_YEAR} Storyteller Atlas. The stories belong to the
+            communities they come from.
           </p>
         </div>
       </div>

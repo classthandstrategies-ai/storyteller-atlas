@@ -1,91 +1,97 @@
 // @ts-nocheck
-"use server"
+"use server";
 
-import { createServerSupabase } from "@/lib/supabase/server"
-import { revalidatePath } from "next/cache"
+import { createServerSupabase } from "@/lib/supabase/server";
+import { revalidatePath } from "next/cache";
 
 export async function getTownsByState(stateId: string) {
-  const supabase = await createServerSupabase()
+  const supabase = await createServerSupabase();
   const { data, error } = await supabase
     .from("towns")
-    .select(`
+    .select(
+      `
       *,
       states(name),
       stories(count),
       walking_tours(count)
-    `)
+    `
+    )
     .eq("state_id", stateId)
-    .order("name")
+    .order("name");
 
-  if (error) return { towns: null, error }
-  return { towns: data, error: null }
+  if (error) return { towns: null, error };
+  return { towns: data, error: null };
 }
 
 export async function getAllStates() {
-  const supabase = await createServerSupabase()
+  const supabase = await createServerSupabase();
   const { data, error } = await supabase
     .from("states")
     .select("*")
-    .order("name")
+    .order("name");
 
-  if (error) return { states: null, error }
-  return { states: data, error: null }
+  if (error) return { states: null, error };
+  return { states: data, error: null };
 }
 
 export async function getTownById(id: string) {
-  const supabase = await createServerSupabase()
+  const supabase = await createServerSupabase();
   const { data, error } = await supabase
     .from("towns")
-    .select(`
+    .select(
+      `
       *,
       states(name),
       stories(count),
       walking_tours(count),
       elders(count)
-    `)
+    `
+    )
     .eq("id", id)
-    .single()
+    .single();
 
-  if (error) return { town: null, error }
-  return { town: data, error: null }
+  if (error) return { town: null, error };
+  return { town: data, error: null };
 }
 
 export async function createTown(data: {
-  name: string
-  state_id: string
-  district?: string
-  description?: string
-  latitude?: number
-  longitude?: number
-  established_year?: number
-  population?: number
-  languages?: string[]
-  cover_image_url?: string
+  name: string;
+  state_id: string;
+  district?: string;
+  description?: string;
+  latitude?: number;
+  longitude?: number;
+  established_year?: number;
+  population?: number;
+  languages?: string[];
+  cover_image_url?: string;
 }) {
-  const supabase = await createServerSupabase()
+  const supabase = await createServerSupabase();
   const { data: town, error } = await supabase
     .from("towns")
     .insert(data)
     .select()
-    .single()
+    .single();
 
-  if (error) return { town: null, error }
-  revalidatePath("/towns")
-  return { town, error: null }
+  if (error) return { town: null, error };
+  revalidatePath("/towns");
+  return { town, error: null };
 }
 
 export async function searchTowns(query: string) {
-  const supabase = await createServerSupabase()
+  const supabase = await createServerSupabase();
   const { data, error } = await supabase
     .from("towns")
-    .select(`
+    .select(
+      `
       *,
       states(name)
-    `)
+    `
+    )
     .ilike("name", `%${query}%`)
     .order("name")
-    .limit(20)
+    .limit(20);
 
-  if (error) return { towns: null, error }
-  return { towns: data, error: null }
+  if (error) return { towns: null, error };
+  return { towns: data, error: null };
 }

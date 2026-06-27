@@ -35,7 +35,8 @@ export function computeProvenance({
       tier: "legend",
       score: 0,
       label: "Oral tradition",
-      blurb: "A living legend — valued as cultural memory, not a documentary record.",
+      blurb:
+        "A living legend — valued as cultural memory, not a documentary record.",
     };
   }
 
@@ -47,13 +48,34 @@ export function computeProvenance({
   const votes = confirms + disputes;
   const votePart = (votes > 0 ? confirms / votes : 0.5) * 0.25; // neutral 0.5 when no votes
   const featuredPart = isFeatured ? 0.1 : 0;
-  const score = Math.max(0, Math.min(1, 0.1 + sourcePart + corroborationPart + votePart + featuredPart));
+  const score = Math.max(
+    0,
+    Math.min(1, 0.1 + sourcePart + corroborationPart + votePart + featuredPart)
+  );
 
   if (score >= 0.75)
-    return { tier: "high", score, label: "Well-corroborated", blurb: "Backed by sources and independently corroborated by other accounts." };
+    return {
+      tier: "high",
+      score,
+      label: "Well-corroborated",
+      blurb:
+        "Backed by sources and independently corroborated by other accounts.",
+    };
   if (score >= 0.45)
-    return { tier: "medium", score, label: "Corroborated", blurb: "Supported by sources — independent corroboration strengthens it further." };
-  return { tier: "low", score, label: "Needs corroboration", blurb: "Thinly sourced — add a citation or find a corroborating account to strengthen it." };
+    return {
+      tier: "medium",
+      score,
+      label: "Corroborated",
+      blurb:
+        "Supported by sources — independent corroboration strengthens it further.",
+    };
+  return {
+    tier: "low",
+    score,
+    label: "Needs corroboration",
+    blurb:
+      "Thinly sourced — add a citation or find a corroborating account to strengthen it.",
+  };
 }
 
 export const TIER_COLOR: Record<ProvenanceTier, string> = {

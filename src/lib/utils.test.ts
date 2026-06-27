@@ -1,5 +1,12 @@
 import { describe, it, expect } from "vitest";
-import { cn, formatDate, truncate, slugify, readingTime, distanceKm } from "./utils";
+import {
+  cn,
+  formatDate,
+  truncate,
+  slugify,
+  readingTime,
+  distanceKm,
+} from "./utils";
 
 describe("cn", () => {
   it("merges multiple class strings", () => {

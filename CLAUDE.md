@@ -9,13 +9,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-npm run dev      # Next.js dev server (http://localhost:3000)
-npm run build    # Production build
-npm run start    # Serve production build
-npm run lint     # next lint (eslint: next/core-web-vitals + next/typescript)
+npm run dev           # Next.js dev server (http://localhost:3000)
+npm run build         # Production build
+npm run start         # Serve production build
+npm run lint          # next lint (eslint: next/core-web-vitals + next/typescript)
+npm run typecheck     # tsc --noEmit
+npm run format        # Prettier write
+npm run format:check  # Prettier check (used in CI)
+npm run test          # Vitest unit tests (pure logic in src/lib/*.test.ts)
 ```
 
-There is no test suite configured.
+Tests are Vitest unit tests covering the pure logic in `src/lib/` (theme, ritu,
+provenance, scoring, ranking). CI (`.github/workflows/ci.yml`) runs
+format:check → lint → typecheck → build on every push and PR.
 
 ## Stack
 
@@ -56,7 +62,7 @@ Utility classes in `globals.css`: `.atlas-hero` (dark teal gradient for heroes +
 
 ## Pending Work
 
-See `HANDOFF.md` for current status and outstanding tasks — notably: migrating legacy `(app)` pages off `amber-*`/`bg-[#1A0F00]` styling to the teal palette; applying `supabase/schema.sql` to the live project (until then the UI renders empty/zero states); and regenerating `src/types/database.ts` via the Supabase CLI to remove the `// @ts-nocheck` workaround.
+Outstanding tasks: migrating legacy `(app)` pages off `amber-*`/`bg-[#1A0F00]` styling to the teal palette; applying `supabase/schema.sql` to the live project (until then the UI renders empty/zero states); and regenerating `src/types/database.ts` via the Supabase CLI to remove the `// @ts-nocheck` workaround.
 
 ## Security
 

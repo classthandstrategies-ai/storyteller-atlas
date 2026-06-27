@@ -1,14 +1,21 @@
-"use client"
+"use client";
 
-import { useEffect, useRef } from "react"
-import { MapContainer, TileLayer, Marker, Popup, Circle, useMap } from "react-leaflet"
-import L from "leaflet"
-import "leaflet/dist/leaflet.css"
-import { eraMeta } from "@/lib/theme"
-import type { Story } from "./MapClient"
+import { useEffect } from "react";
+import {
+  MapContainer,
+  TileLayer,
+  Marker,
+  Popup,
+  Circle,
+  useMap,
+} from "react-leaflet";
+import L from "leaflet";
+import "leaflet/dist/leaflet.css";
+import { eraMeta } from "@/lib/theme";
+import type { Story } from "./MapClient";
 
 // Fix default marker icons for Next.js / webpack
-delete (L.Icon.Default.prototype as any)._getIconUrl
+delete (L.Icon.Default.prototype as any)._getIconUrl;
 L.Icon.Default.mergeOptions({
   iconRetinaUrl:
     "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png",
@@ -16,13 +23,15 @@ L.Icon.Default.mergeOptions({
     "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png",
   shadowUrl:
     "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png",
-})
+});
 
 function createEraIcon(era: string, isSelected: boolean): L.DivIcon {
-  const meta = (eraMeta as Record<string, { color: string; label: string }>)[era]
-  const color = meta?.color ?? "#EA580C"
-  const initial = (meta?.label ?? era).charAt(0).toUpperCase()
-  const size = isSelected ? 34 : 28
+  const meta = (eraMeta as Record<string, { color: string; label: string }>)[
+    era
+  ];
+  const color = meta?.color ?? "#EA580C";
+  const initial = (meta?.label ?? era).charAt(0).toUpperCase();
+  const size = isSelected ? 34 : 28;
   return L.divIcon({
     html: `<div style="
       width:${size}px;height:${size}px;
@@ -39,28 +48,32 @@ function createEraIcon(era: string, isSelected: boolean): L.DivIcon {
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
     popupAnchor: [0, -(size / 2 + 4)],
-  })
+  });
 }
 
 // Sub-component: fly to user location when it changes
-function FlyToUser({ location }: { location: { lat: number; lng: number } | null }) {
-  const map = useMap()
+function FlyToUser({
+  location,
+}: {
+  location: { lat: number; lng: number } | null;
+}) {
+  const map = useMap();
   useEffect(() => {
     if (location) {
-      map.flyTo([location.lat, location.lng], 11, { duration: 1.2 })
+      map.flyTo([location.lat, location.lng], 11, { duration: 1.2 });
     }
-  }, [location, map])
-  return null
+  }, [location, map]);
+  return null;
 }
 
 type Props = {
-  stories: Story[]
-  userLocation: { lat: number; lng: number } | null
-  radiusKm: number
-  isNearMeActive: boolean
-  onStorySelect: (story: Story) => void
-  selectedStoryId: string | null
-}
+  stories: Story[];
+  userLocation: { lat: number; lng: number } | null;
+  radiusKm: number;
+  isNearMeActive: boolean;
+  onStorySelect: (story: Story) => void;
+  selectedStoryId: string | null;
+};
 
 export default function LeafletMapInner({
   stories,
@@ -115,7 +128,9 @@ export default function LeafletMapInner({
             })}
           >
             <Popup>
-              <span className="text-sm font-medium text-blue-700">You are here</span>
+              <span className="text-sm font-medium text-blue-700">
+                You are here
+              </span>
             </Popup>
           </Marker>
         </>
@@ -133,11 +148,11 @@ export default function LeafletMapInner({
         >
           <Popup>
             <div className="min-w-[160px] max-w-[200px]">
-              <p className="text-xs font-semibold text-teal-900 mb-0.5 leading-tight">
+              <p className="mb-0.5 text-xs font-semibold leading-tight text-teal-900">
                 {story.title}
               </p>
               {story.location_name && (
-                <p className="flex items-center gap-1 text-xs text-gray-500 mb-1">
+                <p className="mb-1 flex items-center gap-1 text-xs text-gray-500">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 24 24"
@@ -156,7 +171,7 @@ export default function LeafletMapInner({
               )}
               <button
                 onClick={() => onStorySelect(story)}
-                className="text-xs text-saffron-600 hover:underline font-medium"
+                className="text-xs font-medium text-saffron-600 hover:underline"
               >
                 View story →
               </button>
@@ -165,5 +180,5 @@ export default function LeafletMapInner({
         </Marker>
       ))}
     </MapContainer>
-  )
+  );
 }

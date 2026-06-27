@@ -27,108 +27,171 @@ export default async function ChallengesPage() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const [{ data: activeChallenges }, { data: pastChallenges }, { data: userParticipations }] =
-    await Promise.all([
-      supabase
-        .from("challenges")
-        .select("*, badge:badges(id, name, icon, rarity)")
-        .eq("is_active", true)
-        .gt("end_date", now)
-        .order("end_date", { ascending: true }),
-      supabase
-        .from("challenges")
-        .select("*, badge:badges(id, name, icon, rarity)")
-        .or("is_active.eq.false,end_date.lte." + now)
-        .order("end_date", { ascending: false })
-        .limit(10),
-      user
-        ? supabase
-            .from("challenge_participants")
-            .select("challenge_id, progress, completed")
-            .eq("user_id", user.id)
-        : Promise.resolve({ data: [] }),
-    ]);
+  const [
+    { data: activeChallenges },
+    { data: pastChallenges },
+    { data: userParticipations },
+  ] = await Promise.all([
+    supabase
+      .from("challenges")
+      .select("*, badge:badges(id, name, icon, rarity)")
+      .eq("is_active", true)
+      .gt("end_date", now)
+      .order("end_date", { ascending: true }),
+    supabase
+      .from("challenges")
+      .select("*, badge:badges(id, name, icon, rarity)")
+      .or("is_active.eq.false,end_date.lte." + now)
+      .order("end_date", { ascending: false })
+      .limit(10),
+    user
+      ? supabase
+          .from("challenge_participants")
+          .select("challenge_id, progress, completed")
+          .eq("user_id", user.id)
+      : Promise.resolve({ data: [] }),
+  ]);
 
-  const participationMap: Record<string, { progress: number; completed: boolean }> = {};
+  const participationMap: Record<
+    string,
+    { progress: number; completed: boolean }
+  > = {};
   (userParticipations ?? []).forEach((p: any) => {
-    participationMap[p.challenge_id] = { progress: p.progress ?? 0, completed: p.completed ?? false };
+    participationMap[p.challenge_id] = {
+      progress: p.progress ?? 0,
+      completed: p.completed ?? false,
+    };
   });
 
   return (
-    <main className="min-h-screen bg-ink-50 py-10 px-4 max-w-4xl mx-auto">
-      <h1 className="text-3xl font-bold text-ink-900 mb-2">Preserve, together.</h1>
-      <p className="text-gray-500 mb-8">Community goals that grow the Atlas — pick one and add to it.</p>
+    <main className="mx-auto min-h-screen max-w-4xl bg-ink-50 px-4 py-10">
+      <h1 className="mb-2 text-3xl font-bold text-ink-900">
+        Preserve, together.
+      </h1>
+      <p className="mb-8 text-gray-500">
+        Community goals that grow the Atlas — pick one and add to it.
+      </p>
 
       {/* Active challenges */}
       <section className="mb-12">
-        <h2 className="text-xl font-semibold text-ink-900 mb-4">Active Challenges</h2>
+        <h2 className="mb-4 text-xl font-semibold text-ink-900">
+          Active Challenges
+        </h2>
         {activeChallenges && activeChallenges.length > 0 ? (
           <div className="space-y-4">
             {activeChallenges.map((challenge: any) => {
               const participation = participationMap[challenge.id];
-              const progressPct = participation && challenge.target_count
-                ? Math.min(100, Math.round((participation.progress / challenge.target_count) * 100))
-                : 0;
+              const progressPct =
+                participation && challenge.target_count
+                  ? Math.min(
+                      100,
+                      Math.round(
+                        (participation.progress / challenge.target_count) * 100
+                      )
+                    )
+                  : 0;
               const joined = !!participation;
 
               return (
-                <div key={challenge.id} className="bg-white border border-gray-200 rounded-2xl p-5">
+                <div
+                  key={challenge.id}
+                  className="rounded-2xl border border-gray-200 bg-white p-5"
+                >
                   <div className="flex items-start justify-between gap-4">
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 flex-wrap mb-1">
-                        <h3 className="font-semibold text-ink-900">{challenge.title}</h3>
+                    <div className="min-w-0 flex-1">
+                      <div className="mb-1 flex flex-wrap items-center gap-2">
+                        <h3 className="font-semibold text-ink-900">
+                          {challenge.title}
+                        </h3>
                         {challenge.challenge_type && (
-                          <span className={cn("text-xs px-2 py-0.5 rounded-full", TYPE_COLORS[challenge.challenge_type] ?? "bg-gray-100 text-gray-600")}>
+                          <span
+                            className={cn(
+                              "rounded-full px-2 py-0.5 text-xs",
+                              TYPE_COLORS[challenge.challenge_type] ??
+                                "bg-gray-100 text-gray-600"
+                            )}
+                          >
                             {challenge.challenge_type}
                           </span>
                         )}
                         {participation?.completed && (
-                          <span className="text-xs px-2 py-0.5 rounded-full bg-green-100 text-green-700">Completed!</span>
+                          <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-700">
+                            Completed!
+                          </span>
                         )}
                       </div>
                       {challenge.description && (
-                        <p className="text-sm text-gray-600 mt-1">{challenge.description}</p>
+                        <p className="mt-1 text-sm text-gray-600">
+                          {challenge.description}
+                        </p>
                       )}
-                      <div className="flex items-center gap-4 mt-2 flex-wrap text-xs text-gray-500">
+                      <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-gray-500">
                         {challenge.target_count && (
-                          <span>Goal: {challenge.target_count} {challenge.challenge_type ?? "actions"}</span>
+                          <span>
+                            Goal: {challenge.target_count}{" "}
+                            {challenge.challenge_type ?? "actions"}
+                          </span>
                         )}
                         {challenge.end_date && (
-                          <span className={cn(
-                            "font-medium",
-                            formatCountdown(challenge.end_date).includes("h left") && !formatCountdown(challenge.end_date).includes("d")
-                              ? "text-red-600"
-                              : "text-saffron-500"
-                          )}>
+                          <span
+                            className={cn(
+                              "font-medium",
+                              formatCountdown(challenge.end_date).includes(
+                                "h left"
+                              ) &&
+                                !formatCountdown(challenge.end_date).includes(
+                                  "d"
+                                )
+                                ? "text-red-600"
+                                : "text-saffron-500"
+                            )}
+                          >
                             {formatCountdown(challenge.end_date)}
                           </span>
                         )}
                       </div>
                       {joined && challenge.target_count && (
                         <div className="mt-3">
-                          <div className="flex items-center justify-between text-xs text-gray-500 mb-1">
+                          <div className="mb-1 flex items-center justify-between text-xs text-gray-500">
                             <span>Your progress</span>
-                            <span>{participation.progress ?? 0} / {challenge.target_count}</span>
+                            <span>
+                              {participation.progress ?? 0} /{" "}
+                              {challenge.target_count}
+                            </span>
                           </div>
-                          <div className="w-full bg-gray-100 rounded-full h-2">
-                            <div className="bg-saffron-500 h-2 rounded-full transition-all" style={{ width: progressPct + "%" }} />
+                          <div className="h-2 w-full rounded-full bg-gray-100">
+                            <div
+                              className="h-2 rounded-full bg-saffron-500 transition-all"
+                              style={{ width: progressPct + "%" }}
+                            />
                           </div>
                         </div>
                       )}
                     </div>
-                    <div className="flex flex-col items-end gap-3 shrink-0">
+                    <div className="flex shrink-0 flex-col items-end gap-3">
                       {challenge.badge && (
-                        <div className="flex flex-col items-center gap-1 p-2 bg-teal-50 rounded-xl border border-teal-200">
+                        <div className="flex flex-col items-center gap-1 rounded-xl border border-teal-200 bg-teal-50 p-2">
                           {challenge.badge.icon ? (
-                            <span className="text-xl">{challenge.badge.icon}</span>
+                            <span className="text-xl">
+                              {challenge.badge.icon}
+                            </span>
                           ) : (
-                            <Award className="h-5 w-5 text-teal-600" strokeWidth={1.5} />
+                            <Award
+                              className="h-5 w-5 text-teal-600"
+                              strokeWidth={1.5}
+                            />
                           )}
-                          <span className="text-xs text-center text-gray-600 max-w-[60px] leading-tight">{challenge.badge.name}</span>
+                          <span className="max-w-[60px] text-center text-xs leading-tight text-gray-600">
+                            {challenge.badge.name}
+                          </span>
                         </div>
                       )}
                       {user && (
-                        <JoinChallengeButton challengeId={challenge.id} joined={joined} completed={participation?.completed ?? false} />
+                        <JoinChallengeButton
+                          challengeId={challenge.id}
+                          joined={joined}
+                          completed={participation?.completed ?? false}
+                        />
                       )}
                     </div>
                   </div>
@@ -137,32 +200,51 @@ export default async function ChallengesPage() {
             })}
           </div>
         ) : (
-          <p className="text-gray-400 text-sm py-8 text-center">No active challenges right now. Check back soon!</p>
+          <p className="py-8 text-center text-sm text-gray-400">
+            No active challenges right now. Check back soon!
+          </p>
         )}
       </section>
 
       {/* Past challenges */}
       {pastChallenges && pastChallenges.length > 0 && (
         <section>
-          <h2 className="text-xl font-semibold text-ink-900 mb-4">Past Challenges</h2>
+          <h2 className="mb-4 text-xl font-semibold text-ink-900">
+            Past Challenges
+          </h2>
           <div className="space-y-2">
             {pastChallenges.map((challenge: any) => (
-              <div key={challenge.id} className="bg-white border border-gray-100 rounded-xl px-5 py-3 flex items-center justify-between opacity-70">
+              <div
+                key={challenge.id}
+                className="flex items-center justify-between rounded-xl border border-gray-100 bg-white px-5 py-3 opacity-70"
+              >
                 <div>
-                  <p className="font-medium text-ink-900 text-sm">{challenge.title}</p>
+                  <p className="text-sm font-medium text-ink-900">
+                    {challenge.title}
+                  </p>
                   {challenge.end_date && (
                     <p className="text-xs text-gray-400">
-                      Ended {new Date(challenge.end_date).toLocaleDateString("en-IN", { year: "numeric", month: "short", day: "numeric" })}
+                      Ended{" "}
+                      {new Date(challenge.end_date).toLocaleDateString(
+                        "en-IN",
+                        { year: "numeric", month: "short", day: "numeric" }
+                      )}
                     </p>
                   )}
                 </div>
-                {challenge.badge && (
-                  challenge.badge.icon ? (
-                    <span className="text-xl" title={challenge.badge.name}>{challenge.badge.icon}</span>
+                {challenge.badge &&
+                  (challenge.badge.icon ? (
+                    <span className="text-xl" title={challenge.badge.name}>
+                      {challenge.badge.icon}
+                    </span>
                   ) : (
-                    <span title={challenge.badge.name}><Award className="h-5 w-5 text-teal-600" strokeWidth={1.5} /></span>
-                  )
-                )}
+                    <span title={challenge.badge.name}>
+                      <Award
+                        className="h-5 w-5 text-teal-600"
+                        strokeWidth={1.5}
+                      />
+                    </span>
+                  ))}
               </div>
             ))}
           </div>

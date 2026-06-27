@@ -34,7 +34,7 @@ export function JoinChallengeButton({
   }
 
   if (completed) {
-    return <span className="text-xs text-green-600 font-medium">Done!</span>;
+    return <span className="text-xs font-medium text-green-600">Done!</span>;
   }
 
   return (
@@ -42,9 +42,9 @@ export function JoinChallengeButton({
       onClick={handleJoin}
       disabled={isJoined || loading}
       className={cn(
-        "text-xs px-3 py-1.5 rounded-lg font-medium transition-colors",
+        "rounded-lg px-3 py-1.5 text-xs font-medium transition-colors",
         isJoined
-          ? "bg-green-100 text-green-700 cursor-default"
+          ? "cursor-default bg-green-100 text-green-700"
           : "bg-saffron-500 text-white hover:bg-saffron-600 disabled:opacity-50"
       )}
     >

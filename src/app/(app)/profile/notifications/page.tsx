@@ -5,7 +5,13 @@ import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import Link from "next/link";
 import {
-  Bell, ScrollText, PartyPopper, Trophy, PenLine, MessageCircle, Flame,
+  Bell,
+  ScrollText,
+  PartyPopper,
+  Trophy,
+  PenLine,
+  MessageCircle,
+  Flame,
   type LucideIcon,
 } from "lucide-react";
 
@@ -53,8 +59,13 @@ export default function NotificationsPage() {
   const supabase = createClient();
 
   async function fetchNotifications() {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) { setLoading(false); return; }
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) {
+      setLoading(false);
+      return;
+    }
 
     const { data } = await supabase
       .from("notifications")
@@ -68,8 +79,13 @@ export default function NotificationsPage() {
 
   async function markAllRead() {
     setMarkingAll(true);
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) { setMarkingAll(false); return; }
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) {
+      setMarkingAll(false);
+      return;
+    }
 
     await supabase
       .from("notifications")
@@ -104,8 +120,10 @@ export default function NotificationsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-ink-50 flex items-center justify-center">
-        <div className="text-teal-600 animate-pulse text-lg">Loading notifications…</div>
+      <div className="flex min-h-screen items-center justify-center bg-ink-50">
+        <div className="animate-pulse text-lg text-teal-600">
+          Loading notifications…
+        </div>
       </div>
     );
   }
@@ -113,24 +131,32 @@ export default function NotificationsPage() {
   return (
     <div className="min-h-screen bg-ink-50">
       {/* Header */}
-      <div className="bg-gradient-to-r from-ink-900 to-maroon-500 py-10 px-6">
-        <div className="max-w-2xl mx-auto flex items-center justify-between">
+      <div className="bg-gradient-to-r from-ink-900 to-maroon-500 px-6 py-10">
+        <div className="mx-auto flex max-w-2xl items-center justify-between">
           <div>
             <h1
               className="text-3xl font-bold text-white"
               style={{ fontFamily: "Georgia, serif" }}
             >
-              <span className="flex items-center gap-2.5"><Bell className="h-7 w-7 text-gold-300 shrink-0" strokeWidth={1.5} /> Notifications</span>
+              <span className="flex items-center gap-2.5">
+                <Bell
+                  className="h-7 w-7 shrink-0 text-gold-300"
+                  strokeWidth={1.5}
+                />{" "}
+                Notifications
+              </span>
             </h1>
             {unreadCount > 0 && (
-              <p className="text-saffron-200 mt-1 text-sm">{unreadCount} unread</p>
+              <p className="mt-1 text-sm text-saffron-200">
+                {unreadCount} unread
+              </p>
             )}
           </div>
           {unreadCount > 0 && (
             <button
               onClick={markAllRead}
               disabled={markingAll}
-              className="px-4 py-2 rounded-lg bg-saffron-500 text-white text-sm font-medium hover:bg-saffron-600 transition-colors disabled:opacity-50"
+              className="rounded-lg bg-saffron-500 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-saffron-600 disabled:opacity-50"
             >
               {markingAll ? "Marking…" : "Mark all read"}
             </button>
@@ -138,9 +164,9 @@ export default function NotificationsPage() {
         </div>
       </div>
 
-      <div className="max-w-2xl mx-auto px-4 py-8">
+      <div className="mx-auto max-w-2xl px-4 py-8">
         {notifications.length === 0 ? (
-          <div className="text-center py-24">
+          <div className="py-24 text-center">
             <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-teal-100 text-teal-600">
               <Flame className="h-8 w-8" strokeWidth={1.5} />
             </div>
@@ -150,10 +176,12 @@ export default function NotificationsPage() {
             >
               All caught up!
             </h2>
-            <p className="text-teal-600 mt-2">No notifications yet. Start contributing to receive updates.</p>
+            <p className="mt-2 text-teal-600">
+              No notifications yet. Start contributing to receive updates.
+            </p>
             <Link
               href="/explore"
-              className="inline-block mt-6 px-5 py-2 bg-saffron-500 text-white rounded-lg text-sm font-medium hover:bg-saffron-600 transition-colors"
+              className="mt-6 inline-block rounded-lg bg-saffron-500 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-saffron-600"
             >
               Explore Stories
             </Link>
@@ -165,7 +193,7 @@ export default function NotificationsPage() {
               if (!items?.length) return null;
               return (
                 <div key={group}>
-                  <h2 className="text-xs font-semibold text-teal-500 uppercase tracking-widest mb-3">
+                  <h2 className="mb-3 text-xs font-semibold uppercase tracking-widest text-teal-500">
                     {group}
                   </h2>
                   <div className="space-y-2">
@@ -173,10 +201,10 @@ export default function NotificationsPage() {
                       <div
                         key={notif.id}
                         onClick={() => !notif.is_read && markOneRead(notif.id)}
-                        className={`flex items-start gap-3 p-4 rounded-xl border cursor-pointer transition-colors ${
+                        className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors ${
                           notif.is_read
-                            ? "bg-white border-teal-100"
-                            : "bg-saffron-50 border-saffron-200"
+                            ? "border-teal-100 bg-white"
+                            : "border-saffron-200 bg-saffron-50"
                         }`}
                       >
                         {/* Icon */}
@@ -184,29 +212,38 @@ export default function NotificationsPage() {
                           const NotifIcon = typeIcons[notif.type] ?? Bell;
                           return (
                             <span
-                              className={`flex-shrink-0 flex h-9 w-9 items-center justify-center rounded-full ${
-                                notif.is_read ? "bg-teal-50 text-teal-600" : "bg-saffron-100 text-saffron-600"
+                              className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full ${
+                                notif.is_read
+                                  ? "bg-teal-50 text-teal-600"
+                                  : "bg-saffron-100 text-saffron-600"
                               }`}
                             >
-                              <NotifIcon className="h-4 w-4" strokeWidth={1.75} />
+                              <NotifIcon
+                                className="h-4 w-4"
+                                strokeWidth={1.75}
+                              />
                             </span>
                           );
                         })()}
 
                         {/* Content */}
-                        <div className="flex-1 min-w-0">
-                          <p className="font-medium text-ink-900 text-sm">{notif.title}</p>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-sm font-medium text-ink-900">
+                            {notif.title}
+                          </p>
                           {notif.body && (
-                            <p className="text-sm text-teal-700 mt-0.5 line-clamp-2">
+                            <p className="mt-0.5 line-clamp-2 text-sm text-teal-700">
                               {notif.body}
                             </p>
                           )}
-                          <p className="text-xs text-gray-400 mt-1">{timeAgo(notif.created_at)}</p>
+                          <p className="mt-1 text-xs text-gray-400">
+                            {timeAgo(notif.created_at)}
+                          </p>
                         </div>
 
                         {/* Unread dot */}
                         {!notif.is_read && (
-                          <div className="w-2.5 h-2.5 rounded-full bg-saffron-500 flex-shrink-0 mt-1.5" />
+                          <div className="mt-1.5 h-2.5 w-2.5 flex-shrink-0 rounded-full bg-saffron-500" />
                         )}
                       </div>
                     ))}

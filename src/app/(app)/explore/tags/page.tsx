@@ -12,9 +12,7 @@ interface TagCount {
 
 export default async function TagsPage() {
   const supabase = await createServerSupabase();
-  const { data: tagRows } = await supabase
-    .from("story_tags")
-    .select("tag");
+  const { data: tagRows } = await supabase.from("story_tags").select("tag");
 
   // Count tag frequency
   const countMap: Record<string, number> = {};
@@ -54,9 +52,12 @@ export default async function TagsPage() {
       <div className="atlas-hero relative overflow-hidden px-6 py-14">
         <div className="atlas-contours absolute inset-0" />
         <div className="relative z-10 mx-auto max-w-5xl">
-          <div className="eyebrow rule-gold text-gold-300">Themes &amp; traditions</div>
+          <div className="eyebrow rule-gold text-gold-300">
+            Themes &amp; traditions
+          </div>
           <h1 className="mt-3 flex items-center gap-3 font-serif text-4xl text-white lg:text-5xl">
-            <Tag className="h-8 w-8 text-gold-400" strokeWidth={1.5} /> Explore Tags
+            <Tag className="h-8 w-8 text-gold-400" strokeWidth={1.5} /> Explore
+            Tags
           </h1>
           <p className="mt-3 max-w-xl text-lg font-light text-white/65">
             Discover stories by topic, theme, and tradition
@@ -64,11 +65,14 @@ export default async function TagsPage() {
         </div>
       </div>
 
-      <div className="max-w-5xl mx-auto px-6 py-8">
+      <div className="mx-auto max-w-5xl px-6 py-8">
         {/* Search */}
         <form className="mb-8">
           <div className="relative max-w-md">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" strokeWidth={1.75} />
+            <Search
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400"
+              strokeWidth={1.75}
+            />
             <input
               type="search"
               name="q"
@@ -87,21 +91,24 @@ export default async function TagsPage() {
         {/* Tag Cloud */}
         <section className="mb-10">
           <div className="eyebrow rule-gold text-saffron-600">Tag Cloud</div>
-          <h2 className="mt-3 mb-4 font-serif text-2xl text-ink-900">
+          <h2 className="mb-4 mt-3 font-serif text-2xl text-ink-900">
             Browse by frequency
           </h2>
           {tags.length === 0 ? (
             <div className="py-12 text-center text-ink-500">
-              <Tag className="mx-auto mb-3 h-9 w-9 text-ink-300" strokeWidth={1.25} />
+              <Tag
+                className="mx-auto mb-3 h-9 w-9 text-ink-300"
+                strokeWidth={1.25}
+              />
               <p>No tags yet. Start contributing stories!</p>
             </div>
           ) : (
-            <div className="flex min-h-[200px] flex-wrap items-center justify-center gap-3 rounded-xl bg-card p-8 card-engraved">
+            <div className="card-engraved flex min-h-[200px] flex-wrap items-center justify-center gap-3 rounded-xl bg-card p-8">
               {tags.map(({ tag, count }) => (
                 <Link
                   key={tag}
                   href={`/explore?tag=${encodeURIComponent(tag)}`}
-                  className="inline-block hover:opacity-80 transition-opacity font-medium leading-tight"
+                  className="inline-block font-medium leading-tight transition-opacity hover:opacity-80"
                   style={{
                     fontSize: `${fontSize(count)}px`,
                     color: tagColor(count),
@@ -118,8 +125,10 @@ export default async function TagsPage() {
         {/* Popular Tags as pills */}
         {topTags.length > 0 && (
           <section>
-            <div className="eyebrow rule-gold text-saffron-600">Most popular</div>
-            <h2 className="mt-3 mb-4 font-serif text-2xl text-ink-900">
+            <div className="eyebrow rule-gold text-saffron-600">
+              Most popular
+            </div>
+            <h2 className="mb-4 mt-3 font-serif text-2xl text-ink-900">
               Frequently told themes
             </h2>
             <div className="flex flex-wrap gap-2">

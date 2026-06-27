@@ -4,11 +4,11 @@
 // Two months per ritu, following the traditional Hindu calendar.
 
 export type RituKey =
-  | "vasanta"  // Spring     · Chaitra–Vaishakha   · Mar–Apr
-  | "grishma"  // Summer     · Jyeshtha–Ashadha    · May–Jun
-  | "varsha"   // Monsoon    · Shravana–Bhadrapada · Jul–Aug
-  | "sharad"   // Autumn     · Ashwin–Kartika      · Sep–Oct
-  | "hemanta"  // Pre-winter · Margashirsha–Pausha · Nov–Dec
+  | "vasanta" // Spring     · Chaitra–Vaishakha   · Mar–Apr
+  | "grishma" // Summer     · Jyeshtha–Ashadha    · May–Jun
+  | "varsha" // Monsoon    · Shravana–Bhadrapada · Jul–Aug
+  | "sharad" // Autumn     · Ashwin–Kartika      · Sep–Oct
+  | "hemanta" // Pre-winter · Margashirsha–Pausha · Nov–Dec
   | "shishira"; // Winter    · Magha–Phalguna      · Jan–Feb
 
 /** The localStorage flag that records the user made an explicit theme choice. */

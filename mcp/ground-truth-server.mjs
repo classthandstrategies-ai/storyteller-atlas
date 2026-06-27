@@ -15,8 +15,14 @@
 // Config: ATLAS_BASE_URL (default http://localhost:3000)
 // Run:    node mcp/ground-truth-server.mjs
 
-const BASE = (process.env.ATLAS_BASE_URL || "http://localhost:3000").replace(/\/+$/, "");
-const SERVER_INFO = { name: "storyteller-atlas-ground-truth", version: "0.1.0" };
+const BASE = (process.env.ATLAS_BASE_URL || "http://localhost:3000").replace(
+  /\/+$/,
+  ""
+);
+const SERVER_INFO = {
+  name: "storyteller-atlas-ground-truth",
+  version: "0.1.0",
+};
 const DEFAULT_PROTOCOL = "2025-06-18";
 
 // Anything that is NOT a JSON-RPC message must go to stderr, never stdout.
@@ -34,7 +40,10 @@ const TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        story: { type: "string", description: "Story slug, e.g. 'gangtok-namgyal-chogyal-monasteries'" },
+        story: {
+          type: "string",
+          description: "Story slug, e.g. 'gangtok-namgyal-chogyal-monasteries'",
+        },
         town: { type: "string", description: "Town slug, e.g. 'gangtok'" },
       },
     },
@@ -50,10 +59,16 @@ const TOOLS = [
 
 // ── Tool execution (proxies the HTTP API) ────────────────────────
 async function callApi(path) {
-  const res = await fetch(`${BASE}${path}`, { headers: { accept: "application/json" } });
+  const res = await fetch(`${BASE}${path}`, {
+    headers: { accept: "application/json" },
+  });
   const text = await res.text();
   let body;
-  try { body = JSON.parse(text); } catch { body = { raw: text }; }
+  try {
+    body = JSON.parse(text);
+  } catch {
+    body = { raw: text };
+  }
   return { ok: res.ok, status: res.status, body };
 }
 
@@ -63,8 +78,16 @@ async function runTool(name, args = {}) {
     return r.body;
   }
   if (name === "lookup_ground_truth") {
-    if (args.story) return (await callApi(`/api/ground-truth?story=${encodeURIComponent(args.story)}`)).body;
-    if (args.town) return (await callApi(`/api/ground-truth?town=${encodeURIComponent(args.town)}`)).body;
+    if (args.story)
+      return (
+        await callApi(
+          `/api/ground-truth?story=${encodeURIComponent(args.story)}`
+        )
+      ).body;
+    if (args.town)
+      return (
+        await callApi(`/api/ground-truth?town=${encodeURIComponent(args.town)}`)
+      ).body;
     throw new Error("Provide either `story` or `town`.");
   }
   throw new Error(`Unknown tool: ${name}`);
@@ -74,8 +97,12 @@ async function runTool(name, args = {}) {
 function send(msg) {
   process.stdout.write(JSON.stringify(msg) + "\n");
 }
-function reply(id, result) { send({ jsonrpc: "2.0", id, result }); }
-function fail(id, code, message) { send({ jsonrpc: "2.0", id, error: { code, message } }); }
+function reply(id, result) {
+  send({ jsonrpc: "2.0", id, result });
+}
+function fail(id, code, message) {
+  send({ jsonrpc: "2.0", id, error: { code, message } });
+}
 
 async function handle(msg) {
   const { id, method, params } = msg;
@@ -110,7 +137,12 @@ async function handle(msg) {
       } catch (e) {
         // Tool-level error: report inside the result so the model can react.
         return reply(id, {
-          content: [{ type: "text", text: `Error: ${e && e.message ? e.message : String(e)}` }],
+          content: [
+            {
+              type: "text",
+              text: `Error: ${e && e.message ? e.message : String(e)}`,
+            },
+          ],
           isError: true,
         });
       }
@@ -133,8 +165,15 @@ process.stdin.on("data", (chunk) => {
     buf = buf.slice(nl + 1);
     if (!line) continue;
     let msg;
-    try { msg = JSON.parse(line); } catch { logErr("[mcp] bad JSON:", line); continue; }
-    Promise.resolve(handle(msg)).catch((e) => logErr("[mcp] handler error:", e && e.message));
+    try {
+      msg = JSON.parse(line);
+    } catch {
+      logErr("[mcp] bad JSON:", line);
+      continue;
+    }
+    Promise.resolve(handle(msg)).catch((e) =>
+      logErr("[mcp] handler error:", e && e.message)
+    );
   }
 });
 process.stdin.on("end", () => process.exit(0));

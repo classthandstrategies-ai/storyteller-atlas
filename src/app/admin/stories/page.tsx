@@ -1,6 +1,10 @@
 // @ts-nocheck
 import { createServerSupabase } from "@/lib/supabase/server";
-import { approveStory, rejectStory, featureStory } from "@/server/actions/stories";
+import {
+  approveStory,
+  rejectStory,
+  featureStory,
+} from "@/server/actions/stories";
 import { Inbox, Check, X, Star, Users, MapPin, Clock } from "lucide-react";
 
 async function getStoryQueue(supabase: any, status: string) {
@@ -47,19 +51,19 @@ export default async function AdminStoriesPage({
     <div className="space-y-6">
       <div>
         <p className="eyebrow">Content</p>
-        <h1 className="text-2xl font-serif text-teal-900 mt-1">Story Queue</h1>
-        <p className="text-sm text-teal-700/70 mt-1">
+        <h1 className="mt-1 font-serif text-2xl text-teal-900">Story Queue</h1>
+        <p className="mt-1 text-sm text-teal-700/70">
           Review and moderate community contributions
         </p>
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-1 bg-teal-50 p-1 rounded-lg w-fit">
+      <div className="flex w-fit gap-1 rounded-lg bg-teal-50 p-1">
         {tabs.map((tab) => (
           <a
             key={tab.value}
             href={`/admin/stories?status=${tab.value}`}
-            className={`px-4 py-1.5 rounded-md text-sm font-medium transition-colors ${
+            className={`rounded-md px-4 py-1.5 text-sm font-medium transition-colors ${
               activeStatus === tab.value
                 ? "bg-white text-teal-900 shadow-sm"
                 : "text-teal-700/60 hover:text-teal-800"
@@ -72,8 +76,11 @@ export default async function AdminStoriesPage({
 
       {/* Story List */}
       {stories.length === 0 ? (
-        <div className="text-center py-16 text-teal-700/50">
-          <Inbox className="h-10 w-10 mx-auto mb-3 text-teal-300" strokeWidth={1.5} />
+        <div className="py-16 text-center text-teal-700/50">
+          <Inbox
+            className="mx-auto mb-3 h-10 w-10 text-teal-300"
+            strokeWidth={1.5}
+          />
           <p>No {activeStatus} stories</p>
         </div>
       ) : (
@@ -81,30 +88,32 @@ export default async function AdminStoriesPage({
           {stories.map((story: any) => (
             <div
               key={story.id}
-              className="bg-white rounded-xl border border-teal-100 p-5 shadow-sm hover:border-teal-200 transition-colors"
+              className="rounded-xl border border-teal-100 bg-white p-5 shadow-sm transition-colors hover:border-teal-200"
             >
               <div className="flex items-start justify-between gap-4">
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 flex-wrap mb-1">
+                <div className="min-w-0 flex-1">
+                  <div className="mb-1 flex flex-wrap items-center gap-2">
                     <span
-                      className={`text-xs px-2 py-0.5 rounded-full font-medium ${
+                      className={`rounded-full px-2 py-0.5 text-xs font-medium ${
                         statusColors[story.status] ?? "bg-gray-100"
                       }`}
                     >
                       {story.status}
                     </span>
-                    <span className="text-xs text-teal-600 bg-teal-50 px-2 py-0.5 rounded-full">
+                    <span className="rounded-full bg-teal-50 px-2 py-0.5 text-xs text-teal-600">
                       {story.era ?? "Unknown Era"}
                     </span>
-                    <span className="text-xs text-purple-600 bg-purple-50 px-2 py-0.5 rounded-full">
+                    <span className="rounded-full bg-purple-50 px-2 py-0.5 text-xs text-purple-600">
                       {story.story_type ?? "story"}
                     </span>
                   </div>
-                  <h3 className="font-semibold text-teal-900 truncate">{story.title}</h3>
-                  <p className="text-sm text-teal-700/60 mt-1 line-clamp-2">
+                  <h3 className="truncate font-semibold text-teal-900">
+                    {story.title}
+                  </h3>
+                  <p className="mt-1 line-clamp-2 text-sm text-teal-700/60">
                     {story.excerpt ?? "No excerpt"}
                   </p>
-                  <div className="flex items-center gap-3 mt-2 text-xs text-teal-700/50">
+                  <div className="mt-2 flex items-center gap-3 text-xs text-teal-700/50">
                     <span className="inline-flex items-center gap-1">
                       <Users className="h-3.5 w-3.5" strokeWidth={1.75} />
                       {story.profiles?.display_name ?? "Unknown"}
@@ -123,11 +132,11 @@ export default async function AdminStoriesPage({
                 </div>
 
                 {/* Actions */}
-                <div className="flex flex-col gap-2 flex-shrink-0">
+                <div className="flex flex-shrink-0 flex-col gap-2">
                   <a
                     href={`/stories/${story.slug}`}
                     target="_blank"
-                    className="text-xs px-3 py-1.5 rounded-md bg-teal-50 text-teal-700 hover:bg-teal-100 transition-colors text-center"
+                    className="rounded-md bg-teal-50 px-3 py-1.5 text-center text-xs text-teal-700 transition-colors hover:bg-teal-100"
                   >
                     Preview
                   </a>
@@ -136,23 +145,25 @@ export default async function AdminStoriesPage({
                       <form action={approveStory.bind(null, story.id)}>
                         <button
                           type="submit"
-                          className="w-full inline-flex items-center justify-center gap-1.5 text-xs px-3 py-1.5 rounded-md bg-green-600 text-white hover:bg-green-700 transition-colors"
+                          className="inline-flex w-full items-center justify-center gap-1.5 rounded-md bg-green-600 px-3 py-1.5 text-xs text-white transition-colors hover:bg-green-700"
                         >
-                          <Check className="h-3.5 w-3.5" strokeWidth={2} /> Approve
+                          <Check className="h-3.5 w-3.5" strokeWidth={2} />{" "}
+                          Approve
                         </button>
                       </form>
                       <form action={featureStory.bind(null, story.id)}>
                         <button
                           type="submit"
-                          className="w-full inline-flex items-center justify-center gap-1.5 text-xs px-3 py-1.5 rounded-md bg-teal-500 text-white hover:bg-teal-600 transition-colors"
+                          className="inline-flex w-full items-center justify-center gap-1.5 rounded-md bg-teal-500 px-3 py-1.5 text-xs text-white transition-colors hover:bg-teal-600"
                         >
-                          <Star className="h-3.5 w-3.5" strokeWidth={2} /> Feature
+                          <Star className="h-3.5 w-3.5" strokeWidth={2} />{" "}
+                          Feature
                         </button>
                       </form>
                       <form action={rejectStory.bind(null, story.id)}>
                         <button
                           type="submit"
-                          className="w-full inline-flex items-center justify-center gap-1.5 text-xs px-3 py-1.5 rounded-md bg-red-50 text-red-600 hover:bg-red-100 transition-colors"
+                          className="inline-flex w-full items-center justify-center gap-1.5 rounded-md bg-red-50 px-3 py-1.5 text-xs text-red-600 transition-colors hover:bg-red-100"
                         >
                           <X className="h-3.5 w-3.5" strokeWidth={2} /> Reject
                         </button>
@@ -163,7 +174,7 @@ export default async function AdminStoriesPage({
                     <form action={featureStory.bind(null, story.id)}>
                       <button
                         type="submit"
-                        className="w-full inline-flex items-center justify-center gap-1.5 text-xs px-3 py-1.5 rounded-md bg-teal-500 text-white hover:bg-teal-600 transition-colors"
+                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-md bg-teal-500 px-3 py-1.5 text-xs text-white transition-colors hover:bg-teal-600"
                       >
                         <Star className="h-3.5 w-3.5" strokeWidth={2} /> Feature
                       </button>

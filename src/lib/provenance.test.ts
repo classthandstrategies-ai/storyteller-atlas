@@ -1,5 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { computeProvenance, TIER_COLOR, type ProvenanceInput } from "./provenance";
+import {
+  computeProvenance,
+  TIER_COLOR,
+  type ProvenanceInput,
+} from "./provenance";
 
 // A fully "bare" documented story; override one field at a time in each test.
 const documented = (over: Partial<ProvenanceInput> = {}): ProvenanceInput => ({
@@ -47,22 +51,34 @@ describe("computeProvenance — the epistemic firewall", () => {
 
   it("independent corroboration raises confidence and caps at three", () => {
     const base = computeProvenance(documented({ sourceCount: 3 }));
-    const corrob = computeProvenance(documented({ sourceCount: 3, corroborations: 3 }));
-    const more = computeProvenance(documented({ sourceCount: 3, corroborations: 10 }));
+    const corrob = computeProvenance(
+      documented({ sourceCount: 3, corroborations: 3 })
+    );
+    const more = computeProvenance(
+      documented({ sourceCount: 3, corroborations: 10 })
+    );
     expect(corrob.score - base.score).toBeCloseTo(0.15, 5);
     expect(more.score).toBe(corrob.score); // capped at 3
     expect(corrob.tier).toBe("high"); // 0.625 + 0.15 = 0.775
   });
 
   it("disputes lower the verification component", () => {
-    const allConfirm = computeProvenance(documented({ confirms: 4, disputes: 0 }));
+    const allConfirm = computeProvenance(
+      documented({ confirms: 4, disputes: 0 })
+    );
     const split = computeProvenance(documented({ confirms: 2, disputes: 2 }));
     expect(allConfirm.score).toBeGreaterThan(split.score);
   });
 
   it("a fully-evidenced documented story is well-corroborated (high, ~1.0)", () => {
     const p = computeProvenance(
-      documented({ sourceCount: 3, corroborations: 3, confirms: 10, disputes: 0, isFeatured: true }),
+      documented({
+        sourceCount: 3,
+        corroborations: 3,
+        confirms: 10,
+        disputes: 0,
+        isFeatured: true,
+      })
     );
     expect(p.score).toBeCloseTo(1.0, 5);
     expect(p.tier).toBe("high");
@@ -88,7 +104,12 @@ describe("computeProvenance — the epistemic firewall", () => {
   });
 
   it("score is always clamped to [0, 1]", () => {
-    for (const over of [{}, { sourceCount: 99 }, { corroborations: 99, confirms: 99, isFeatured: true }, { disputes: 99 }]) {
+    for (const over of [
+      {},
+      { sourceCount: 99 },
+      { corroborations: 99, confirms: 99, isFeatured: true },
+      { disputes: 99 },
+    ]) {
       const s = computeProvenance(documented(over)).score;
       expect(s).toBeGreaterThanOrEqual(0);
       expect(s).toBeLessThanOrEqual(1);
@@ -97,13 +118,21 @@ describe("computeProvenance — the epistemic firewall", () => {
 
   it("corroborations is optional and defaults to zero", () => {
     const a = computeProvenance(documented({ sourceCount: 2 }));
-    const b = computeProvenance(documented({ sourceCount: 2, corroborations: 0 }));
+    const b = computeProvenance(
+      documented({ sourceCount: 2, corroborations: 0 })
+    );
     expect(a.score).toBe(b.score);
   });
 
   it("tier thresholds: high >= 0.75 > medium >= 0.45 > low", () => {
-    expect(computeProvenance(documented({ sourceCount: 3, corroborations: 3, confirms: 9 })).tier).toBe("high");
-    expect(computeProvenance(documented({ sourceCount: 3 })).tier).toBe("medium");
+    expect(
+      computeProvenance(
+        documented({ sourceCount: 3, corroborations: 3, confirms: 9 })
+      ).tier
+    ).toBe("high");
+    expect(computeProvenance(documented({ sourceCount: 3 })).tier).toBe(
+      "medium"
+    );
     expect(computeProvenance(documented()).tier).toBe("low");
   });
 

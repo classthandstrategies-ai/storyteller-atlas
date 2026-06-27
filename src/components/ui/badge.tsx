@@ -9,18 +9,15 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default:
-          "border-transparent bg-ink-900 text-white hover:bg-ink-900/80",
+        default: "border-transparent bg-ink-900 text-white hover:bg-ink-900/80",
         secondary:
           "border-transparent bg-ink-900/10 text-ink-900 hover:bg-ink-900/20",
-        outline:
-          "border-ink-900/30 text-ink-900 bg-transparent",
+        outline: "border-ink-900/30 text-ink-900 bg-transparent",
         saffron:
           "border-transparent bg-saffron-400 text-white hover:bg-saffron-500",
         maroon:
           "border-transparent bg-maroon-500 text-white hover:bg-maroon-700",
-        gold:
-          "border-transparent bg-gold-500 text-ink-900 hover:bg-gold-500",
+        gold: "border-transparent bg-gold-500 text-ink-900 hover:bg-gold-500",
         documented:
           "border-transparent bg-emerald-600 text-white hover:bg-emerald-700",
         legend:
@@ -34,7 +31,8 @@ const badgeVariants = cva(
 );
 
 export interface BadgeProps
-  extends React.HTMLAttributes<HTMLDivElement>,
+  extends
+    React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof badgeVariants> {}
 
 function Badge({ className, variant, ...props }: BadgeProps) {

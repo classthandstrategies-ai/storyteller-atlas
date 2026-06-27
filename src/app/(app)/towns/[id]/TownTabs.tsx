@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { createClient } from "@/lib/supabase/client";
 import Link from "next/link";
-import { eraMeta, categoryMeta } from "@/lib/theme";
+import { eraMeta } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 import { User } from "lucide-react";
 
@@ -16,13 +16,13 @@ export default function TownTabs({ townId }: { townId: string }) {
   return (
     <div>
       {/* Tab bar */}
-      <div className="flex gap-1 border-b border-teal-200 mb-6 overflow-x-auto">
+      <div className="mb-6 flex gap-1 overflow-x-auto border-b border-teal-200">
         {TABS.map((tab) => (
           <button
             key={tab}
             onClick={() => setActive(tab)}
             className={cn(
-              "px-4 py-2 text-sm font-medium whitespace-nowrap border-b-2 transition-colors",
+              "whitespace-nowrap border-b-2 px-4 py-2 text-sm font-medium transition-colors",
               active === tab
                 ? "border-saffron-500 text-saffron-500"
                 : "border-transparent text-ink-900/60 hover:text-ink-900"
@@ -50,7 +50,9 @@ function StoriesTab({ townId }: { townId: string }) {
   useEffect(() => {
     supabase
       .from("stories")
-      .select("id, title, excerpt, cover_image_url, category, era, created_at, profiles(display_name)")
+      .select(
+        "id, title, excerpt, cover_image_url, category, era, created_at, profiles(display_name)"
+      )
       .eq("town_id", townId)
       .eq("published", true)
       .order("created_at", { ascending: false })
@@ -62,26 +64,32 @@ function StoriesTab({ townId }: { townId: string }) {
     return <EmptyState message="No stories for this town yet." />;
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
       {stories.map((s) => (
         <Link
           key={s.id}
           href={`/stories/${s.id}`}
-          className="border border-teal-100 rounded-lg overflow-hidden bg-white hover:shadow-md transition-shadow group"
+          className="group overflow-hidden rounded-lg border border-teal-100 bg-white transition-shadow hover:shadow-md"
         >
-          <div className="h-36 bg-teal-50 overflow-hidden">
+          <div className="h-36 overflow-hidden bg-teal-50">
             {s.cover_image_url && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={s.cover_image_url} alt={s.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+              <img
+                src={s.cover_image_url}
+                alt={s.title}
+                className="h-full w-full object-cover transition-transform group-hover:scale-105"
+              />
             )}
           </div>
           <div className="p-3">
-            <p className="text-xs text-saffron-500 mb-1">{s.category}</p>
-            <h3 className="font-serif font-semibold text-ink-900 text-sm line-clamp-2 group-hover:text-saffron-500 transition-colors">
+            <p className="mb-1 text-xs text-saffron-500">{s.category}</p>
+            <h3 className="line-clamp-2 font-serif text-sm font-semibold text-ink-900 transition-colors group-hover:text-saffron-500">
               {s.title}
             </h3>
             {s.excerpt && (
-              <p className="text-xs text-ink-900/60 mt-1 line-clamp-2">{s.excerpt}</p>
+              <p className="mt-1 line-clamp-2 text-xs text-ink-900/60">
+                {s.excerpt}
+              </p>
             )}
           </div>
         </Link>
@@ -121,23 +129,27 @@ function TimelineTab({ townId }: { townId: string }) {
         return (
           <div key={era}>
             <div
-              className="px-4 py-2 rounded-lg font-serif font-semibold text-white mb-4"
+              className="mb-4 rounded-lg px-4 py-2 font-serif font-semibold text-white"
               style={{ background: meta?.color ?? "#1A0F00" }}
             >
               {era}
             </div>
-            <div className="space-y-3 pl-4 border-l-2 border-teal-200">
+            <div className="space-y-3 border-l-2 border-teal-200 pl-4">
               {evs.map((ev) => (
                 <div key={ev.id} className="relative pl-4">
-                  <div className="absolute -left-[9px] top-2 w-3 h-3 rounded-full bg-saffron-500 border-2 border-white" />
-                  <p className="text-xs text-ink-900/50 mb-0.5">
+                  <div className="absolute -left-[9px] top-2 h-3 w-3 rounded-full border-2 border-white bg-saffron-500" />
+                  <p className="mb-0.5 text-xs text-ink-900/50">
                     {ev.event_date
                       ? new Date(ev.event_date).getFullYear()
                       : ev.year}
                   </p>
-                  <h4 className="font-semibold text-ink-900 text-sm">{ev.title}</h4>
+                  <h4 className="text-sm font-semibold text-ink-900">
+                    {ev.title}
+                  </h4>
                   {ev.description && (
-                    <p className="text-xs text-ink-900/70 mt-0.5 line-clamp-3">{ev.description}</p>
+                    <p className="mt-0.5 line-clamp-3 text-xs text-ink-900/70">
+                      {ev.description}
+                    </p>
                   )}
                 </div>
               ))}
@@ -157,7 +169,9 @@ function DiscussionsTab({ townId }: { townId: string }) {
   useEffect(() => {
     supabase
       .from("town_discussions")
-      .select("id, title, body, created_at, reply_count, profiles(display_name, avatar_url)")
+      .select(
+        "id, title, body, created_at, reply_count, profiles(display_name, avatar_url)"
+      )
       .eq("town_id", townId)
       .order("created_at", { ascending: false })
       .limit(20)
@@ -170,14 +184,19 @@ function DiscussionsTab({ townId }: { townId: string }) {
   return (
     <div className="space-y-3">
       {discussions.map((d) => (
-        <div key={d.id} className="border border-teal-100 rounded-lg p-4 bg-white">
-          <h3 className="font-semibold text-ink-900 hover:text-saffron-500 cursor-pointer">
+        <div
+          key={d.id}
+          className="rounded-lg border border-teal-100 bg-white p-4"
+        >
+          <h3 className="cursor-pointer font-semibold text-ink-900 hover:text-saffron-500">
             {d.title}
           </h3>
           {d.body && (
-            <p className="text-sm text-ink-900/60 mt-1 line-clamp-2">{d.body}</p>
+            <p className="mt-1 line-clamp-2 text-sm text-ink-900/60">
+              {d.body}
+            </p>
           )}
-          <div className="flex items-center gap-3 mt-2 text-xs text-ink-900/50">
+          <div className="mt-2 flex items-center gap-3 text-xs text-ink-900/50">
             <span>{d.profiles?.display_name ?? "Anonymous"}</span>
             <span>·</span>
             <span>{new Date(d.created_at).toLocaleDateString()}</span>
@@ -198,7 +217,9 @@ function ToursTab({ townId }: { townId: string }) {
   useEffect(() => {
     supabase
       .from("tours")
-      .select("id, title, cover_image_url, difficulty, distance_km, duration_minutes")
+      .select(
+        "id, title, cover_image_url, difficulty, distance_km, duration_minutes"
+      )
       .eq("town_id", townId)
       .eq("published", true)
       .then(({ data }) => setTours(data ?? []));
@@ -208,24 +229,28 @@ function ToursTab({ townId }: { townId: string }) {
     return <EmptyState message="No tours for this town yet." />;
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
       {tours.map((t) => (
         <Link
           key={t.id}
           href={`/tours/${t.id}`}
-          className="border border-teal-100 rounded-lg overflow-hidden bg-white hover:shadow-md transition-shadow group flex gap-3 p-3"
+          className="group flex gap-3 overflow-hidden rounded-lg border border-teal-100 bg-white p-3 transition-shadow hover:shadow-md"
         >
-          <div className="w-20 h-20 rounded-lg bg-teal-50 overflow-hidden flex-shrink-0">
+          <div className="h-20 w-20 flex-shrink-0 overflow-hidden rounded-lg bg-teal-50">
             {t.cover_image_url && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={t.cover_image_url} alt={t.title} className="w-full h-full object-cover" />
+              <img
+                src={t.cover_image_url}
+                alt={t.title}
+                className="h-full w-full object-cover"
+              />
             )}
           </div>
           <div>
-            <h3 className="font-semibold text-ink-900 text-sm group-hover:text-saffron-500 transition-colors">
+            <h3 className="text-sm font-semibold text-ink-900 transition-colors group-hover:text-saffron-500">
               {t.title}
             </h3>
-            <p className="text-xs text-ink-900/50 mt-1">
+            <p className="mt-1 text-xs text-ink-900/50">
               {t.difficulty} · {t.distance_km} km · {t.duration_minutes} min
             </p>
           </div>
@@ -252,15 +277,22 @@ function EldersTab({ townId }: { townId: string }) {
     return <EmptyState message="No elders registered for this town yet." />;
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
       {elders.map((e) => (
-        <div key={e.id} className="flex gap-3 p-4 border border-teal-100 rounded-lg bg-white">
-          <div className="w-14 h-14 rounded-full bg-teal-100 overflow-hidden flex-shrink-0">
+        <div
+          key={e.id}
+          className="flex gap-3 rounded-lg border border-teal-100 bg-white p-4"
+        >
+          <div className="h-14 w-14 flex-shrink-0 overflow-hidden rounded-full bg-teal-100">
             {e.photo_url ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={e.photo_url} alt={e.name} className="w-full h-full object-cover" />
+              <img
+                src={e.photo_url}
+                alt={e.name}
+                className="h-full w-full object-cover"
+              />
             ) : (
-              <div className="w-full h-full flex items-center justify-center text-teal-600">
+              <div className="flex h-full w-full items-center justify-center text-teal-600">
                 <User className="h-6 w-6" strokeWidth={1.5} />
               </div>
             )}
@@ -268,10 +300,12 @@ function EldersTab({ townId }: { townId: string }) {
           <div>
             <h3 className="font-semibold text-ink-900">{e.name}</h3>
             {e.expertise && (
-              <p className="text-xs text-saffron-500 mt-0.5">{e.expertise}</p>
+              <p className="mt-0.5 text-xs text-saffron-500">{e.expertise}</p>
             )}
             {e.bio && (
-              <p className="text-xs text-ink-900/60 mt-1 line-clamp-2">{e.bio}</p>
+              <p className="mt-1 line-clamp-2 text-xs text-ink-900/60">
+                {e.bio}
+              </p>
             )}
           </div>
         </div>
@@ -282,7 +316,7 @@ function EldersTab({ townId }: { townId: string }) {
 
 function EmptyState({ message }: { message: string }) {
   return (
-    <div className="text-center py-12 text-ink-900/40">
+    <div className="py-12 text-center text-ink-900/40">
       <p>{message}</p>
     </div>
   );

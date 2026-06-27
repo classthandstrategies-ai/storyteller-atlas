@@ -3,48 +3,48 @@
 @tailwind utilities;
 
 /* ── Google Fonts: DM Serif Display + DM Sans + DM Mono ─────── */
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300;1,9..40,400&family=DM+Mono:wght@400;500&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300;1,9..40,400&family=DM+Mono:wght@400;500&display=swap");
 
 @layer base {
   :root {
     /* ── Font stacks ─────────────────────────────────────── */
-    --font-sans:  "DM Sans",  system-ui, -apple-system, sans-serif;
+    --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
     --font-serif: "DM Serif Display", Georgia, serif;
-    --font-mono:  "DM Mono",  "JetBrains Mono", monospace;
+    --font-mono: "DM Mono", "JetBrains Mono", monospace;
 
     /* ── Colour tokens (HSL, no oklch) ──────────────────── */
     /* Warm parchment background */
-    --background:        38 30% 95%;   /* #F7F3EC */
-    --foreground:        30 95% 5%;    /* #0F0C08 */
+    --background: 38 30% 95%; /* #F7F3EC */
+    --foreground: 30 95% 5%; /* #0F0C08 */
 
     /* Card = clean white */
-    --card:              40 50% 99%;   /* #FDFAF5 */
-    --card-foreground:   30 95% 8%;
+    --card: 40 50% 99%; /* #FDFAF5 */
+    --card-foreground: 30 95% 8%;
 
     /* Primary = deep peacock teal */
-    --primary:           180 65% 18%; /* #0B4F4F */
+    --primary: 180 65% 18%; /* #0B4F4F */
     --primary-foreground: 0 0% 100%;
 
     /* Secondary = light teal wash */
-    --secondary:         180 38% 93%; /* #E8F4F4 */
+    --secondary: 180 38% 93%; /* #E8F4F4 */
     --secondary-foreground: 180 65% 18%;
 
     /* Muted */
-    --muted:             35 22% 89%;  /* #E5DECE */
-    --muted-foreground:  30 22% 40%;  /* #6B5B45 */
+    --muted: 35 22% 89%; /* #E5DECE */
+    --muted-foreground: 30 22% 40%; /* #6B5B45 */
 
     /* Accent = saffron orange */
-    --accent:            22 90% 48%;  /* #E8650A */
+    --accent: 22 90% 48%; /* #E8650A */
     --accent-foreground: 0 0% 100%;
 
     /* Destructive */
-    --destructive:       0 72% 51%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
     /* Borders / inputs */
-    --border:            35 20% 83%;  /* #D8CFBE */
-    --input:             35 20% 83%;
-    --ring:              180 65% 18%; /* teal ring */
+    --border: 35 20% 83%; /* #D8CFBE */
+    --input: 35 20% 83%;
+    --ring: 180 65% 18%; /* teal ring */
 
     --radius: 0.75rem;
 
@@ -54,7 +54,7 @@
        .theme-<ritu> class below re-tints the brand + CTA accent so the
        whole site shifts with the season. Vars not overridden by a ritu
        cascade down from here. */
-    --c-teal-50:  232 244 244;
+    --c-teal-50: 232 244 244;
     --c-teal-100: 200 230 230;
     --c-teal-200: 157 204 204;
     --c-teal-300: 109 176 176;
@@ -65,7 +65,7 @@
     --c-teal-800: 9 58 58;
     --c-teal-900: 6 38 38;
 
-    --c-saffron-50:  255 243 232;
+    --c-saffron-50: 255 243 232;
     --c-saffron-100: 255 224 194;
     --c-saffron-200: 255 199 148;
     --c-saffron-300: 255 173 102;
@@ -76,7 +76,7 @@
     --c-saffron-800: 147 54 0;
     --c-saffron-900: 110 40 0;
 
-    --c-gold-50:  255 248 224;
+    --c-gold-50: 255 248 224;
     --c-gold-100: 252 238 187;
     --c-gold-200: 248 220 134;
     --c-gold-300: 240 200 64;
@@ -90,7 +90,7 @@
     /* Ink ramp — text + surfaces. Var-driven so a dark "statement" theme
        (e.g. Midnight Indigo) can invert it; :root holds the warm-parchment
        defaults so every light theme is pixel-identical to before. */
-    --c-ink-50:  253 250 245;
+    --c-ink-50: 253 250 245;
     --c-ink-100: 247 243 236;
     --c-ink-200: 237 231 218;
     --c-ink-300: 216 207 190;
@@ -103,23 +103,23 @@
   }
 
   .dark {
-    --background:        180 25% 8%;
-    --foreground:        38 30% 92%;
-    --card:              180 20% 10%;
-    --card-foreground:   38 30% 90%;
-    --primary:           180 55% 40%;
+    --background: 180 25% 8%;
+    --foreground: 38 30% 92%;
+    --card: 180 20% 10%;
+    --card-foreground: 38 30% 90%;
+    --primary: 180 55% 40%;
     --primary-foreground: 0 0% 100%;
-    --secondary:         180 15% 15%;
+    --secondary: 180 15% 15%;
     --secondary-foreground: 38 30% 85%;
-    --muted:             180 15% 14%;
-    --muted-foreground:  35 15% 55%;
-    --accent:            22 85% 50%;
+    --muted: 180 15% 14%;
+    --muted-foreground: 35 15% 55%;
+    --accent: 22 85% 50%;
     --accent-foreground: 0 0% 100%;
-    --destructive:       0 62% 45%;
+    --destructive: 0 62% 45%;
     --destructive-foreground: 0 0% 100%;
-    --border:            180 12% 20%;
-    --input:             180 12% 20%;
-    --ring:              180 55% 40%;
+    --border: 180 12% 20%;
+    --input: 180 12% 20%;
+    --ring: 180 55% 40%;
   }
 }
 
@@ -134,62 +134,134 @@
 
 /* 🌸 VASANTA · Spring — fresh leaf green + blossom coral */
 .theme-vasanta {
-  --c-teal-50: 233 247 238; --c-teal-100: 201 236 214; --c-teal-200: 155 217 179;
-  --c-teal-300: 102 194 140; --c-teal-400: 61 168 106; --c-teal-500: 31 139 76;
-  --c-teal-600: 22 122 64; --c-teal-700: 16 95 50; --c-teal-800: 11 70 36; --c-teal-900: 7 46 24;
-  --c-saffron-400: 255 126 157; --c-saffron-500: 241 87 124; --c-saffron-600: 214 62 100;
-  --primary: 146 71% 22%; --secondary: 145 45% 92%; --secondary-foreground: 146 71% 22%;
-  --accent: 345 84% 64%; --ring: 146 71% 22%;
+  --c-teal-50: 233 247 238;
+  --c-teal-100: 201 236 214;
+  --c-teal-200: 155 217 179;
+  --c-teal-300: 102 194 140;
+  --c-teal-400: 61 168 106;
+  --c-teal-500: 31 139 76;
+  --c-teal-600: 22 122 64;
+  --c-teal-700: 16 95 50;
+  --c-teal-800: 11 70 36;
+  --c-teal-900: 7 46 24;
+  --c-saffron-400: 255 126 157;
+  --c-saffron-500: 241 87 124;
+  --c-saffron-600: 214 62 100;
+  --primary: 146 71% 22%;
+  --secondary: 145 45% 92%;
+  --secondary-foreground: 146 71% 22%;
+  --accent: 345 84% 64%;
+  --ring: 146 71% 22%;
 }
 
 /* ☀️ GRISHMA · Summer — burnt ochre + vermilion */
 .theme-grishma {
-  --c-teal-50: 251 240 228; --c-teal-100: 246 220 192; --c-teal-200: 239 193 150;
-  --c-teal-300: 229 162 104; --c-teal-400: 217 130 63; --c-teal-500: 197 106 36;
-  --c-teal-600: 174 90 27; --c-teal-700: 140 70 21; --c-teal-800: 107 53 16; --c-teal-900: 73 36 11;
-  --c-saffron-400: 255 106 61; --c-saffron-500: 237 74 30; --c-saffron-600: 206 58 18;
-  --primary: 26 74% 32%; --secondary: 28 60% 92%; --secondary-foreground: 26 74% 32%;
-  --accent: 13 85% 52%; --ring: 26 74% 32%;
+  --c-teal-50: 251 240 228;
+  --c-teal-100: 246 220 192;
+  --c-teal-200: 239 193 150;
+  --c-teal-300: 229 162 104;
+  --c-teal-400: 217 130 63;
+  --c-teal-500: 197 106 36;
+  --c-teal-600: 174 90 27;
+  --c-teal-700: 140 70 21;
+  --c-teal-800: 107 53 16;
+  --c-teal-900: 73 36 11;
+  --c-saffron-400: 255 106 61;
+  --c-saffron-500: 237 74 30;
+  --c-saffron-600: 206 58 18;
+  --primary: 26 74% 32%;
+  --secondary: 28 60% 92%;
+  --secondary-foreground: 26 74% 32%;
+  --accent: 13 85% 52%;
+  --ring: 26 74% 32%;
 }
 
 /* 🌧️ VARSHA · Monsoon — storm indigo + monsoon cyan */
 .theme-varsha {
-  --c-teal-50: 232 238 246; --c-teal-100: 198 213 236; --c-teal-200: 152 178 218;
-  --c-teal-300: 101 137 196; --c-teal-400: 62 99 168; --c-teal-500: 40 75 140;
-  --c-teal-600: 31 60 117; --c-teal-700: 24 46 90; --c-teal-800: 17 33 65; --c-teal-900: 10 21 40;
-  --c-saffron-400: 43 182 196; --c-saffron-500: 16 154 168; --c-saffron-600: 11 127 140;
-  --primary: 222 58% 22%; --secondary: 220 45% 93%; --secondary-foreground: 222 58% 22%;
-  --accent: 185 83% 36%; --ring: 222 58% 22%;
+  --c-teal-50: 232 238 246;
+  --c-teal-100: 198 213 236;
+  --c-teal-200: 152 178 218;
+  --c-teal-300: 101 137 196;
+  --c-teal-400: 62 99 168;
+  --c-teal-500: 40 75 140;
+  --c-teal-600: 31 60 117;
+  --c-teal-700: 24 46 90;
+  --c-teal-800: 17 33 65;
+  --c-teal-900: 10 21 40;
+  --c-saffron-400: 43 182 196;
+  --c-saffron-500: 16 154 168;
+  --c-saffron-600: 11 127 140;
+  --primary: 222 58% 22%;
+  --secondary: 220 45% 93%;
+  --secondary-foreground: 222 58% 22%;
+  --accent: 185 83% 36%;
+  --ring: 222 58% 22%;
 }
 
 /* 🍂 SHARAD · Autumn — deep marigold gold + marigold orange */
 .theme-sharad {
-  --c-teal-50: 251 243 220; --c-teal-100: 246 227 174; --c-teal-200: 239 207 115;
-  --c-teal-300: 230 183 62; --c-teal-400: 210 157 30; --c-teal-500: 181 132 15;
-  --c-teal-600: 154 111 11; --c-teal-700: 120 87 8; --c-teal-800: 87 64 6; --c-teal-900: 58 42 4;
-  --c-saffron-400: 255 165 31; --c-saffron-500: 242 135 10; --c-saffron-600: 210 111 5;
-  --primary: 43 88% 25%; --secondary: 43 70% 90%; --secondary-foreground: 43 88% 25%;
-  --accent: 32 92% 49%; --ring: 43 88% 25%;
+  --c-teal-50: 251 243 220;
+  --c-teal-100: 246 227 174;
+  --c-teal-200: 239 207 115;
+  --c-teal-300: 230 183 62;
+  --c-teal-400: 210 157 30;
+  --c-teal-500: 181 132 15;
+  --c-teal-600: 154 111 11;
+  --c-teal-700: 120 87 8;
+  --c-teal-800: 87 64 6;
+  --c-teal-900: 58 42 4;
+  --c-saffron-400: 255 165 31;
+  --c-saffron-500: 242 135 10;
+  --c-saffron-600: 210 111 5;
+  --primary: 43 88% 25%;
+  --secondary: 43 70% 90%;
+  --secondary-foreground: 43 88% 25%;
+  --accent: 32 92% 49%;
+  --ring: 43 88% 25%;
 }
 
 /* 🌫️ HEMANTA · Pre-winter — rosewood + dusk rose */
 .theme-hemanta {
-  --c-teal-50: 247 236 234; --c-teal-100: 236 207 201; --c-teal-200: 220 171 161;
-  --c-teal-300: 201 131 116; --c-teal-400: 178 94 77; --c-teal-500: 152 70 53;
-  --c-teal-600: 130 56 42; --c-teal-700: 103 43 32; --c-teal-800: 76 31 23; --c-teal-900: 49 20 15;
-  --c-saffron-400: 224 117 138; --c-saffron-500: 201 83 108; --c-saffron-600: 169 62 85;
-  --primary: 8 53% 26%; --secondary: 8 35% 92%; --secondary-foreground: 8 53% 26%;
-  --accent: 347 52% 56%; --ring: 8 53% 26%;
+  --c-teal-50: 247 236 234;
+  --c-teal-100: 236 207 201;
+  --c-teal-200: 220 171 161;
+  --c-teal-300: 201 131 116;
+  --c-teal-400: 178 94 77;
+  --c-teal-500: 152 70 53;
+  --c-teal-600: 130 56 42;
+  --c-teal-700: 103 43 32;
+  --c-teal-800: 76 31 23;
+  --c-teal-900: 49 20 15;
+  --c-saffron-400: 224 117 138;
+  --c-saffron-500: 201 83 108;
+  --c-saffron-600: 169 62 85;
+  --primary: 8 53% 26%;
+  --secondary: 8 35% 92%;
+  --secondary-foreground: 8 53% 26%;
+  --accent: 347 52% 56%;
+  --ring: 8 53% 26%;
 }
 
 /* ❄️ SHISHIRA · Winter — slate-steel + frost cyan */
 .theme-shishira {
-  --c-teal-50: 237 241 243; --c-teal-100: 210 220 225; --c-teal-200: 173 191 200;
-  --c-teal-300: 128 155 168; --c-teal-400: 88 120 133; --c-teal-500: 62 94 107;
-  --c-teal-600: 50 78 89; --c-teal-700: 39 61 70; --c-teal-800: 27 44 51; --c-teal-900: 17 28 33;
-  --c-saffron-400: 79 176 201; --c-saffron-500: 46 146 174; --c-saffron-600: 30 119 147;
-  --primary: 199 28% 21%; --secondary: 199 25% 91%; --secondary-foreground: 199 28% 21%;
-  --accent: 192 58% 43%; --ring: 199 28% 21%;
+  --c-teal-50: 237 241 243;
+  --c-teal-100: 210 220 225;
+  --c-teal-200: 173 191 200;
+  --c-teal-300: 128 155 168;
+  --c-teal-400: 88 120 133;
+  --c-teal-500: 62 94 107;
+  --c-teal-600: 50 78 89;
+  --c-teal-700: 39 61 70;
+  --c-teal-800: 27 44 51;
+  --c-teal-900: 17 28 33;
+  --c-saffron-400: 79 176 201;
+  --c-saffron-500: 46 146 174;
+  --c-saffron-600: 30 119 147;
+  --primary: 199 28% 21%;
+  --secondary: 199 25% 91%;
+  --secondary-foreground: 199 28% 21%;
+  --accent: 192 58% 43%;
+  --ring: 199 28% 21%;
 }
 
 /* ════════════════════════════════════════════════════════════════
@@ -201,64 +273,130 @@
 
 /* 👑 ROYAL · Maroon & Gold — regal crimson brand + burnished gold CTA (light) */
 .theme-royal {
-  --c-teal-50: 251 234 236; --c-teal-100: 246 206 211; --c-teal-200: 237 160 171;
-  --c-teal-300: 223 107 124; --c-teal-400: 200 69 90; --c-teal-500: 168 43 67;
-  --c-teal-600: 142 30 54; --c-teal-700: 110 18 40; --c-teal-800: 79 11 28; --c-teal-900: 50 6 17;
-  --c-saffron-400: 232 181 58; --c-saffron-500: 200 146 10; --c-saffron-600: 166 121 10;
-  --c-gold-400: 226 170 24; --c-gold-500: 200 146 10; --c-gold-600: 168 120 0;
-  --primary: 345 72% 25%; --secondary: 345 50% 93%; --secondary-foreground: 345 72% 25%;
-  --accent: 43 90% 41%; --ring: 345 72% 25%;
+  --c-teal-50: 251 234 236;
+  --c-teal-100: 246 206 211;
+  --c-teal-200: 237 160 171;
+  --c-teal-300: 223 107 124;
+  --c-teal-400: 200 69 90;
+  --c-teal-500: 168 43 67;
+  --c-teal-600: 142 30 54;
+  --c-teal-700: 110 18 40;
+  --c-teal-800: 79 11 28;
+  --c-teal-900: 50 6 17;
+  --c-saffron-400: 232 181 58;
+  --c-saffron-500: 200 146 10;
+  --c-saffron-600: 166 121 10;
+  --c-gold-400: 226 170 24;
+  --c-gold-500: 200 146 10;
+  --c-gold-600: 168 120 0;
+  --primary: 345 72% 25%;
+  --secondary: 345 50% 93%;
+  --secondary-foreground: 345 72% 25%;
+  --accent: 43 90% 41%;
+  --ring: 345 72% 25%;
 }
 
 /* 📜 SEPIA · Manuscript — aged-parchment sepia + burnt sienna (light) */
 .theme-sepia {
-  --c-teal-50: 243 235 221; --c-teal-100: 231 216 191; --c-teal-200: 214 190 151;
-  --c-teal-300: 194 160 110; --c-teal-400: 169 130 75; --c-teal-500: 140 103 54;
-  --c-teal-600: 116 83 42; --c-teal-700: 90 64 32; --c-teal-800: 63 44 21; --c-teal-900: 40 27 12;
-  --c-saffron-400: 201 123 60; --c-saffron-500: 181 99 42; --c-saffron-600: 152 79 30;
-  --background: 38 44% 90%; --secondary: 36 45% 88%; --secondary-foreground: 33 48% 24%;
-  --primary: 33 48% 24%; --accent: 22 63% 44%; --ring: 33 48% 24%;
+  --c-teal-50: 243 235 221;
+  --c-teal-100: 231 216 191;
+  --c-teal-200: 214 190 151;
+  --c-teal-300: 194 160 110;
+  --c-teal-400: 169 130 75;
+  --c-teal-500: 140 103 54;
+  --c-teal-600: 116 83 42;
+  --c-teal-700: 90 64 32;
+  --c-teal-800: 63 44 21;
+  --c-teal-900: 40 27 12;
+  --c-saffron-400: 201 123 60;
+  --c-saffron-500: 181 99 42;
+  --c-saffron-600: 152 79 30;
+  --background: 38 44% 90%;
+  --secondary: 36 45% 88%;
+  --secondary-foreground: 33 48% 24%;
+  --primary: 33 48% 24%;
+  --accent: 22 63% 44%;
+  --ring: 33 48% 24%;
 }
 
 /* 🌙 MIDNIGHT · Indigo — luminous indigo on near-black, silver-lilac text (DARK) */
 .theme-midnight {
-  --c-teal-50: 35 32 70; --c-teal-100: 44 41 86; --c-teal-200: 56 52 112;
-  --c-teal-300: 73 67 145; --c-teal-400: 92 85 181; --c-teal-500: 110 102 210;
-  --c-teal-600: 122 114 230; --c-teal-700: 139 132 236; --c-teal-800: 163 157 242; --c-teal-900: 194 190 248;
-  --c-saffron-400: 255 138 76; --c-saffron-500: 242 115 31; --c-saffron-600: 216 95 18;
+  --c-teal-50: 35 32 70;
+  --c-teal-100: 44 41 86;
+  --c-teal-200: 56 52 112;
+  --c-teal-300: 73 67 145;
+  --c-teal-400: 92 85 181;
+  --c-teal-500: 110 102 210;
+  --c-teal-600: 122 114 230;
+  --c-teal-700: 139 132 236;
+  --c-teal-800: 163 157 242;
+  --c-teal-900: 194 190 248;
+  --c-saffron-400: 255 138 76;
+  --c-saffron-500: 242 115 31;
+  --c-saffron-600: 216 95 18;
   /* inverted ink ramp — surfaces go dark, text goes light */
-  --c-ink-50: 26 23 48; --c-ink-100: 33 30 58; --c-ink-200: 46 42 78;
-  --c-ink-300: 64 59 102; --c-ink-400: 110 104 150; --c-ink-500: 150 144 190;
-  --c-ink-600: 180 175 215; --c-ink-700: 205 201 232; --c-ink-800: 226 223 244; --c-ink-900: 242 241 250;
+  --c-ink-50: 26 23 48;
+  --c-ink-100: 33 30 58;
+  --c-ink-200: 46 42 78;
+  --c-ink-300: 64 59 102;
+  --c-ink-400: 110 104 150;
+  --c-ink-500: 150 144 190;
+  --c-ink-600: 180 175 215;
+  --c-ink-700: 205 201 232;
+  --c-ink-800: 226 223 244;
+  --c-ink-900: 242 241 250;
   /* surface tokens */
-  --background: 247 30% 11%; --foreground: 251 40% 93%;
-  --card: 248 33% 15%; --card-foreground: 251 40% 93%;
-  --primary: 245 60% 60%; --primary-foreground: 0 0% 100%;
-  --secondary: 247 25% 20%; --secondary-foreground: 251 40% 90%;
-  --muted: 247 20% 22%; --muted-foreground: 250 20% 65%;
-  --accent: 22 89% 53%; --accent-foreground: 0 0% 100%;
-  --border: 247 22% 24%; --input: 247 22% 24%; --ring: 245 60% 60%;
+  --background: 247 30% 11%;
+  --foreground: 251 40% 93%;
+  --card: 248 33% 15%;
+  --card-foreground: 251 40% 93%;
+  --primary: 245 60% 60%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 247 25% 20%;
+  --secondary-foreground: 251 40% 90%;
+  --muted: 247 20% 22%;
+  --muted-foreground: 250 20% 65%;
+  --accent: 22 89% 53%;
+  --accent-foreground: 0 0% 100%;
+  --border: 247 22% 24%;
+  --input: 247 22% 24%;
+  --ring: 245 60% 60%;
 }
 
 @layer base {
-  * { @apply border-border; }
+  * {
+    @apply border-border;
+  }
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-sans);
-    font-feature-settings: "kern" 1, "liga" 1;
+    font-feature-settings:
+      "kern" 1,
+      "liga" 1;
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-serif);
     letter-spacing: -0.015em;
     line-height: 1.05;
     text-wrap: balance;
   }
-  p { text-wrap: pretty; }
-  code, kbd, pre, .font-mono {
+  p {
+    text-wrap: pretty;
+  }
+  code,
+  kbd,
+  pre,
+  .font-mono {
     font-family: var(--font-mono);
   }
-  ::selection { background: rgb(var(--c-teal-700)); color: #FDFAF5; }
+  ::selection {
+    background: rgb(var(--c-teal-700));
+    color: #fdfaf5;
+  }
   :focus-visible {
     outline: 2px solid rgb(var(--c-teal-700));
     outline-offset: 2px;
@@ -296,36 +434,51 @@
    brand ramp, re-tinting with the active season. */
 .parchment {
   background-color: rgb(var(--c-ink-50));
-  background-image:
-    repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 28px,
-      rgb(var(--c-teal-700) / 0.03) 28px,
-      rgb(var(--c-teal-700) / 0.03) 29px
-    );
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 28px,
+    rgb(var(--c-teal-700) / 0.03) 28px,
+    rgb(var(--c-teal-700) / 0.03) 29px
+  );
 }
 
 /* Legend / oral-history purple wash */
 .legend-bg {
-  background: linear-gradient(135deg, #F3EEFF 0%, #EDE9FE 50%, #E8E0F5 100%);
+  background: linear-gradient(135deg, #f3eeff 0%, #ede9fe 50%, #e8e0f5 100%);
 }
 
 /* Atlas hero — layered depth instead of a flat gradient.
    Var-driven so the gradient re-tints with the active Ritu season. */
 .atlas-hero {
   background:
-    radial-gradient(120% 120% at 85% -10%, rgb(var(--c-gold-500) / 0.18) 0%, transparent 45%),
-    radial-gradient(90% 90% at 0% 110%, rgb(var(--c-teal-600) / 0.55) 0%, transparent 50%),
-    linear-gradient(160deg, rgb(var(--c-teal-800)) 0%, rgb(var(--c-teal-700)) 55%, rgb(var(--c-teal-600)) 100%);
+    radial-gradient(
+      120% 120% at 85% -10%,
+      rgb(var(--c-gold-500) / 0.18) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      90% 90% at 0% 110%,
+      rgb(var(--c-teal-600) / 0.55) 0%,
+      transparent 50%
+    ),
+    linear-gradient(
+      160deg,
+      rgb(var(--c-teal-800)) 0%,
+      rgb(var(--c-teal-700)) 55%,
+      rgb(var(--c-teal-600)) 100%
+    );
 }
 
 /* Faint engraved contour lines — a topographic nod, far subtler than emoji */
 .atlas-contours {
-  background-image:
-    repeating-radial-gradient(circle at 80% 15%,
-      rgba(255,255,255,0.04) 0, rgba(255,255,255,0.04) 1px,
-      transparent 1px, transparent 38px);
+  background-image: repeating-radial-gradient(
+    circle at 80% 15%,
+    rgba(255, 255, 255, 0.04) 0,
+    rgba(255, 255, 255, 0.04) 1px,
+    transparent 1px,
+    transparent 38px
+  );
 }
 
 /* Inset hairline for cards that should read as crafted, not boxy.
@@ -339,34 +492,77 @@
 
 /* ── Animations ───────────────────────────────────────────────── */
 @keyframes fade-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 @keyframes flicker {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0.82; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.82;
+  }
 }
 @keyframes rangoli-spin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 @keyframes slide-up {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Chronoscape — map pins "light up" as the timeline sweeps each era */
 @keyframes chrono-pop {
-  0%   { transform: scale(0.2); opacity: 0; }
-  60%  { transform: scale(1.12); opacity: 1; }
-  100% { transform: scale(1);    opacity: 1; }
+  0% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
-.animate-fade-in   { animation: fade-in 0.4s ease-out; }
-.animate-slide-up  { animation: slide-up 0.5s ease-out; }
-.animate-flicker   { animation: flicker 3s ease-in-out infinite; }
-.rangoli-spin      { animation: rangoli-spin 1.4s linear infinite; }
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out;
+}
+.animate-slide-up {
+  animation: slide-up 0.5s ease-out;
+}
+.animate-flicker {
+  animation: flicker 3s ease-in-out infinite;
+}
+.rangoli-spin {
+  animation: rangoli-spin 1.4s linear infinite;
+}
 
 /* ── Scrollbar hide ───────────────────────────────────────────── */
-.scrollbar-hide::-webkit-scrollbar { display: none; }
-.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

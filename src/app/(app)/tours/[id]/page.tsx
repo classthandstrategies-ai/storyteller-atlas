@@ -3,7 +3,14 @@ import { createServerSupabase } from "@/lib/supabase/server";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import TourRouteMap from "./TourRouteMap";
-import { MapPin, Footprints, Clock, Star, User, ArrowRight } from "lucide-react";
+import {
+  MapPin,
+  Footprints,
+  Clock,
+  Star,
+  User,
+  ArrowRight,
+} from "lucide-react";
 
 export async function generateMetadata({ params }: { params: { id: string } }) {
   const supabase = await createServerSupabase();
@@ -28,7 +35,7 @@ function StarRating({ rating }: { rating: number }) {
       {[1, 2, 3, 4, 5].map((i) => (
         <Star
           key={i}
-          className={`h-4 w-4 ${i <= Math.round(rating) ? "text-gold-500 fill-gold-500" : "text-ink-200"}`}
+          className={`h-4 w-4 ${i <= Math.round(rating) ? "fill-gold-500 text-gold-500" : "text-ink-200"}`}
           strokeWidth={1.5}
         />
       ))}
@@ -36,16 +43,22 @@ function StarRating({ rating }: { rating: number }) {
   );
 }
 
-export default async function TourDetailPage({ params }: { params: { id: string } }) {
+export default async function TourDetailPage({
+  params,
+}: {
+  params: { id: string };
+}) {
   const supabase = await createServerSupabase();
 
   const { data: tour } = await supabase
     .from("tours")
-    .select(`
+    .select(
+      `
       *,
       towns(name, state),
       profiles(display_name, avatar_url)
-    `)
+    `
+    )
     .eq("id", params.id)
     .single();
 
@@ -59,7 +72,9 @@ export default async function TourDetailPage({ params }: { params: { id: string 
 
   const { data: reviews } = await supabase
     .from("tour_reviews")
-    .select("id, rating, review_text, created_at, profiles(display_name, avatar_url)")
+    .select(
+      "id, rating, review_text, created_at, profiles(display_name, avatar_url)"
+    )
     .eq("tour_id", params.id)
     .order("created_at", { ascending: false })
     .limit(10);
@@ -89,49 +104,68 @@ export default async function TourDetailPage({ params }: { params: { id: string 
   return (
     <div className="min-h-screen bg-ink-100">
       {/* Hero */}
-      <div className="relative h-72 md:h-96 overflow-hidden">
+      <div className="relative h-72 overflow-hidden md:h-96">
         {tour.cover_image_url ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={tour.cover_image_url}
             alt={tour.title}
-            className="w-full h-full object-cover"
+            className="h-full w-full object-cover"
           />
         ) : (
-          <div className="w-full h-full bg-gradient-to-br from-ink-900 via-maroon-600 to-saffron-500" />
+          <div className="h-full w-full bg-gradient-to-br from-ink-900 via-maroon-600 to-saffron-500" />
         )}
         <div className="absolute inset-0 bg-black/50" />
-        <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10 max-w-5xl mx-auto">
-          <div className="flex items-center gap-2 mb-3">
-            <span className={`text-xs px-2 py-1 rounded-full font-medium ${diff.color}`}>
+        <div className="absolute bottom-0 left-0 right-0 mx-auto max-w-5xl p-6 md:p-10">
+          <div className="mb-3 flex items-center gap-2">
+            <span
+              className={`rounded-full px-2 py-1 text-xs font-medium ${diff.color}`}
+            >
               {diff.label}
             </span>
-            <span className="text-white/60 text-sm">{tour.towns?.name}, {tour.towns?.state}</span>
+            <span className="text-sm text-white/60">
+              {tour.towns?.name}, {tour.towns?.state}
+            </span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-serif font-bold text-white drop-shadow-lg">
+          <h1 className="font-serif text-3xl font-bold text-white drop-shadow-lg md:text-4xl">
             {tour.title}
           </h1>
           {tour.description && (
-            <p className="text-white/80 mt-2 text-sm md:text-base max-w-2xl line-clamp-2">
+            <p className="mt-2 line-clamp-2 max-w-2xl text-sm text-white/80 md:text-base">
               {tour.description}
             </p>
           )}
-          <div className="flex flex-wrap gap-4 mt-4 text-sm text-white/70">
-            <span className="flex items-center gap-1.5"><MapPin className="h-4 w-4" /> {stopsList.length} stops</span>
-            {tour.distance_km && <span className="flex items-center gap-1.5"><Footprints className="h-4 w-4" /> {tour.distance_km} km</span>}
-            {tour.duration_minutes && <span className="flex items-center gap-1.5"><Clock className="h-4 w-4" /> {tour.duration_minutes} min</span>}
-            {avgRating && <span className="flex items-center gap-1.5"><Star className="h-4 w-4 fill-gold-500 text-gold-500" /> {avgRating.toFixed(1)} ({allReviews.length} reviews)</span>}
+          <div className="mt-4 flex flex-wrap gap-4 text-sm text-white/70">
+            <span className="flex items-center gap-1.5">
+              <MapPin className="h-4 w-4" /> {stopsList.length} stops
+            </span>
+            {tour.distance_km && (
+              <span className="flex items-center gap-1.5">
+                <Footprints className="h-4 w-4" /> {tour.distance_km} km
+              </span>
+            )}
+            {tour.duration_minutes && (
+              <span className="flex items-center gap-1.5">
+                <Clock className="h-4 w-4" /> {tour.duration_minutes} min
+              </span>
+            )}
+            {avgRating && (
+              <span className="flex items-center gap-1.5">
+                <Star className="h-4 w-4 fill-gold-500 text-gold-500" />{" "}
+                {avgRating.toFixed(1)} ({allReviews.length} reviews)
+              </span>
+            )}
           </div>
         </div>
       </div>
 
-      <div className="max-w-5xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="mx-auto grid max-w-5xl grid-cols-1 gap-8 px-4 py-8 lg:grid-cols-3">
         {/* Main content */}
-        <div className="lg:col-span-2 space-y-8">
+        <div className="space-y-8 lg:col-span-2">
           {/* Start Tour CTA */}
           <Link
             href={`/tours/${params.id}/active`}
-            className="flex w-full items-center justify-center gap-2 bg-saffron-500 hover:bg-saffron-600 text-white font-semibold py-3 rounded-xl transition-colors shadow-md"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-saffron-500 py-3 font-semibold text-white shadow-md transition-colors hover:bg-saffron-600"
           >
             Start Tour <ArrowRight className="h-4 w-4" />
           </Link>
@@ -139,48 +173,53 @@ export default async function TourDetailPage({ params }: { params: { id: string 
           {/* Route map */}
           {stopCoords.length > 1 && (
             <div>
-              <h2 className="text-xl font-serif font-semibold text-ink-900 mb-3">Route Map</h2>
+              <h2 className="mb-3 font-serif text-xl font-semibold text-ink-900">
+                Route Map
+              </h2>
               <TourRouteMap stops={stopCoords} />
             </div>
           )}
 
           {/* Stops */}
           <div>
-            <h2 className="text-xl font-serif font-semibold text-ink-900 mb-4">
+            <h2 className="mb-4 font-serif text-xl font-semibold text-ink-900">
               Tour Stops ({stopsList.length})
             </h2>
             <div className="space-y-4">
               {stopsList.map((stop, idx) => (
                 <div
                   key={stop.id}
-                  className="flex gap-4 p-4 bg-white border border-teal-100 rounded-xl"
+                  className="flex gap-4 rounded-xl border border-teal-100 bg-white p-4"
                 >
-                  <div className="w-8 h-8 rounded-full bg-saffron-500 text-white flex items-center justify-center text-sm font-bold flex-shrink-0 mt-0.5">
+                  <div className="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-saffron-500 text-sm font-bold text-white">
                     {idx + 1}
                   </div>
                   <div className="flex-1">
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="font-semibold text-ink-900">{stop.title}</h3>
+                      <h3 className="font-semibold text-ink-900">
+                        {stop.title}
+                      </h3>
                       {stop.thumbnail_url && (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
                           src={stop.thumbnail_url}
                           alt={stop.title}
-                          className="w-16 h-16 rounded-lg object-cover flex-shrink-0"
+                          className="h-16 w-16 flex-shrink-0 rounded-lg object-cover"
                         />
                       )}
                     </div>
                     {stop.description && (
-                      <p className="text-sm text-ink-900/60 mt-1 line-clamp-3">
+                      <p className="mt-1 line-clamp-3 text-sm text-ink-900/60">
                         {stop.description}
                       </p>
                     )}
                     {stop.stories && (
                       <Link
                         href={`/stories/${stop.stories.id}`}
-                        className="inline-flex items-center gap-1 mt-2 text-xs text-saffron-600 hover:underline"
+                        className="mt-2 inline-flex items-center gap-1 text-xs text-saffron-600 hover:underline"
                       >
-                        Read: {stop.stories.title} <ArrowRight className="h-3 w-3" />
+                        Read: {stop.stories.title}{" "}
+                        <ArrowRight className="h-3 w-3" />
                       </Link>
                     )}
                   </div>
@@ -192,28 +231,37 @@ export default async function TourDetailPage({ params }: { params: { id: string 
           {/* Reviews */}
           {allReviews.length > 0 && (
             <div>
-              <h2 className="text-xl font-serif font-semibold text-ink-900 mb-4">Reviews</h2>
+              <h2 className="mb-4 font-serif text-xl font-semibold text-ink-900">
+                Reviews
+              </h2>
 
               {/* Rating summary */}
               {avgRating && (
-                <div className="flex items-center gap-4 p-4 bg-white border border-teal-100 rounded-xl mb-4">
+                <div className="mb-4 flex items-center gap-4 rounded-xl border border-teal-100 bg-white p-4">
                   <div className="text-center">
-                    <p className="text-4xl font-bold text-ink-900">{avgRating.toFixed(1)}</p>
+                    <p className="text-4xl font-bold text-ink-900">
+                      {avgRating.toFixed(1)}
+                    </p>
                     <StarRating rating={avgRating} />
-                    <p className="text-xs text-ink-900/50 mt-1">{allReviews.length} reviews</p>
+                    <p className="mt-1 text-xs text-ink-900/50">
+                      {allReviews.length} reviews
+                    </p>
                   </div>
                 </div>
               )}
 
               <div className="space-y-3">
                 {allReviews.map((r) => (
-                  <div key={r.id} className="p-4 bg-white border border-teal-100 rounded-xl">
-                    <div className="flex items-center gap-2 mb-2">
+                  <div
+                    key={r.id}
+                    className="rounded-xl border border-teal-100 bg-white p-4"
+                  >
+                    <div className="mb-2 flex items-center gap-2">
                       <StarRating rating={r.rating} />
                       <span className="text-sm font-medium text-ink-900">
                         {r.profiles?.display_name ?? "Anonymous"}
                       </span>
-                      <span className="text-xs text-ink-900/40 ml-auto">
+                      <span className="ml-auto text-xs text-ink-900/40">
                         {new Date(r.created_at).toLocaleDateString()}
                       </span>
                     </div>
@@ -231,22 +279,24 @@ export default async function TourDetailPage({ params }: { params: { id: string 
         <div className="space-y-6">
           {/* Author */}
           {tour.profiles && (
-            <div className="p-4 bg-white border border-teal-100 rounded-xl">
-              <p className="text-xs text-ink-900/50 mb-2 uppercase tracking-wide">Created by</p>
+            <div className="rounded-xl border border-teal-100 bg-white p-4">
+              <p className="mb-2 text-xs uppercase tracking-wide text-ink-900/50">
+                Created by
+              </p>
               <div className="flex items-center gap-2">
                 {tour.profiles.avatar_url ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={tour.profiles.avatar_url}
                     alt={tour.profiles.display_name}
-                    className="w-8 h-8 rounded-full object-cover"
+                    className="h-8 w-8 rounded-full object-cover"
                   />
                 ) : (
-                  <div className="w-8 h-8 rounded-full bg-teal-100 flex items-center justify-center text-teal-600">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-teal-100 text-teal-600">
                     <User className="h-4 w-4" strokeWidth={1.5} />
                   </div>
                 )}
-                <span className="font-medium text-ink-900 text-sm">
+                <span className="text-sm font-medium text-ink-900">
                   {tour.profiles.display_name}
                 </span>
               </div>
@@ -256,25 +306,33 @@ export default async function TourDetailPage({ params }: { params: { id: string 
           {/* Similar tours */}
           {(similarTours ?? []).length > 0 && (
             <div>
-              <h3 className="font-serif font-semibold text-ink-900 mb-3">Similar Tours</h3>
+              <h3 className="mb-3 font-serif font-semibold text-ink-900">
+                Similar Tours
+              </h3>
               <div className="space-y-3">
                 {(similarTours ?? []).map((t: any) => (
                   <Link
                     key={t.id}
                     href={`/tours/${t.id}`}
-                    className="flex gap-3 p-3 bg-white border border-teal-100 rounded-lg hover:shadow-sm transition-shadow group"
+                    className="group flex gap-3 rounded-lg border border-teal-100 bg-white p-3 transition-shadow hover:shadow-sm"
                   >
-                    <div className="w-14 h-14 rounded-lg bg-teal-50 overflow-hidden flex-shrink-0">
+                    <div className="h-14 w-14 flex-shrink-0 overflow-hidden rounded-lg bg-teal-50">
                       {t.cover_image_url && (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={t.cover_image_url} alt={t.title} className="w-full h-full object-cover" />
+                        <img
+                          src={t.cover_image_url}
+                          alt={t.title}
+                          className="h-full w-full object-cover"
+                        />
                       )}
                     </div>
                     <div>
-                      <h4 className="text-sm font-semibold text-ink-900 group-hover:text-saffron-500 transition-colors line-clamp-2">
+                      <h4 className="line-clamp-2 text-sm font-semibold text-ink-900 transition-colors group-hover:text-saffron-500">
                         {t.title}
                       </h4>
-                      <p className="text-xs text-ink-900/50 mt-0.5 capitalize">{t.difficulty}</p>
+                      <p className="mt-0.5 text-xs capitalize text-ink-900/50">
+                        {t.difficulty}
+                      </p>
                     </div>
                   </Link>
                 ))}

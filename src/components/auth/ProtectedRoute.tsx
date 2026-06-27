@@ -17,7 +17,7 @@ export function ProtectedRoute({ children }: { children: React.ReactNode }) {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-ink-50">
+      <div className="flex min-h-screen items-center justify-center bg-ink-50">
         <RangoliSpinner />
       </div>
     );

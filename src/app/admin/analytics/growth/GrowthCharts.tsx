@@ -19,9 +19,11 @@ export default function GrowthCharts({
   data: { month: string; stories: number; users: number; published: number }[];
 }) {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div className="bg-white rounded-xl border border-teal-100 p-5 shadow-sm">
-        <h2 className="font-semibold text-teal-900 mb-4">Stories & Users Over Time</h2>
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div className="rounded-xl border border-teal-100 bg-white p-5 shadow-sm">
+        <h2 className="mb-4 font-semibold text-teal-900">
+          Stories & Users Over Time
+        </h2>
         <div className="h-64">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={data}>
@@ -57,8 +59,10 @@ export default function GrowthCharts({
         </div>
       </div>
 
-      <div className="bg-white rounded-xl border border-teal-100 p-5 shadow-sm">
-        <h2 className="font-semibold text-teal-900 mb-4">Published Stories by Month</h2>
+      <div className="rounded-xl border border-teal-100 bg-white p-5 shadow-sm">
+        <h2 className="mb-4 font-semibold text-teal-900">
+          Published Stories by Month
+        </h2>
         <div className="h-64">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={data}>
@@ -72,8 +76,18 @@ export default function GrowthCharts({
                   borderRadius: 8,
                 }}
               />
-              <Bar dataKey="published" fill="#EA580C" radius={[4, 4, 0, 0]} name="Published" />
-              <Bar dataKey="stories" fill="#FDE68A" radius={[4, 4, 0, 0]} name="Submitted" />
+              <Bar
+                dataKey="published"
+                fill="#EA580C"
+                radius={[4, 4, 0, 0]}
+                name="Published"
+              />
+              <Bar
+                dataKey="stories"
+                fill="#FDE68A"
+                radius={[4, 4, 0, 0]}
+                name="Submitted"
+              />
             </BarChart>
           </ResponsiveContainer>
         </div>

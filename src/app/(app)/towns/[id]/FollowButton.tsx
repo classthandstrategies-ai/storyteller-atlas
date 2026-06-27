@@ -18,7 +18,9 @@ export default function FollowButton({
 
   const toggle = async () => {
     setLoading(true);
-    const { data: { user } } = await supabase.auth.getUser();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
     if (!user) {
       window.location.href = "/login";
       return;
@@ -30,7 +32,9 @@ export default function FollowButton({
         .eq("town_id", townId)
         .eq("user_id", user.id);
     } else {
-      await supabase.from("town_follows").insert({ town_id: townId, user_id: user.id });
+      await supabase
+        .from("town_follows")
+        .insert({ town_id: townId, user_id: user.id });
     }
     setFollowing(!following);
     setLoading(false);
@@ -40,7 +44,7 @@ export default function FollowButton({
     <button
       onClick={toggle}
       disabled={loading}
-      className={`inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-sm font-semibold transition-all ${
+      className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-sm font-semibold transition-all ${
         following
           ? "bg-gold-500 text-ink-900 hover:bg-teal-400"
           : "border border-gold-500 text-gold-500 hover:bg-gold-500/10"

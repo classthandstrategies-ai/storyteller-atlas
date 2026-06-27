@@ -49,13 +49,16 @@ export default function StoryCard({
   const eraLabel = eraMd?.label ?? era ?? "";
   const catLabel = catMd?.label ?? category ?? "";
   const isLegend = story_type === "legend";
-  const Icon = category ? categoryIcon[category as Category] ?? ScrollText : ScrollText;
-  const TypeIcon = storyTypeIcon[(story_type as keyof typeof storyTypeIcon)] ?? ScrollText;
+  const Icon = category
+    ? (categoryIcon[category as Category] ?? ScrollText)
+    : ScrollText;
+  const TypeIcon =
+    storyTypeIcon[story_type as keyof typeof storyTypeIcon] ?? ScrollText;
 
   return (
     <Link
       href={`/stories/${slug}`}
-      className="group block overflow-hidden rounded-xl bg-card card-engraved transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+      className="card-engraved group block overflow-hidden rounded-xl bg-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
     >
       {/* Image / era placeholder */}
       <div className="relative h-44 w-full overflow-hidden">
@@ -67,8 +70,15 @@ export default function StoryCard({
             className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center" style={{ background: eraBg }}>
-            <Icon className="h-14 w-14" style={{ color: eraColor, opacity: 0.35 }} strokeWidth={1.25} />
+          <div
+            className="flex h-full w-full items-center justify-center"
+            style={{ background: eraBg }}
+          >
+            <Icon
+              className="h-14 w-14"
+              style={{ color: eraColor, opacity: 0.35 }}
+              strokeWidth={1.25}
+            />
           </div>
         )}
         {eraLabel && (
@@ -88,13 +98,20 @@ export default function StoryCard({
             <TypeIcon className="h-3 w-3" strokeWidth={2} />
             {isLegend ? "Legend" : "Documented"}
           </span>
-          {catLabel && <><span className="text-ink-300">·</span><span>{catLabel}</span></>}
+          {catLabel && (
+            <>
+              <span className="text-ink-300">·</span>
+              <span>{catLabel}</span>
+            </>
+          )}
         </div>
-        <h3 className="font-serif text-lg leading-snug text-ink-900 line-clamp-2 transition-colors group-hover:text-teal-700">
+        <h3 className="line-clamp-2 font-serif text-lg leading-snug text-ink-900 transition-colors group-hover:text-teal-700">
           {title}
         </h3>
         {summary && (
-          <p className="mt-2 text-sm leading-relaxed text-ink-500 line-clamp-2">{summary}</p>
+          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-500">
+            {summary}
+          </p>
         )}
 
         <div className="mt-4 flex items-center gap-2 border-t border-ink-200/70 pt-3 text-xs text-ink-400">
@@ -105,7 +122,9 @@ export default function StoryCard({
           )}
           <span className="ml-auto flex items-center gap-2">
             {typeof view_count === "number" && (
-              <span className="flex items-center gap-1"><Eye className="h-3 w-3" /> {view_count.toLocaleString()}</span>
+              <span className="flex items-center gap-1">
+                <Eye className="h-3 w-3" /> {view_count.toLocaleString()}
+              </span>
             )}
             {created_at && <span>{formatDate(created_at)}</span>}
           </span>

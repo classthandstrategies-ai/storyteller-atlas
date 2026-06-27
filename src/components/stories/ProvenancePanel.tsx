@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { ShieldCheck, Sparkles, Link2 } from "lucide-react";
-import { computeProvenance, TIER_COLOR, type ProvenanceInput } from "@/lib/provenance";
+import {
+  computeProvenance,
+  TIER_COLOR,
+  type ProvenanceInput,
+} from "@/lib/provenance";
 import type { Corroboration } from "@/server/actions/corroboration";
 
 /**
@@ -21,7 +25,7 @@ export default function ProvenancePanel({
   const pct = Math.round(p.score * 100);
 
   return (
-    <div className="rounded-xl bg-card p-5 card-engraved">
+    <div className="card-engraved rounded-xl bg-card p-5">
       <div className="eyebrow text-saffron-600">Provenance</div>
 
       <div className="mt-3 flex items-center gap-2.5">
@@ -67,12 +71,16 @@ export default function ProvenancePanel({
         <div className="mt-4 border-t border-ink-200/70 pt-3">
           <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink-400">
             <Link2 className="h-3 w-3" strokeWidth={2} />
-            Corroborated by {corroborations.length} independent account{corroborations.length !== 1 ? "s" : ""}
+            Corroborated by {corroborations.length} independent account
+            {corroborations.length !== 1 ? "s" : ""}
           </div>
           <ul className="mt-2 space-y-1.5">
             {corroborations.slice(0, 3).map((c) => (
               <li key={c.id} className="text-xs leading-snug">
-                <Link href={`/stories/${c.slug}`} className="font-medium text-teal-700 hover:underline">
+                <Link
+                  href={`/stories/${c.slug}`}
+                  className="font-medium text-teal-700 hover:underline"
+                >
                   {c.title}
                 </Link>
                 <span className="text-ink-400"> — via {c.basis}</span>
@@ -84,7 +92,8 @@ export default function ProvenancePanel({
 
       {input.disputes > 0 && (
         <p className="mt-2 text-xs font-medium text-maroon-600">
-          {input.disputes} dispute{input.disputes !== 1 ? "s" : ""} flagged — under review.
+          {input.disputes} dispute{input.disputes !== 1 ? "s" : ""} flagged —
+          under review.
         </p>
       )}
     </div>

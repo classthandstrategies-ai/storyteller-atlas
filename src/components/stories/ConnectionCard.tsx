@@ -17,7 +17,7 @@ export default function ConnectionCard({ c }: { c: Connection }) {
   return (
     <Link
       href={`/stories/${c.slug}`}
-      className="group flex flex-col rounded-xl bg-card p-4 card-engraved transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+      className="card-engraved group flex flex-col rounded-xl bg-card p-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
     >
       {/* The thread — why these two stories connect */}
       <div className="mb-3 flex items-center gap-1.5">
@@ -30,16 +30,20 @@ export default function ConnectionCard({ c }: { c: Connection }) {
         </span>
       </div>
 
-      <h3 className="font-serif text-base leading-snug text-ink-900 line-clamp-2 transition-colors group-hover:text-teal-700">
+      <h3 className="line-clamp-2 font-serif text-base leading-snug text-ink-900 transition-colors group-hover:text-teal-700">
         {c.title}
       </h3>
       {c.summary && (
-        <p className="mt-1.5 text-sm leading-relaxed text-ink-500 line-clamp-2">{c.summary}</p>
+        <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-ink-500">
+          {c.summary}
+        </p>
       )}
 
       <div className="mt-3 flex items-center gap-1 border-t border-ink-200/70 pt-2.5 text-xs text-ink-400">
         {c.town_name && (
-          <span className="flex items-center gap-1"><MapPin className="h-3 w-3" /> {c.town_name}</span>
+          <span className="flex items-center gap-1">
+            <MapPin className="h-3 w-3" /> {c.town_name}
+          </span>
         )}
         <ArrowUpRight className="ml-auto h-3.5 w-3.5 text-ink-300 transition-colors group-hover:text-teal-600" />
       </div>

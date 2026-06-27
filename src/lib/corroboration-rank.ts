@@ -28,7 +28,7 @@ export type CorroborationContext = { storyId: string; townId?: string | null };
 export function rankCorroborations(
   groups: CorroborationGroup[],
   ctx: CorroborationContext,
-  limit = 4,
+  limit = 4
 ): Corroboration[] {
   const found = new Map<string, Corroboration>();
   const order: string[] = [];

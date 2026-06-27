@@ -1,4 +1,12 @@
-import { ScrollText, PenLine, Users, Check, Ban, ChevronRight, X } from "lucide-react";
+import {
+  ScrollText,
+  PenLine,
+  Users,
+  Check,
+  Ban,
+  ChevronRight,
+  X,
+} from "lucide-react";
 
 export const metadata = {
   title: "Community Guidelines | Storyteller Atlas",
@@ -10,12 +18,12 @@ export default function GuidelinesPage() {
   return (
     <div className="min-h-screen bg-ink-50">
       {/* Header */}
-      <div className="bg-gradient-to-r from-ink-900 to-maroon-500 py-14 px-6">
-        <div className="max-w-3xl mx-auto text-center">
+      <div className="bg-gradient-to-r from-ink-900 to-maroon-500 px-6 py-14">
+        <div className="mx-auto max-w-3xl text-center">
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-gold-300">
             <ScrollText className="h-7 w-7" strokeWidth={1.5} />
           </div>
-          <p className="text-saffron-200 text-sm uppercase tracking-[0.2em] font-medium mb-3">
+          <p className="mb-3 text-sm font-medium uppercase tracking-[0.2em] text-saffron-200">
             The pact
           </p>
           <h1
@@ -24,26 +32,34 @@ export default function GuidelinesPage() {
           >
             How we keep the Atlas honest
           </h1>
-          <p className="text-saffron-200 mt-3 text-lg">
-            A short set of commitments every contributor holds to — on sourcing, respect, consent, and what doesn&apos;t belong here.
+          <p className="mt-3 text-lg text-saffron-200">
+            A short set of commitments every contributor holds to — on sourcing,
+            respect, consent, and what doesn&apos;t belong here.
           </p>
         </div>
       </div>
 
-      <div className="max-w-3xl mx-auto px-6 py-12 space-y-12">
+      <div className="mx-auto max-w-3xl space-y-12 px-6 py-12">
         {/* Section 1 */}
         <section>
           <h2
-            className="text-2xl font-bold text-maroon-500 mb-4 pb-2 border-b border-teal-200"
+            className="mb-4 border-b border-teal-200 pb-2 text-2xl font-bold text-maroon-500"
             style={{ fontFamily: "Georgia, serif" }}
           >
-            <span className="flex items-center gap-2.5"><PenLine className="h-5 w-5 text-saffron-600 shrink-0" strokeWidth={1.75} /> Writing Good Stories</span>
+            <span className="flex items-center gap-2.5">
+              <PenLine
+                className="h-5 w-5 shrink-0 text-saffron-600"
+                strokeWidth={1.75}
+              />{" "}
+              Writing Good Stories
+            </span>
           </h2>
-          <div className="space-y-4 text-ink-900 leading-relaxed">
+          <div className="space-y-4 leading-relaxed text-ink-900">
             <p>
-              Great stories on Storyteller Atlas are specific, evocative, and grounded. Whether you are writing
-              about a temple built in the 8th century or a festival celebrated every monsoon, the best contributions
-              bring the reader into the place and time.
+              Great stories on Storyteller Atlas are specific, evocative, and
+              grounded. Whether you are writing about a temple built in the 8th
+              century or a festival celebrated every monsoon, the best
+              contributions bring the reader into the place and time.
             </p>
             <ul className="list-none space-y-3">
               {[
@@ -55,7 +71,10 @@ export default function GuidelinesPage() {
                 "Keep a respectful, curious tone. You are a steward of memory, not a judge.",
               ].map((item, i) => (
                 <li key={i} className="flex items-start gap-3">
-                  <ChevronRight className="h-4 w-4 text-saffron-500 flex-shrink-0 mt-1" strokeWidth={2} />
+                  <ChevronRight
+                    className="mt-1 h-4 w-4 flex-shrink-0 text-saffron-500"
+                    strokeWidth={2}
+                  />
                   <span className="text-teal-900">{item}</span>
                 </li>
               ))}
@@ -66,15 +85,22 @@ export default function GuidelinesPage() {
         {/* Section 2 */}
         <section>
           <h2
-            className="text-2xl font-bold text-maroon-500 mb-4 pb-2 border-b border-teal-200"
+            className="mb-4 border-b border-teal-200 pb-2 text-2xl font-bold text-maroon-500"
             style={{ fontFamily: "Georgia, serif" }}
           >
-            <span className="flex items-center gap-2.5"><Users className="h-5 w-5 text-saffron-600 shrink-0" strokeWidth={1.75} /> Documenting Elders Responsibly</span>
+            <span className="flex items-center gap-2.5">
+              <Users
+                className="h-5 w-5 shrink-0 text-saffron-600"
+                strokeWidth={1.75}
+              />{" "}
+              Documenting Elders Responsibly
+            </span>
           </h2>
-          <div className="space-y-4 text-ink-900 leading-relaxed">
+          <div className="space-y-4 leading-relaxed text-ink-900">
             <p>
-              Oral histories from elders are among the most precious and fragile resources we document. With
-              this privilege comes real responsibility.
+              Oral histories from elders are among the most precious and fragile
+              resources we document. With this privilege comes real
+              responsibility.
             </p>
             <ul className="list-none space-y-3">
               {[
@@ -87,7 +113,10 @@ export default function GuidelinesPage() {
                 "Credit elders by name if they consent; use first name only or 'anonymous elder' if they prefer.",
               ].map((item, i) => (
                 <li key={i} className="flex items-start gap-3">
-                  <ChevronRight className="h-4 w-4 text-saffron-500 flex-shrink-0 mt-1" strokeWidth={2} />
+                  <ChevronRight
+                    className="mt-1 h-4 w-4 flex-shrink-0 text-saffron-500"
+                    strokeWidth={2}
+                  />
                   <span className="text-teal-900">{item}</span>
                 </li>
               ))}
@@ -98,15 +127,22 @@ export default function GuidelinesPage() {
         {/* Section 3 */}
         <section>
           <h2
-            className="text-2xl font-bold text-maroon-500 mb-4 pb-2 border-b border-teal-200"
+            className="mb-4 border-b border-teal-200 pb-2 text-2xl font-bold text-maroon-500"
             style={{ fontFamily: "Georgia, serif" }}
           >
-            <span className="flex items-center gap-2.5"><Check className="h-5 w-5 text-saffron-600 shrink-0" strokeWidth={2} /> Verification Ethics</span>
+            <span className="flex items-center gap-2.5">
+              <Check
+                className="h-5 w-5 shrink-0 text-saffron-600"
+                strokeWidth={2}
+              />{" "}
+              Verification Ethics
+            </span>
           </h2>
-          <div className="space-y-4 text-ink-900 leading-relaxed">
+          <div className="space-y-4 leading-relaxed text-ink-900">
             <p>
-              Our verification system depends on reviewers acting in good faith. Verification is not
-              about proving someone wrong — it is about ensuring accuracy and completeness together.
+              Our verification system depends on reviewers acting in good faith.
+              Verification is not about proving someone wrong — it is about
+              ensuring accuracy and completeness together.
             </p>
             <ul className="list-none space-y-3">
               {[
@@ -118,7 +154,10 @@ export default function GuidelinesPage() {
                 "If a story cannot be verified but is plausible oral tradition, mark it as 'Living Legend' rather than rejecting it.",
               ].map((item, i) => (
                 <li key={i} className="flex items-start gap-3">
-                  <ChevronRight className="h-4 w-4 text-saffron-500 flex-shrink-0 mt-1" strokeWidth={2} />
+                  <ChevronRight
+                    className="mt-1 h-4 w-4 flex-shrink-0 text-saffron-500"
+                    strokeWidth={2}
+                  />
                   <span className="text-teal-900">{item}</span>
                 </li>
               ))}
@@ -129,17 +168,24 @@ export default function GuidelinesPage() {
         {/* Section 4 */}
         <section>
           <h2
-            className="text-2xl font-bold text-maroon-500 mb-4 pb-2 border-b border-teal-200"
+            className="mb-4 border-b border-teal-200 pb-2 text-2xl font-bold text-maroon-500"
             style={{ fontFamily: "Georgia, serif" }}
           >
-            <span className="flex items-center gap-2.5"><Ban className="h-5 w-5 text-red-500 shrink-0" strokeWidth={1.75} /> What&apos;s Not Allowed</span>
+            <span className="flex items-center gap-2.5">
+              <Ban
+                className="h-5 w-5 shrink-0 text-red-500"
+                strokeWidth={1.75}
+              />{" "}
+              What&apos;s Not Allowed
+            </span>
           </h2>
-          <div className="space-y-4 text-ink-900 leading-relaxed">
+          <div className="space-y-4 leading-relaxed text-ink-900">
             <p>
-              Storyteller Atlas is a platform for preservation and celebration of heritage. The following
-              content will be removed and may result in account suspension:
+              Storyteller Atlas is a platform for preservation and celebration
+              of heritage. The following content will be removed and may result
+              in account suspension:
             </p>
-            <div className="bg-red-50 border border-red-200 rounded-xl p-5 space-y-3">
+            <div className="space-y-3 rounded-xl border border-red-200 bg-red-50 p-5">
               {[
                 "Content that incites hatred against any religious, caste, ethnic, or regional community",
                 "Deliberate misinformation or fabrication of historical events presented as fact",
@@ -151,7 +197,10 @@ export default function GuidelinesPage() {
                 "Uploading copyrighted images, recordings, or texts without permission",
               ].map((item, i) => (
                 <div key={i} className="flex items-start gap-3">
-                  <X className="h-4 w-4 text-red-500 flex-shrink-0 mt-1" strokeWidth={2.5} />
+                  <X
+                    className="mt-1 h-4 w-4 flex-shrink-0 text-red-500"
+                    strokeWidth={2.5}
+                  />
                   <span className="text-red-800">{item}</span>
                 </div>
               ))}
@@ -160,16 +209,20 @@ export default function GuidelinesPage() {
         </section>
 
         {/* Footer note */}
-        <div className="bg-teal-50 rounded-xl border border-teal-200 p-6 text-center">
-          <p className="text-teal-800 text-sm leading-relaxed">
-            These guidelines will evolve as our community grows. Significant changes will be announced
-            to all contributors. If you have questions or want to discuss these guidelines,{" "}
-            <a href="mailto:community@storytelleratlas.in" className="text-saffron-500 underline">
+        <div className="rounded-xl border border-teal-200 bg-teal-50 p-6 text-center">
+          <p className="text-sm leading-relaxed text-teal-800">
+            These guidelines will evolve as our community grows. Significant
+            changes will be announced to all contributors. If you have questions
+            or want to discuss these guidelines,{" "}
+            <a
+              href="mailto:community@storytelleratlas.in"
+              className="text-saffron-500 underline"
+            >
               reach out to us
             </a>
             .
           </p>
-          <p className="text-teal-500 text-xs mt-3">Last updated: June 2025</p>
+          <p className="mt-3 text-xs text-teal-500">Last updated: June 2025</p>
         </div>
       </div>
     </div>

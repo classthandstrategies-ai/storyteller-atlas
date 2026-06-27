@@ -3,7 +3,14 @@ import { eraMeta, categoryMeta, type Category } from "@/lib/theme";
 import { categoryIcon } from "@/lib/icons";
 import StoryCard from "@/components/stories/StoryCard";
 import Link from "next/link";
-import { ScrollText, Feather, Clock, Flame, BadgeCheck, BookOpen } from "lucide-react";
+import {
+  ScrollText,
+  Feather,
+  Clock,
+  Flame,
+  BadgeCheck,
+  BookOpen,
+} from "lucide-react";
 
 interface ExplorePageProps {
   searchParams: {
@@ -35,13 +42,14 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
 
   const offset = (page - 1) * PAGE_SIZE;
 
-  let query = supabase
-    .from("stories")
-    .select(`
+  let query = supabase.from("stories").select(
+    `
       id, title, slug, summary, category, story_type, era,
       header_image_url, created_at, view_count,
       towns ( name )
-    `, { count: "exact" });
+    `,
+    { count: "exact" }
+  );
 
   if (q) query = query.ilike("title", `%${q}%`);
   if (era) query = query.eq("era", era);
@@ -49,21 +57,36 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
   if (story_type) query = query.eq("story_type", story_type);
   if (tag) query = query.contains("tags", [tag]);
 
-  if (sort === "popular") query = query.order("view_count", { ascending: false });
-  else if (sort === "verified") query = query.order("is_featured", { ascending: false }).order("created_at", { ascending: false });
+  if (sort === "popular")
+    query = query.order("view_count", { ascending: false });
+  else if (sort === "verified")
+    query = query
+      .order("is_featured", { ascending: false })
+      .order("created_at", { ascending: false });
   else query = query.order("created_at", { ascending: false });
 
   query = query.range(offset, offset + PAGE_SIZE - 1);
 
-  const { data: stories, count, error } = await query;
+  const { data: stories, count } = await query;
 
   const total = count ?? 0;
   const totalPages = Math.ceil(total / PAGE_SIZE);
 
   const buildUrl = (overrides: Record<string, string>) => {
     const params = new URLSearchParams();
-    const merged = { era, category, story_type, sort, page: String(page), q, tag, ...overrides };
-    for (const [k, v] of Object.entries(merged)) { if (v) params.set(k, v); }
+    const merged = {
+      era,
+      category,
+      story_type,
+      sort,
+      page: String(page),
+      q,
+      tag,
+      ...overrides,
+    };
+    for (const [k, v] of Object.entries(merged)) {
+      if (v) params.set(k, v);
+    }
     return `/explore?${params.toString()}`;
   };
 
@@ -80,10 +103,12 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="max-w-7xl mx-auto px-4 py-10 sm:px-6">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         {/* Header */}
         <div className="mb-8">
-          <div className="eyebrow rule-gold text-saffron-600">Browse the Atlas</div>
+          <div className="eyebrow rule-gold text-saffron-600">
+            Browse the Atlas
+          </div>
           <h1 className="mt-3 font-serif text-4xl text-ink-900 lg:text-5xl">
             Find a thread, and pull.
           </h1>
@@ -93,7 +118,7 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
         </div>
 
         {/* Filter bar */}
-        <div className="mb-8 space-y-4 rounded-2xl bg-card p-5 card-engraved">
+        <div className="card-engraved mb-8 space-y-4 rounded-2xl bg-card p-5">
           {/* Story type toggle */}
           <div className="flex flex-wrap items-center gap-2">
             <span className="eyebrow w-24 text-ink-400">Type</span>
@@ -144,7 +169,9 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
                 <Link
                   href={buildUrl({ era: "", page: "1" })}
                   className={`rounded-full border px-3 py-1 text-xs font-medium transition-all ${
-                    !era ? "border-gold-500 bg-gold-500 text-white" : "border-ink-200 bg-ink-50 text-ink-600 hover:border-gold-400"
+                    !era
+                      ? "border-gold-500 bg-gold-500 text-white"
+                      : "border-ink-200 bg-ink-50 text-ink-600 hover:border-gold-400"
                   }`}
                 >
                   All Eras
@@ -156,11 +183,17 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
                     className="rounded-full border px-3 py-1 text-xs font-medium transition-all"
                     style={
                       era === key
-                        ? { backgroundColor: meta.color, color: "#FFFFFF", borderColor: meta.color }
+                        ? {
+                            backgroundColor: meta.color,
+                            color: "#FFFFFF",
+                            borderColor: meta.color,
+                          }
                         : { borderColor: "#E8DCC8" }
                     }
                   >
-                    <span className={era === key ? "" : "text-ink-600"}>{meta.label}</span>
+                    <span className={era === key ? "" : "text-ink-600"}>
+                      {meta.label}
+                    </span>
                   </Link>
                 ))}
               </div>
@@ -175,7 +208,9 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
                 <Link
                   href={buildUrl({ category: "", page: "1" })}
                   className={`rounded-full border px-3 py-1 text-xs font-medium transition-all ${
-                    !category ? "border-gold-500 bg-gold-500 text-white" : "border-ink-200 bg-ink-50 text-ink-600 hover:border-gold-400"
+                    !category
+                      ? "border-gold-500 bg-gold-500 text-white"
+                      : "border-ink-200 bg-ink-50 text-ink-600 hover:border-gold-400"
                   }`}
                 >
                   All
@@ -210,7 +245,10 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
             <span className="rounded-full border border-saffron-200 bg-saffron-50 px-3 py-1 text-sm font-medium text-saffron-700">
               {tag}
             </span>
-            <Link href={buildUrl({ tag: "", page: "1" })} className="text-xs text-ink-400 hover:underline">
+            <Link
+              href={buildUrl({ tag: "", page: "1" })}
+              className="text-xs text-ink-400 hover:underline"
+            >
               Clear
             </Link>
           </div>
@@ -218,17 +256,27 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
 
         {/* Story grid */}
         {!stories || stories.length === 0 ? (
-          <div className="rounded-2xl bg-card py-24 text-center card-engraved">
-            <BookOpen className="mx-auto h-10 w-10 text-ink-300" strokeWidth={1.25} />
-            <h3 className="mt-5 font-serif text-2xl text-ink-900">No stories found</h3>
-            <p className="mt-1 text-sm text-ink-500">Try adjusting your filters or exploring a different era.</p>
-            <Link href="/explore" className="mt-6 inline-flex items-center rounded-full bg-saffron-500 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-saffron-600">
+          <div className="card-engraved rounded-2xl bg-card py-24 text-center">
+            <BookOpen
+              className="mx-auto h-10 w-10 text-ink-300"
+              strokeWidth={1.25}
+            />
+            <h3 className="mt-5 font-serif text-2xl text-ink-900">
+              No stories found
+            </h3>
+            <p className="mt-1 text-sm text-ink-500">
+              Try adjusting your filters or exploring a different era.
+            </p>
+            <Link
+              href="/explore"
+              className="mt-6 inline-flex items-center rounded-full bg-saffron-500 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-saffron-600"
+            >
               Clear all filters
             </Link>
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+            <div className="mb-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {stories.map((story: any) => (
                 <StoryCard
                   key={story.id}
@@ -251,7 +299,10 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
             {totalPages > 1 && (
               <div className="flex items-center justify-center gap-2">
                 {page > 1 && (
-                  <Link href={buildUrl({ page: String(page - 1) })} className="rounded-lg border border-ink-200 bg-ink-50 px-4 py-2 text-sm font-medium text-ink-600 transition-colors hover:border-teal-300 hover:text-teal-700">
+                  <Link
+                    href={buildUrl({ page: String(page - 1) })}
+                    className="rounded-lg border border-ink-200 bg-ink-50 px-4 py-2 text-sm font-medium text-ink-600 transition-colors hover:border-teal-300 hover:text-teal-700"
+                  >
                     Previous
                   </Link>
                 )}
@@ -274,7 +325,10 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
                   })}
                 </div>
                 {page < totalPages && (
-                  <Link href={buildUrl({ page: String(page + 1) })} className="rounded-lg border border-ink-200 bg-ink-50 px-4 py-2 text-sm font-medium text-ink-600 transition-colors hover:border-teal-300 hover:text-teal-700">
+                  <Link
+                    href={buildUrl({ page: String(page + 1) })}
+                    className="rounded-lg border border-ink-200 bg-ink-50 px-4 py-2 text-sm font-medium text-ink-600 transition-colors hover:border-teal-300 hover:text-teal-700"
+                  >
                     Next
                   </Link>
                 )}

@@ -1,5 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { rankConnections, KIND_WEIGHT, type ConnectionGroup } from "./connections-rank";
+import {
+  rankConnections,
+  KIND_WEIGHT,
+  type ConnectionGroup,
+} from "./connections-rank";
 
 const row = (over: Record<string, any> = {}) => ({
   id: "x",
@@ -16,11 +20,20 @@ const row = (over: Record<string, any> = {}) => ({
 });
 
 const ctx = { storyId: "SELF", townId: "SELF-TOWN" };
-const g = (kind: ConnectionGroup["kind"], reason: string, rows: any[]): ConnectionGroup => ({ rows, kind, reason });
+const g = (
+  kind: ConnectionGroup["kind"],
+  reason: string,
+  rows: any[]
+): ConnectionGroup => ({ rows, kind, reason });
 
 describe("rankConnections — weighted dedup + ordering", () => {
   it("excludes the story itself and same-town stories", () => {
-    const groups = [g("dynasty", "d", [row({ id: "SELF" }), row({ id: "same", town_id: "SELF-TOWN" })])];
+    const groups = [
+      g("dynasty", "d", [
+        row({ id: "SELF" }),
+        row({ id: "same", town_id: "SELF-TOWN" }),
+      ]),
+    ];
     expect(rankConnections(groups, ctx)).toHaveLength(0);
   });
 
@@ -30,30 +43,48 @@ describe("rankConnections — weighted dedup + ordering", () => {
       g("tag", "tag", [row({ id: "tg" })]),
       g("dynasty", "Through the X dynasty", [row({ id: "dy" })]),
     ];
-    expect(rankConnections(groups, ctx, 10).map((c) => c.id)).toEqual(["dy", "tg", "th"]);
+    expect(rankConnections(groups, ctx, 10).map((c) => c.id)).toEqual([
+      "dy",
+      "tg",
+      "th",
+    ]);
   });
 
   it("dedupes to the strongest connection regardless of group order", () => {
     // tag seen first (50), then dynasty (100) → must upgrade to dynasty
     const upgrade = rankConnections(
-      [g("tag", "tag-reason", [row({ id: "1" })]), g("dynasty", "dynasty-reason", [row({ id: "1" })])],
-      ctx,
+      [
+        g("tag", "tag-reason", [row({ id: "1" })]),
+        g("dynasty", "dynasty-reason", [row({ id: "1" })]),
+      ],
+      ctx
     );
     expect(upgrade).toHaveLength(1);
-    expect(upgrade[0]).toMatchObject({ weight: 100, kind: "dynasty", reason: "dynasty-reason" });
+    expect(upgrade[0]).toMatchObject({
+      weight: 100,
+      kind: "dynasty",
+      reason: "dynasty-reason",
+    });
 
     // dynasty seen first (100), then tag (50) → must KEEP dynasty
     const keep = rankConnections(
-      [g("dynasty", "dynasty-reason", [row({ id: "1" })]), g("tag", "tag-reason", [row({ id: "1" })])],
-      ctx,
+      [
+        g("dynasty", "dynasty-reason", [row({ id: "1" })]),
+        g("tag", "tag-reason", [row({ id: "1" })]),
+      ],
+      ctx
     );
     expect(keep[0]).toMatchObject({ weight: 100, reason: "dynasty-reason" });
   });
 
   it("carries the row fields + group reason/kind/weight onto the Connection", () => {
     const r = rankConnections(
-      [g("dynasty", "Through the Chola dynasty", [row({ id: "1", title: "Hampi", towns: { name: "Hampi" } })])],
-      ctx,
+      [
+        g("dynasty", "Through the Chola dynasty", [
+          row({ id: "1", title: "Hampi", towns: { name: "Hampi" } }),
+        ]),
+      ],
+      ctx
     );
     expect(r[0]).toMatchObject({
       id: "1",
@@ -80,11 +111,16 @@ describe("rankConnections — weighted dedup + ordering", () => {
   it("tolerates empty / missing groups and rows", () => {
     expect(rankConnections([], ctx)).toEqual([]);
     expect(rankConnections([g("tag", "t", null as any)], ctx)).toEqual([]);
-    expect(rankConnections([g("tag", "t", [null, undefined])], ctx)).toEqual([]);
+    expect(rankConnections([g("tag", "t", [null, undefined])], ctx)).toEqual(
+      []
+    );
   });
 
   it("with no town (null townId), keeps cross-town logic from excluding", () => {
-    const r = rankConnections([g("tag", "t", [row({ id: "1", town_id: "anything" })])], { storyId: "SELF", townId: null });
+    const r = rankConnections(
+      [g("tag", "t", [row({ id: "1", town_id: "anything" })])],
+      { storyId: "SELF", townId: null }
+    );
     expect(r).toHaveLength(1);
   });
 });

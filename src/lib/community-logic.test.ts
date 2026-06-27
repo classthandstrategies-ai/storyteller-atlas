@@ -14,9 +14,12 @@ describe("vote validation", () => {
     expect(isValidVote(v)).toBe(true);
   });
 
-  it.each(["maybe", "", "CONFIRM", null, undefined, "abstain"])("%s is invalid", (v) => {
-    expect(isValidVote(v as any)).toBe(false);
-  });
+  it.each(["maybe", "", "CONFIRM", null, undefined, "abstain"])(
+    "%s is invalid",
+    (v) => {
+      expect(isValidVote(v as any)).toBe(false);
+    }
+  );
 });
 
 describe("reaction-type validation", () => {
@@ -24,14 +27,21 @@ describe("reaction-type validation", () => {
     expect(isValidReactionType(r)).toBe(true);
   });
 
-  it.each(["❤️", "like", "", "diya " as any, "DIYA" as any])("%s is invalid", (v) => {
-    expect(isValidReactionType(v as any)).toBe(false);
-  });
+  it.each(["❤️", "like", "", "diya " as any, "DIYA" as any])(
+    "%s is invalid",
+    (v) => {
+      expect(isValidReactionType(v as any)).toBe(false);
+    }
+  );
 });
 
 describe("computeVerificationCounts", () => {
   it("empty array → all zero", () => {
-    expect(computeVerificationCounts([])).toEqual({ confirms: 0, disputes: 0, total: 0 });
+    expect(computeVerificationCounts([])).toEqual({
+      confirms: 0,
+      disputes: 0,
+      total: 0,
+    });
   });
 
   it("tallies confirms and disputes separately", () => {
@@ -42,7 +52,11 @@ describe("computeVerificationCounts", () => {
       { vote: "dispute" },
       { vote: "dispute" },
     ];
-    expect(computeVerificationCounts(rows)).toEqual({ confirms: 2, disputes: 3, total: 5 });
+    expect(computeVerificationCounts(rows)).toEqual({
+      confirms: 2,
+      disputes: 3,
+      total: 5,
+    });
   });
 });
 
@@ -74,10 +88,7 @@ describe("threadComments", () => {
   });
 
   it("nests replies under their parent", () => {
-    const rows = [
-      { id: "1" },
-      { id: "2", parent_id: "1" },
-    ];
+    const rows = [{ id: "1" }, { id: "2", parent_id: "1" }];
     const t = threadComments(rows);
     expect(t).toHaveLength(1);
     expect(t[0].id).toBe("1");

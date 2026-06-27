@@ -44,7 +44,9 @@ export default function ActiveTourPage() {
   const [stops, setStops] = useState<Stop[]>([]);
   const [currentStopIndex, setCurrentStopIndex] = useState(0);
   const [completedStops, setCompletedStops] = useState<string[]>([]);
-  const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
+  const [userLocation, setUserLocation] = useState<[number, number] | null>(
+    null
+  );
   const [isComplete, setIsComplete] = useState(false);
   const [loading, setLoading] = useState(true);
   const [tourTitle, setTourTitle] = useState("");
@@ -53,7 +55,11 @@ export default function ActiveTourPage() {
   useEffect(() => {
     async function load() {
       const [tourRes, stopsRes] = await Promise.all([
-        supabase.from("tours").select("title, heritage_score").eq("id", tourId).single(),
+        supabase
+          .from("tours")
+          .select("title, heritage_score")
+          .eq("id", tourId)
+          .single(),
         supabase
           .from("tour_stops")
           .select("id, title, description, latitude, longitude, stop_order")
@@ -96,7 +102,9 @@ export default function ActiveTourPage() {
     const newCompleted = [...completedStops, currentStop.id];
     setCompletedStops(newCompleted);
 
-    const { data: { user } } = await supabase.auth.getUser();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
     if (user) {
       await supabase.from("tour_progress").upsert({
         tour_id: tourId,
@@ -112,22 +120,32 @@ export default function ActiveTourPage() {
     } else {
       setCurrentStopIndex((i) => i + 1);
     }
-  }, [currentStop, completedStops, currentStopIndex, stops.length, tourId, supabase]);
+  }, [
+    currentStop,
+    completedStops,
+    currentStopIndex,
+    stops.length,
+    tourId,
+    supabase,
+  ]);
 
-  const progress = stops.length > 0 ? (completedStops.length / stops.length) * 100 : 0;
+  const progress =
+    stops.length > 0 ? (completedStops.length / stops.length) * 100 : 0;
 
   if (loading) {
     return (
-      <div className="h-screen flex items-center justify-center bg-ink-900">
-        <div className="text-gold-500 text-lg animate-pulse">Loading tour...</div>
+      <div className="flex h-screen items-center justify-center bg-ink-900">
+        <div className="animate-pulse text-lg text-gold-500">
+          Loading tour...
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="h-screen flex flex-col bg-ink-900 overflow-hidden">
+    <div className="flex h-screen flex-col overflow-hidden bg-ink-900">
       {/* Progress bar */}
-      <div className="h-1.5 bg-white/10 flex-shrink-0">
+      <div className="h-1.5 flex-shrink-0 bg-white/10">
         <div
           className="h-full bg-saffron-500 transition-all duration-500"
           style={{ width: `${progress}%` }}
@@ -135,21 +153,23 @@ export default function ActiveTourPage() {
       </div>
 
       {/* Header */}
-      <div className="flex items-center justify-between px-4 py-3 flex-shrink-0">
+      <div className="flex flex-shrink-0 items-center justify-between px-4 py-3">
         <button
           onClick={() => router.back()}
-          className="flex items-center gap-1 text-white/60 hover:text-white text-sm"
+          className="flex items-center gap-1 text-sm text-white/60 hover:text-white"
         >
           <ArrowLeft className="h-4 w-4" /> Exit
         </button>
-        <h1 className="text-white font-semibold text-sm truncate max-w-[60%]">{tourTitle}</h1>
-        <span className="text-gold-500 text-sm font-medium">
+        <h1 className="max-w-[60%] truncate text-sm font-semibold text-white">
+          {tourTitle}
+        </h1>
+        <span className="text-sm font-medium text-gold-500">
           {completedStops.length}/{stops.length}
         </span>
       </div>
 
       {/* Map — top half */}
-      <div className="flex-1 min-h-0">
+      <div className="min-h-0 flex-1">
         <ActiveTourMap
           stops={stops}
           currentStopIndex={currentStopIndex}
@@ -159,25 +179,25 @@ export default function ActiveTourPage() {
       </div>
 
       {/* Stop panel — bottom half */}
-      <div className="h-64 bg-white flex flex-col flex-shrink-0 rounded-t-2xl shadow-2xl">
+      <div className="flex h-64 flex-shrink-0 flex-col rounded-t-2xl bg-white shadow-2xl">
         {currentStop ? (
-          <div className="p-5 flex flex-col h-full">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="w-7 h-7 rounded-full bg-saffron-500 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">
+          <div className="flex h-full flex-col p-5">
+            <div className="mb-2 flex items-center gap-2">
+              <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-saffron-500 text-xs font-bold text-white">
                 {currentStopIndex + 1}
               </span>
-              <h2 className="font-serif font-semibold text-ink-900 text-lg leading-tight">
+              <h2 className="font-serif text-lg font-semibold leading-tight text-ink-900">
                 {currentStop.title}
               </h2>
             </div>
 
             {currentStop.description && (
-              <p className="text-sm text-ink-900/60 line-clamp-3 flex-1">
+              <p className="line-clamp-3 flex-1 text-sm text-ink-900/60">
                 {currentStop.description}
               </p>
             )}
 
-            <div className="flex items-center justify-between mt-3">
+            <div className="mt-3 flex items-center justify-between">
               {distanceToCurrentStop !== null ? (
                 <span className="text-sm text-ink-900/50">
                   {distanceToCurrentStop < 1000
@@ -189,14 +209,14 @@ export default function ActiveTourPage() {
               )}
               <button
                 onClick={markVisited}
-                className="inline-flex items-center gap-1.5 px-5 py-2 bg-saffron-500 hover:bg-saffron-600 text-white font-semibold rounded-xl text-sm transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-saffron-500 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-saffron-600"
               >
                 Mark as Visited <Check className="h-4 w-4" strokeWidth={2.5} />
               </button>
             </div>
           </div>
         ) : (
-          <div className="flex items-center justify-center h-full text-ink-900/40">
+          <div className="flex h-full items-center justify-center text-ink-900/40">
             <p>No stops available.</p>
           </div>
         )}
@@ -204,17 +224,23 @@ export default function ActiveTourPage() {
 
       {/* Completion modal */}
       {isComplete && (
-        <div className="absolute inset-0 bg-black/70 flex items-center justify-center z-50 p-6">
+        <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/70 p-6">
           {/* CSS-only confetti */}
-          <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="pointer-events-none absolute inset-0 overflow-hidden">
             {Array.from({ length: 20 }).map((_, i) => (
               <div
                 key={i}
-                className="absolute w-2 h-4 rounded-sm animate-bounce"
+                className="absolute h-4 w-2 animate-bounce rounded-sm"
                 style={{
                   left: `${(i * 5) % 100}%`,
                   top: `${(i * 7) % 60}%`,
-                  background: ["#EA580C", "#DAA520", "#800020", "#22c55e", "#3b82f6"][i % 5],
+                  background: [
+                    "#EA580C",
+                    "#DAA520",
+                    "#800020",
+                    "#22c55e",
+                    "#3b82f6",
+                  ][i % 5],
                   animationDelay: `${(i * 0.1) % 1}s`,
                   animationDuration: `${0.8 + (i % 5) * 0.2}s`,
                   transform: `rotate(${i * 18}deg)`,
@@ -223,21 +249,23 @@ export default function ActiveTourPage() {
             ))}
           </div>
 
-          <div className="bg-white rounded-2xl p-8 text-center max-w-sm w-full shadow-2xl relative z-10">
+          <div className="relative z-10 w-full max-w-sm rounded-2xl bg-white p-8 text-center shadow-2xl">
             <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gold-100">
               <Trophy className="h-8 w-8 text-gold-500" strokeWidth={1.5} />
             </div>
-            <h2 className="text-2xl font-serif font-bold text-ink-900 mb-1">
+            <h2 className="mb-1 font-serif text-2xl font-bold text-ink-900">
               Tour Complete!
             </h2>
-            <p className="text-ink-900/60 mb-4">
+            <p className="mb-4 text-ink-900/60">
               You visited all {stops.length} stops.
             </p>
-            <div className="bg-teal-50 border border-teal-200 rounded-xl p-4 mb-6">
-              <p className="text-xs text-ink-900/50 uppercase tracking-wide mb-1">
+            <div className="mb-6 rounded-xl border border-teal-200 bg-teal-50 p-4">
+              <p className="mb-1 text-xs uppercase tracking-wide text-ink-900/50">
                 Heritage Score Earned
               </p>
-              <p className="text-3xl font-bold text-gold-500">+{heritageScore}</p>
+              <p className="text-3xl font-bold text-gold-500">
+                +{heritageScore}
+              </p>
             </div>
             <div className="flex gap-3">
               <button
@@ -250,13 +278,13 @@ export default function ActiveTourPage() {
                     });
                   }
                 }}
-                className="flex-1 border border-saffron-500 text-saffron-500 py-2 rounded-xl text-sm font-medium hover:bg-saffron-50 transition-colors"
+                className="flex-1 rounded-xl border border-saffron-500 py-2 text-sm font-medium text-saffron-500 transition-colors hover:bg-saffron-50"
               >
                 Share
               </button>
               <button
                 onClick={() => router.push("/tours")}
-                className="flex-1 bg-saffron-500 text-white py-2 rounded-xl text-sm font-medium hover:bg-saffron-600 transition-colors"
+                className="flex-1 rounded-xl bg-saffron-500 py-2 text-sm font-medium text-white transition-colors hover:bg-saffron-600"
               >
                 More Tours
               </button>

@@ -2,29 +2,103 @@
 
 import { useState } from "react";
 import {
-  Map, MapPin, Building2, Crown, CalendarDays, BookOpen,
-  Check, ArrowLeft, ArrowRight, type LucideIcon,
+  Map,
+  MapPin,
+  Building2,
+  Crown,
+  CalendarDays,
+  BookOpen,
+  Check,
+  ArrowLeft,
+  ArrowRight,
+  type LucideIcon,
 } from "lucide-react";
 
-type Step = "state" | "district" | "towns" | "dynasties" | "timeline" | "wikipedia";
+type Step =
+  | "state"
+  | "district"
+  | "towns"
+  | "dynasties"
+  | "timeline"
+  | "wikipedia";
 
-const steps: { id: Step; label: string; icon: LucideIcon; description: string }[] = [
-  { id: "state", label: "Select State", icon: Map, description: "Choose the Indian state to import data for" },
-  { id: "district", label: "Choose District", icon: MapPin, description: "Narrow down to a specific district" },
-  { id: "towns", label: "Import Towns", icon: Building2, description: "Fetch and import towns/villages from the region" },
-  { id: "dynasties", label: "Dynasties", icon: Crown, description: "Map historical dynasties to the region" },
-  { id: "timeline", label: "Timeline Events", icon: CalendarDays, description: "Add key historical events to the timeline" },
-  { id: "wikipedia", label: "Wikipedia Import", icon: BookOpen, description: "Extract documented history from Wikipedia" },
+const steps: {
+  id: Step;
+  label: string;
+  icon: LucideIcon;
+  description: string;
+}[] = [
+  {
+    id: "state",
+    label: "Select State",
+    icon: Map,
+    description: "Choose the Indian state to import data for",
+  },
+  {
+    id: "district",
+    label: "Choose District",
+    icon: MapPin,
+    description: "Narrow down to a specific district",
+  },
+  {
+    id: "towns",
+    label: "Import Towns",
+    icon: Building2,
+    description: "Fetch and import towns/villages from the region",
+  },
+  {
+    id: "dynasties",
+    label: "Dynasties",
+    icon: Crown,
+    description: "Map historical dynasties to the region",
+  },
+  {
+    id: "timeline",
+    label: "Timeline Events",
+    icon: CalendarDays,
+    description: "Add key historical events to the timeline",
+  },
+  {
+    id: "wikipedia",
+    label: "Wikipedia Import",
+    icon: BookOpen,
+    description: "Extract documented history from Wikipedia",
+  },
 ];
 
 const indianStates = [
-  "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh",
-  "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand",
-  "Karnataka", "Kerala", "Madhya Pradesh", "Maharashtra", "Manipur",
-  "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Punjab",
-  "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura",
-  "Uttar Pradesh", "Uttarakhand", "West Bengal",
-  "Delhi", "Puducherry", "Jammu & Kashmir", "Ladakh",
+  "Andhra Pradesh",
+  "Arunachal Pradesh",
+  "Assam",
+  "Bihar",
+  "Chhattisgarh",
+  "Goa",
+  "Gujarat",
+  "Haryana",
+  "Himachal Pradesh",
+  "Jharkhand",
+  "Karnataka",
+  "Kerala",
+  "Madhya Pradesh",
+  "Maharashtra",
+  "Manipur",
+  "Meghalaya",
+  "Mizoram",
+  "Nagaland",
+  "Odisha",
+  "Punjab",
+  "Rajasthan",
+  "Sikkim",
+  "Tamil Nadu",
+  "Telangana",
+  "Tripura",
+  "Uttar Pradesh",
+  "Uttarakhand",
+  "West Bengal",
+  "Delhi",
+  "Puducherry",
+  "Jammu & Kashmir",
+  "Ladakh",
 ];
 
 export default function DataEnginePage() {
@@ -57,7 +131,9 @@ export default function DataEnginePage() {
     setIsLoading(true);
     setResult(null);
     try {
-      const res = await fetch(`/api/extract?q=${encodeURIComponent(wikipediaQuery)}`);
+      const res = await fetch(
+        `/api/extract?q=${encodeURIComponent(wikipediaQuery)}`
+      );
       const data = await res.json();
       if (data.error) throw new Error(data.error);
       setResult(
@@ -71,11 +147,11 @@ export default function DataEnginePage() {
   };
 
   return (
-    <div className="space-y-6 max-w-3xl">
+    <div className="max-w-3xl space-y-6">
       <div>
         <p className="eyebrow">Data</p>
-        <h1 className="text-2xl font-serif text-teal-900 mt-1">Data Engine</h1>
-        <p className="text-sm text-teal-700/70 mt-1">
+        <h1 className="mt-1 font-serif text-2xl text-teal-900">Data Engine</h1>
+        <p className="mt-1 text-sm text-teal-700/70">
           Import and enrich heritage data for Indian towns
         </p>
       </div>
@@ -86,12 +162,12 @@ export default function DataEnginePage() {
           <div key={s.id} className="flex items-center">
             <button
               onClick={() => setCurrentStep(i)}
-              className={`flex flex-col items-center p-2 rounded-lg transition-all min-w-[72px] ${
+              className={`flex min-w-[72px] flex-col items-center rounded-lg p-2 transition-all ${
                 i === currentStep
                   ? "bg-teal-600 text-white"
                   : i < currentStep
-                  ? "bg-green-100 text-green-700"
-                  : "bg-teal-50 text-teal-500"
+                    ? "bg-green-100 text-green-700"
+                    : "bg-teal-50 text-teal-500"
               }`}
             >
               <span className="flex h-6 items-center">
@@ -101,13 +177,13 @@ export default function DataEnginePage() {
                   <s.icon className="h-5 w-5" strokeWidth={1.75} />
                 )}
               </span>
-              <span className="text-xs font-medium mt-0.5 text-center leading-tight">
+              <span className="mt-0.5 text-center text-xs font-medium leading-tight">
                 {s.label}
               </span>
             </button>
             {i < steps.length - 1 && (
               <div
-                className={`w-6 h-0.5 flex-shrink-0 ${
+                className={`h-0.5 w-6 flex-shrink-0 ${
                   i < currentStep ? "bg-green-300" : "bg-teal-200"
                 }`}
               />
@@ -117,13 +193,13 @@ export default function DataEnginePage() {
       </div>
 
       {/* Step Content */}
-      <div className="bg-white rounded-xl border border-teal-100 p-6 shadow-sm">
-        <div className="flex items-center gap-3 mb-4">
+      <div className="rounded-xl border border-teal-100 bg-white p-6 shadow-sm">
+        <div className="mb-4 flex items-center gap-3">
           <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-teal-50 text-teal-600">
             <step.icon className="h-6 w-6" strokeWidth={1.75} />
           </span>
           <div>
-            <h2 className="font-serif text-teal-900 text-lg">{step.label}</h2>
+            <h2 className="font-serif text-lg text-teal-900">{step.label}</h2>
             <p className="text-sm text-teal-700/60">{step.description}</p>
           </div>
         </div>
@@ -131,17 +207,19 @@ export default function DataEnginePage() {
         {/* Step: Select State */}
         {step.id === "state" && (
           <div>
-            <label className="block text-sm font-medium text-teal-800 mb-2">
+            <label className="mb-2 block text-sm font-medium text-teal-800">
               Select Indian State
             </label>
             <select
               value={selectedState}
               onChange={(e) => setSelectedState(e.target.value)}
-              className="w-full max-w-xs px-3 py-2 border border-teal-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
+              className="w-full max-w-xs rounded-lg border border-teal-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
             >
               <option value="">— Select a state —</option>
               {indianStates.map((s) => (
-                <option key={s} value={s}>{s}</option>
+                <option key={s} value={s}>
+                  {s}
+                </option>
               ))}
             </select>
           </div>
@@ -150,17 +228,17 @@ export default function DataEnginePage() {
         {/* Step: District */}
         {step.id === "district" && (
           <div>
-            <p className="text-sm text-teal-700 mb-3">
+            <p className="mb-3 text-sm text-teal-700">
               Selected state: <strong>{selectedState || "None"}</strong>
             </p>
-            <label className="block text-sm font-medium text-teal-800 mb-2">
+            <label className="mb-2 block text-sm font-medium text-teal-800">
               District name (optional)
             </label>
             <input
               value={selectedDistrict}
               onChange={(e) => setSelectedDistrict(e.target.value)}
               placeholder="e.g. Pune, Mysuru, Varanasi..."
-              className="w-full max-w-xs px-3 py-2 border border-teal-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
+              className="w-full max-w-xs rounded-lg border border-teal-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
             />
           </div>
         )}
@@ -168,7 +246,7 @@ export default function DataEnginePage() {
         {/* Step: Import Towns */}
         {step.id === "towns" && (
           <div>
-            <div className="bg-teal-50 rounded-lg p-4 mb-4 text-sm text-teal-800">
+            <div className="mb-4 rounded-lg bg-teal-50 p-4 text-sm text-teal-800">
               <strong>Ready to import:</strong> Towns and villages in{" "}
               <strong>{selectedDistrict || selectedState || "India"}</strong>
             </div>
@@ -176,11 +254,15 @@ export default function DataEnginePage() {
               value={townQuery}
               onChange={(e) => setTownQuery(e.target.value)}
               placeholder="Or enter a specific town name..."
-              className="w-full max-w-xs px-3 py-2 border border-teal-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-400 mb-3"
+              className="mb-3 w-full max-w-xs rounded-lg border border-teal-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
             />
             <button
-              className="px-4 py-2 bg-teal-600 text-white text-sm rounded-lg hover:bg-teal-700 transition-colors"
-              onClick={() => setResult("Town import queued. Data will be populated from OpenStreetMap and Census databases.")}
+              className="rounded-lg bg-teal-600 px-4 py-2 text-sm text-white transition-colors hover:bg-teal-700"
+              onClick={() =>
+                setResult(
+                  "Town import queued. Data will be populated from OpenStreetMap and Census databases."
+                )
+              }
             >
               Import Towns
             </button>
@@ -190,19 +272,24 @@ export default function DataEnginePage() {
         {/* Step: Dynasties */}
         {step.id === "dynasties" && (
           <div>
-            <p className="text-sm text-teal-700 mb-4">
+            <p className="mb-4 text-sm text-teal-700">
               Map historical dynasties that ruled{" "}
               <strong>{selectedState || "this region"}</strong>.
             </p>
             <div className="grid grid-cols-2 gap-2">
               {[
-                "Maurya Empire", "Gupta Empire", "Chola Dynasty",
-                "Vijayanagara Empire", "Mughal Empire", "Maratha Confederacy",
-                "Rajput Kingdoms", "Pallava Dynasty",
+                "Maurya Empire",
+                "Gupta Empire",
+                "Chola Dynasty",
+                "Vijayanagara Empire",
+                "Mughal Empire",
+                "Maratha Confederacy",
+                "Rajput Kingdoms",
+                "Pallava Dynasty",
               ].map((dynasty) => (
                 <label
                   key={dynasty}
-                  className="flex items-center gap-2 p-2 rounded-lg border border-teal-100 hover:bg-teal-50 cursor-pointer"
+                  className="flex cursor-pointer items-center gap-2 rounded-lg border border-teal-100 p-2 hover:bg-teal-50"
                 >
                   <input type="checkbox" className="accent-teal-600" />
                   <span className="text-sm text-teal-800">{dynasty}</span>
@@ -215,21 +302,25 @@ export default function DataEnginePage() {
         {/* Step: Timeline */}
         {step.id === "timeline" && (
           <div>
-            <p className="text-sm text-teal-700 mb-4">
+            <p className="mb-4 text-sm text-teal-700">
               Add key historical events to the atlas timeline.
             </p>
             <div className="space-y-3">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-teal-700 mb-1">Year</label>
+                  <label className="mb-1 block text-xs font-medium text-teal-700">
+                    Year
+                  </label>
                   <input
                     placeholder="e.g. 1526"
-                    className="w-full px-3 py-2 border border-teal-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
+                    className="w-full rounded-lg border border-teal-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-teal-700 mb-1">Era</label>
-                  <select className="w-full px-3 py-2 border border-teal-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-400">
+                  <label className="mb-1 block text-xs font-medium text-teal-700">
+                    Era
+                  </label>
+                  <select className="w-full rounded-lg border border-teal-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400">
                     <option>Ancient</option>
                     <option>Classical</option>
                     <option>Medieval</option>
@@ -241,21 +332,25 @@ export default function DataEnginePage() {
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-medium text-teal-700 mb-1">Event Title</label>
+                <label className="mb-1 block text-xs font-medium text-teal-700">
+                  Event Title
+                </label>
                 <input
                   placeholder="e.g. Battle of Panipat"
-                  className="w-full px-3 py-2 border border-teal-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
+                  className="w-full rounded-lg border border-teal-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-teal-700 mb-1">Description</label>
+                <label className="mb-1 block text-xs font-medium text-teal-700">
+                  Description
+                </label>
                 <textarea
                   rows={3}
                   placeholder="Brief description of the event..."
-                  className="w-full px-3 py-2 border border-teal-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-400 resize-none"
+                  className="w-full resize-none rounded-lg border border-teal-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
                 />
               </div>
-              <button className="px-4 py-2 bg-teal-600 text-white text-sm rounded-lg hover:bg-teal-700 transition-colors">
+              <button className="rounded-lg bg-teal-600 px-4 py-2 text-sm text-white transition-colors hover:bg-teal-700">
                 Add Event
               </button>
             </div>
@@ -265,28 +360,28 @@ export default function DataEnginePage() {
         {/* Step: Wikipedia Import */}
         {step.id === "wikipedia" && (
           <div>
-            <p className="text-sm text-teal-700 mb-4">
+            <p className="mb-4 text-sm text-teal-700">
               Extract documented history from Wikipedia articles.
             </p>
-            <div className="flex gap-2 mb-4">
+            <div className="mb-4 flex gap-2">
               <input
                 value={wikipediaQuery}
                 onChange={(e) => setWikipediaQuery(e.target.value)}
                 placeholder={`History of ${selectedState || "India"}...`}
-                className="flex-1 max-w-sm px-3 py-2 border border-teal-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
+                className="max-w-sm flex-1 rounded-lg border border-teal-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
                 onKeyDown={(e) => e.key === "Enter" && handleWikipediaImport()}
               />
               <button
                 onClick={handleWikipediaImport}
                 disabled={isLoading || !wikipediaQuery.trim()}
-                className="px-4 py-2 bg-teal-600 text-white text-sm rounded-lg hover:bg-teal-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="rounded-lg bg-teal-600 px-4 py-2 text-sm text-white transition-colors hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isLoading ? "Extracting..." : "Extract"}
               </button>
             </div>
 
             {result && (
-              <div className="bg-teal-50 rounded-lg p-4 text-sm text-teal-800 whitespace-pre-wrap font-mono text-xs">
+              <div className="whitespace-pre-wrap rounded-lg bg-teal-50 p-4 font-mono text-sm text-xs text-teal-800">
                 {result}
               </div>
             )}
@@ -295,7 +390,7 @@ export default function DataEnginePage() {
 
         {/* Generic result display */}
         {result && step.id !== "wikipedia" && (
-          <div className="mt-4 bg-teal-50 rounded-lg p-4 text-sm text-teal-800">
+          <div className="mt-4 rounded-lg bg-teal-50 p-4 text-sm text-teal-800">
             {result}
           </div>
         )}
@@ -306,14 +401,14 @@ export default function DataEnginePage() {
         <button
           onClick={handleBack}
           disabled={currentStep === 0}
-          className="inline-flex items-center gap-1.5 px-5 py-2 text-sm font-medium border border-teal-200 text-teal-700 rounded-lg hover:bg-teal-50 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-teal-200 px-5 py-2 text-sm font-medium text-teal-700 transition-colors hover:bg-teal-50 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <ArrowLeft className="h-4 w-4" strokeWidth={2} /> Back
         </button>
         <button
           onClick={handleNext}
           disabled={currentStep === steps.length - 1}
-          className="inline-flex items-center gap-1.5 px-5 py-2 text-sm font-medium bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-teal-600 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-40"
         >
           Next <ArrowRight className="h-4 w-4" strokeWidth={2} />
         </button>

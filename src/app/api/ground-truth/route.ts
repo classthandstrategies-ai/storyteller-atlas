@@ -36,7 +36,11 @@ export async function OPTIONS() {
 }
 
 // Turn a story row into a cited, grounding-ready record.
-function buildRecord(story: any, connections?: unknown[], corroborations?: any[]) {
+function buildRecord(
+  story: any,
+  connections?: unknown[],
+  corroborations?: any[]
+) {
   const sources = Array.isArray(story.sources) ? story.sources : [];
   const votes = story.story_verifications ?? [];
   const confirms = votes.filter((v: any) => v.vote === "confirm").length;
@@ -120,7 +124,8 @@ const SERVICE = {
   service: "Storyteller Atlas — Ground Truth",
   description:
     "A cited, machine-readable provenance layer for India's hyperlocal heritage. Every record carries an epistemic class, a calibrated confidence, citations, and an explicit grounding instruction.",
-  license: "Open / community — the stories belong to the communities they come from.",
+  license:
+    "Open / community — the stories belong to the communities they come from.",
   epistemic_model: {
     documented:
       "Verifiable history backed by sources; carries a 0..1 confidence and citations. May be cited as fact.",
@@ -129,8 +134,10 @@ const SERVICE = {
   },
   endpoints: {
     "GET /api/ground-truth": "this service description",
-    "GET /api/ground-truth?story=<slug>": "deep record: provenance + citations + cross-town connections",
-    "GET /api/ground-truth?town=<slug>": "all published, cited records for a place",
+    "GET /api/ground-truth?story=<slug>":
+      "deep record: provenance + citations + cross-town connections",
+    "GET /api/ground-truth?town=<slug>":
+      "all published, cited records for a place",
   },
   example: "/api/ground-truth?story=gangtok-namgyal-chogyal-monasteries",
 };
@@ -158,8 +165,12 @@ export async function GET(req: Request) {
 
       if (!story) {
         return json(
-          { error: "not_found", message: `No published story with slug "${storySlug}".`, as_of: asOf },
-          404,
+          {
+            error: "not_found",
+            message: `No published story with slug "${storySlug}".`,
+            as_of: asOf,
+          },
+          404
         );
       }
 
@@ -196,8 +207,12 @@ export async function GET(req: Request) {
 
     if (!town) {
       return json(
-        { error: "not_found", message: `No town with slug "${townSlug}".`, as_of: asOf },
-        404,
+        {
+          error: "not_found",
+          message: `No town with slug "${townSlug}".`,
+          as_of: asOf,
+        },
+        404
       );
     }
 
@@ -215,11 +230,23 @@ export async function GET(req: Request) {
       license: SERVICE.license,
       as_of: asOf,
       query: { town: townSlug },
-      place: { town: town.name, state: town.state, lat: town.lat, lng: town.lng },
+      place: {
+        town: town.name,
+        state: town.state,
+        lat: town.lat,
+        lng: town.lng,
+      },
       count: records.length,
       records,
     });
   } catch (e: any) {
-    return json({ error: "internal", message: e?.message ?? "Unexpected error.", as_of: asOf }, 500);
+    return json(
+      {
+        error: "internal",
+        message: e?.message ?? "Unexpected error.",
+        as_of: asOf,
+      },
+      500
+    );
   }
 }
